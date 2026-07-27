@@ -2,58 +2,58 @@ import type { Metadata } from "next";
 import LegalDocument, { type LegalSection } from "@/components/LegalDocument";
 
 export const metadata: Metadata = {
-  title: "Confidentialité",
+  title: "Privacy",
   description:
-    "Structure provisoire de la politique de confidentialité d'Amour du Cake, à valider avant toute collecte réelle de données.",
+    "Draft privacy policy structure for Amour du Cake, to be validated before any real data collection.",
   robots: { index: false, follow: true },
 };
 
 const sections: LegalSection[] = [
   {
     id: "statut",
-    title: "Statut de ce document",
+    title: "Status of this document",
     body: [
-      "Ce texte est une structure de travail. Il décrit l'état actuel du site et prépare la version définitive, qui devra être relue et validée avant toute mise en ligne publique.",
-      "Aucune formulation présentée ici ne doit être considérée comme un engagement juridique définitif.",
+      "This text is a working structure. It describes the site's current state and prepares the final version, which must be reviewed and validated before any public launch.",
+      "Nothing presented here should be considered a final legal commitment.",
     ],
   },
   {
     id: "donnees-collectees",
-    title: "Données collectées aujourd'hui",
+    title: "Data collected today",
     body: [
-      "Dans son état actuel, le site ne transmet aucune donnée. Le formulaire de commande conserve vos réponses uniquement dans la mémoire de votre navigateur, le temps de la visite. Le formulaire de contact n'est relié à aucune boîte de réception.",
-      "Une image d'inspiration sélectionnée reste également dans votre navigateur : elle n'est ni téléversée, ni stockée, ni transmise.",
+      "In its current state, the site does not transmit any data. The order form keeps your answers only in your browser for the duration of your visit. The contact form is not connected to any inbox.",
+      "A selected inspiration image also stays in your browser: it is not uploaded, stored or transmitted.",
     ],
   },
   {
     id: "evolution",
-    title: "Ce qui changera avec la mise en service",
+    title: "What will change when the service goes live",
     body: [
-      "Lorsque l'envoi réel des demandes sera activé, les informations que vous saisissez seront transmises à Amour du Cake afin de répondre à votre demande. La liste exacte des données, leur destinataire et leur durée de conservation seront précisées ici.",
+      "When real request submission is enabled, the information you enter will be sent to Amour du Cake so your request can be answered. The exact list of data, recipients and retention period will be specified here.",
     ],
-    confirm: "Destinataires, hébergement et durée de conservation",
+    confirm: "Recipients, hosting and retention period",
   },
   {
     id: "finalites",
-    title: "Finalités du traitement",
+    title: "Purpose of processing",
     body: [
-      "Les informations demandées servent à comprendre le projet, à vérifier la faisabilité et à revenir vers vous. Toute autre finalité, notamment commerciale, devra être décrite explicitement.",
+      "The information requested is used to understand the project, check feasibility and get back to you. Any other purpose, including marketing, must be described explicitly.",
     ],
-    confirm: "Usage à des fins d'information ou de promotion",
+    confirm: "Use for informational or promotional purposes",
   },
   {
     id: "droits",
-    title: "Vos droits",
+    title: "Your rights",
     body: [
-      "Vous pourrez demander l'accès, la correction ou la suppression des informations vous concernant. La procédure et le point de contact seront indiqués ici.",
+      "You may request access to, correction of or deletion of information about you. The procedure and contact point will be listed here.",
     ],
-    confirm: "Point de contact pour l'exercice des droits",
+    confirm: "Contact for exercising your rights",
   },
   {
     id: "temoins",
-    title: "Témoins et mesure d'audience",
+    title: "Cookies and analytics",
     body: [
-      "Le site n'utilise aujourd'hui aucun témoin de suivi ni outil de mesure d'audience. Si un tel outil est ajouté, il sera mentionné ici avant sa mise en service.",
+      "The site currently uses no tracking cookies or analytics tools. If such a tool is added, it will be mentioned here before it goes live.",
     ],
   },
 ];
@@ -61,9 +61,9 @@ const sections: LegalSection[] = [
 export default function ConfidentialitePage() {
   return (
     <LegalDocument
-      label="Confidentialité"
-      title="Politique de confidentialité"
-      lead="Ce que le site fait — et ne fait pas — de vos informations, dans son état actuel."
+      label="Privacy"
+      title="Privacy policy"
+      lead="What the site does — and does not do — with your information in its current state."
       sections={sections}
     />
   );

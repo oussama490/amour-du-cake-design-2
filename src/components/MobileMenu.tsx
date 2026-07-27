@@ -107,7 +107,7 @@ export default function MobileMenu() {
           ref={panelRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Menu de navigation"
+          aria-label="Navigation menu"
           className={`fixed inset-0 z-[80] flex flex-col bg-surface-brand lg:hidden ${
             open
               ? "visible opacity-100"
@@ -125,7 +125,7 @@ export default function MobileMenu() {
                 buttonRef.current?.focus();
               }}
               className="inline-flex h-11 w-11 items-center justify-center rounded-field text-ink-strong"
-              aria-label="Fermer le menu"
+              aria-label="Close menu"
             >
               <span aria-hidden="true" className="relative block h-3 w-6">
                 <span className="absolute left-0 top-1/2 block h-0.5 w-full -translate-y-1/2 rotate-45 bg-current" />
@@ -135,7 +135,7 @@ export default function MobileMenu() {
           </div>
 
           <nav
-            aria-label="Navigation principale"
+            aria-label="Main navigation"
             className="flex-1 overflow-y-auto overscroll-contain px-sm pt-md pb-[max(1.5rem,env(safe-area-inset-bottom))]"
           >
             <ul className="flex flex-col">
@@ -169,7 +169,7 @@ export default function MobileMenu() {
               <Link
                 href={orderCta.href}
                 onClick={close}
-                className="flex min-h-14 items-center justify-center rounded-frame bg-ink-brand px-lg text-base font-medium tracking-[0.06em] text-ink-inverse"
+                className="flex min-h-14 items-center justify-center rounded-frame bg-pink px-lg text-base font-medium tracking-[0.06em] text-ink-strong"
               >
                 {orderCta.label}
               </Link>
@@ -195,7 +195,7 @@ export default function MobileMenu() {
         className="relative z-[90] inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-field text-ink-strong lg:hidden"
       >
         <span className="sr-only">
-          {open ? "Fermer le menu" : "Ouvrir le menu"}
+          {open ? "Close menu" : "Open menu"}
         </span>
         <span aria-hidden="true" className="relative block h-[14px] w-6">
           <span

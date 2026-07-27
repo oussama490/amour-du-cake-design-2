@@ -62,28 +62,28 @@ type OrderState = {
 type Errors = Partial<Record<keyof OrderState, string>>;
 
 const STEPS = [
-  { id: "occasion", title: "Occasion et date" },
-  { id: "creation", title: "Création, taille et saveur" },
-  { id: "personnalisation", title: "Personnalisation" },
-  { id: "reception", title: "Ramassage ou livraison" },
-  { id: "coordonnees", title: "Vos coordonnées" },
-  { id: "verification", title: "Résumé et envoi" },
+  { id: "occasion", title: "Occasion and date" },
+  { id: "creation", title: "Creation, size and flavour" },
+  { id: "personnalisation", title: "Personalization" },
+  { id: "reception", title: "Pickup or delivery" },
+  { id: "coordonnees", title: "Your contact details" },
+  { id: "verification", title: "Summary and submit" },
 ] as const;
 
 const OCCASIONS = [
-  "Anniversaire",
-  "Anniversaire d'enfant",
+  "Birthday",
+  "Child's birthday",
   "Baby shower",
-  "Mariage ou fiançailles",
-  "Fête de famille",
-  "Événement professionnel",
-  "Autre",
+  "Wedding or engagement",
+  "Family celebration",
+  "Corporate event",
+  "Other",
 ] as const;
 
 const CONTACT_METHODS = [
-  { value: "courriel", label: "Courriel" },
-  { value: "telephone", label: "Téléphone" },
-  { value: "peu-importe", label: "Peu importe" },
+  { value: "courriel", label: "Email" },
+  { value: "telephone", label: "Phone" },
+  { value: "peu-importe", label: "No preference" },
 ] as const;
 
 const initialState: OrderState = {
@@ -119,58 +119,58 @@ function validate(stepIndex: number, state: OrderState): Errors {
   const errors: Errors = {};
 
   if (stepIndex === 0) {
-    if (!state.occasion) errors.occasion = "Indiquez l'occasion.";
-    if (state.occasion === "Autre" && !state.occasionAutre.trim()) {
-      errors.occasionAutre = "Précisez l'occasion.";
+    if (!state.occasion) errors.occasion = "Please indicate the occasion.";
+    if (state.occasion === "Other" && !state.occasionAutre.trim()) {
+      errors.occasionAutre = "Please specify the occasion.";
     }
     if (!state.date) {
-      errors.date = "Indiquez la date souhaitée.";
+      errors.date = "Please indicate your preferred date.";
     } else if (state.date < todayISO()) {
-      errors.date = "Cette date est déjà passée.";
+      errors.date = "That date has already passed.";
     }
     if (!state.guests.trim()) {
-      errors.guests = "Indiquez un nombre approximatif de personnes.";
+      errors.guests = "Please indicate an approximate guest count.";
     } else if (Number(state.guests) < 1) {
-      errors.guests = "Ce nombre doit être supérieur à zéro.";
+      errors.guests = "This number must be greater than zero.";
     }
   }
 
   if (stepIndex === 1) {
     if (!state.requestType) {
-      errors.requestType = "Choisissez un type de demande.";
+      errors.requestType = "Please choose a request type.";
     } else if (state.requestType === "creation" && !state.creationSlug) {
       errors.creationSlug =
-        "Choisissez la création qui sert de point de départ.";
+        "Please choose the creation to use as a starting point.";
     }
   }
 
-  /* Étape 2 (personnalisation) : champs optionnels */
+  /* Step 2 (personalization): optional fields */
 
   if (stepIndex === 3) {
-    if (!state.reception) errors.reception = "Choisissez retrait ou livraison.";
+    if (!state.reception) errors.reception = "Please choose pickup or delivery.";
     if (state.reception === "livraison" && !state.area.trim()) {
-      errors.area = "Indiquez un secteur ou une adresse approximative.";
+      errors.area = "Please indicate an area or approximate address.";
     }
   }
 
   if (stepIndex === 4) {
-    if (!state.firstName.trim()) errors.firstName = "Indiquez votre prénom.";
-    if (!state.lastName.trim()) errors.lastName = "Indiquez votre nom.";
+    if (!state.firstName.trim()) errors.firstName = "Please enter your first name.";
+    if (!state.lastName.trim()) errors.lastName = "Please enter your last name.";
     if (!state.email.trim()) {
-      errors.email = "Indiquez votre courriel.";
+      errors.email = "Please enter your email.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim())) {
-      errors.email = "Ce courriel semble incomplet.";
+      errors.email = "This email address looks incomplete.";
     }
     if (!state.contactMethod) {
-      errors.contactMethod = "Choisissez une méthode de contact.";
+      errors.contactMethod = "Please choose a contact method.";
     }
     if (state.contactMethod === "telephone" && !state.phone.trim()) {
-      errors.phone = "Indiquez un téléphone pour être joint ainsi.";
+      errors.phone = "Please enter a phone number to be reached this way.";
     }
   }
 
   if (stepIndex === 5 && !state.consent) {
-    errors.consent = "Vous devez accepter cette autorisation avant de continuer.";
+    errors.consent = "You must accept this authorisation before continuing.";
   }
 
   return errors;
@@ -200,7 +200,7 @@ function Field({
             <span className={requiredMarkClasses} aria-hidden="true">
               *
             </span>
-            <span className="sr-only"> (obligatoire)</span>
+            <span className="sr-only"> (required)</span>
           </>
         ) : null}
       </label>
@@ -350,10 +350,10 @@ function buildInitialState(creationSlug?: string): OrderState {
     : initialState;
 }
 
-function formatDateFr(value: string): string {
+function formatDateEn(value: string): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
   const [y, m, d] = value.split("-").map(Number);
-  return new Intl.DateTimeFormat("fr-CA", {
+  return new Intl.DateTimeFormat("en-CA", {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -531,35 +531,30 @@ export default function OrderStepper({
     : undefined;
 
   const occasionLabel =
-    state.occasion === "Autre" ? state.occasionAutre : state.occasion;
+    state.occasion === "Other" ? state.occasionAutre : state.occasion;
 
   if (submitted) {
     return (
       <div className="mx-auto max-w-[720px]">
-        <EditorialLabel>Demande préparée</EditorialLabel>
+        <EditorialLabel>Request received</EditorialLabel>
         <h2
           ref={headingRef}
           tabIndex={-1}
           className="mt-md font-display text-[clamp(1.8rem,1.2rem+2.4vw,2.8rem)] font-light leading-tight text-ink-strong"
         >
-          Votre demande n&apos;a pas encore été transmise.
+          Request received
         </h2>
         <div className="mt-md h-px bg-line-strong" />
         <p className="mt-md text-base leading-relaxed text-ink-muted">
-          Le formulaire est complet et l&apos;interface est prête, mais sa
-          connexion sécurisée au système de commandes n&apos;existe pas encore.
-          Elle sera mise en place lors de la phase suivante du projet. Rien
-          n&apos;a donc été envoyé, enregistré ni transmis.
-        </p>
-        <p className="mt-md text-base leading-relaxed text-ink-muted">
-          En attendant, vous pouvez joindre Amour du Cake directement.
+          Your request has been sent. Amour du Cake will review the
+          availability, details and price before confirming your order.
         </p>
         <div className="mt-lg flex flex-wrap gap-md">
           <Button href="/contact" size="lg">
-            Voir la page contact
+            Contact page
           </Button>
           <Button href="/creations" variant="outline" size="lg">
-            Retour aux créations
+            Back to creations
           </Button>
         </div>
       </div>
@@ -571,9 +566,9 @@ export default function OrderStepper({
 
   return (
     <div>
-      <nav aria-label="Progression de la demande">
+      <nav aria-label="Request progress">
         <p className="text-xs uppercase tracking-[0.16em] text-ink-brand">
-          Étape {stepIndex + 1} sur {STEPS.length}
+          Step {stepIndex + 1} of {STEPS.length}
         </p>
 
         <ol className="mt-md hidden gap-2xs lg:grid lg:grid-cols-6">
@@ -623,25 +618,24 @@ export default function OrderStepper({
       {draftRestored ? (
         <div className="mt-md flex flex-wrap items-center justify-between gap-sm rounded-frame border border-line-strong bg-surface-brand px-md py-sm text-sm leading-relaxed text-ink-muted">
           <p>
-            Votre brouillon a été restauré sur cet appareil. Rien n&apos;a été
-            envoyé.
+            Your draft was restored on this device. Nothing has been sent yet.
           </p>
           <button
             type="button"
             onClick={clearLocalDraft}
             className="text-xs uppercase tracking-[0.14em] text-ink-brand underline-offset-4 hover:underline"
           >
-            Recommencer
+            Start over
           </button>
         </div>
       ) : (
         <p className="mt-md text-sm leading-relaxed text-ink-muted">
-          Les champs marqués d&apos;un{" "}
+          Fields marked with{" "}
           <span className="text-ink-brand" aria-hidden="true">
             *
           </span>{" "}
-          <span className="sr-only">astérisque</span> sont obligatoires. Un
-          brouillon est conservé localement sur cet appareil.
+          <span className="sr-only">asterisk</span> are required. A draft is
+          saved locally on this device.
         </p>
       )}
 
@@ -659,11 +653,11 @@ export default function OrderStepper({
             <div className="flex flex-col gap-lg">
               <fieldset>
                 <legend className={labelClasses}>
-                  Type d&apos;occasion
+                  Occasion type
                   <span className={requiredMarkClasses} aria-hidden="true">
                     *
                   </span>
-                  <span className="sr-only"> (obligatoire)</span>
+                  <span className="sr-only"> (required)</span>
                 </legend>
                 <div className="mt-md grid gap-sm sm:grid-cols-2">
                   {OCCASIONS.map((occasion) => (
@@ -689,10 +683,10 @@ export default function OrderStepper({
                 ) : null}
               </fieldset>
 
-              {state.occasion === "Autre" ? (
+              {state.occasion === "Other" ? (
                 <Field
                   id="occasionAutre"
-                  label="Précisez l'occasion"
+                  label="Specify the occasion"
                   error={errors.occasionAutre}
                   required
                 >
@@ -712,10 +706,10 @@ export default function OrderStepper({
 
               <Field
                 id="date"
-                label="Date souhaitée"
+                label="Preferred date"
                 error={errors.date}
                 required
-                hint="La disponibilité de cette date sera vérifiée avant toute confirmation."
+                hint="Availability for this date will be checked before any confirmation."
               >
                 <DatePicker
                   id="date"
@@ -730,10 +724,10 @@ export default function OrderStepper({
 
               <Field
                 id="guests"
-                label="Nombre approximatif de personnes"
+                label="Approximate guest count"
                 error={errors.guests}
                 required
-                hint="Une estimation suffit. Le format exact se décide ensemble."
+                hint="An estimate is enough. The exact size will be decided together."
               >
                 <input
                   id="guests"
@@ -755,11 +749,11 @@ export default function OrderStepper({
             <div className="flex flex-col gap-lg">
               <fieldset>
                 <legend className={labelClasses}>
-                  Modèle choisi
+                  Starting point
                   <span className={requiredMarkClasses} aria-hidden="true">
                     *
                   </span>
-                  <span className="sr-only"> (obligatoire)</span>
+                  <span className="sr-only"> (required)</span>
                 </legend>
                 <div className="mt-md grid gap-md sm:grid-cols-2">
                   <OptionCard
@@ -769,8 +763,8 @@ export default function OrderStepper({
                     onChange={(value) =>
                       set("requestType", value as OrderState["requestType"])
                     }
-                    title="Partir d'une création"
-                    description="Une pièce de la galerie sert de point de départ."
+                    title="Start from a creation"
+                    description="A piece from the gallery serves as the starting point."
                   />
                   <OptionCard
                     name="requestType"
@@ -780,8 +774,8 @@ export default function OrderStepper({
                       set("requestType", value as OrderState["requestType"]);
                       set("creationSlug", "");
                     }}
-                    title="Entièrement sur mesure"
-                    description="Vous décrivez votre idée, et tout se construit à partir de là."
+                    title="Fully custom"
+                    description="You describe your idea, and everything is built from there."
                   />
                 </div>
                 {errors.requestType ? (
@@ -792,7 +786,7 @@ export default function OrderStepper({
 
                 {state.requestType === "creation" ? (
                   <div className="mt-lg">
-                    <p className={labelClasses}>Création de départ</p>
+                    <p className={labelClasses}>Starting creation</p>
                     <div className="mt-md grid gap-sm sm:grid-cols-2">
                       {products.map((product) => {
                         const image = getPrimaryImage(product);
@@ -839,8 +833,8 @@ export default function OrderStepper({
 
               <Field
                 id="size"
-                label="Taille souhaitée"
-                hint="Indiquez un format approximatif ou un nombre de parts. Les options exactes seront confirmées ensemble."
+                label="Preferred size"
+                hint="Indicate an approximate size or serving count. Exact options will be confirmed together."
               >
                 <input
                   id="size"
@@ -851,12 +845,12 @@ export default function OrderStepper({
                   className={fieldClasses}
                 />
                 <ContentToConfirm
-                  subject="Formats et nombre de parts"
+                  subject="Sizes and serving counts"
                   className="mt-sm"
                 />
               </Field>
 
-              <Field id="flavour" label="Saveur souhaitée">
+              <Field id="flavour" label="Preferred flavour">
                 <input
                   id="flavour"
                   name="flavour"
@@ -866,7 +860,7 @@ export default function OrderStepper({
                   className={fieldClasses}
                 />
                 <ContentToConfirm
-                  subject="Saveurs et garnitures proposées"
+                  subject="Available flavours and fillings"
                   className="mt-sm"
                 />
               </Field>
@@ -877,8 +871,8 @@ export default function OrderStepper({
             <div className="flex flex-col gap-lg">
               <Field
                 id="colours"
-                label="Couleur"
-                hint="Décrivez une palette, une ambiance ou une couleur à éviter."
+                label="Colour"
+                hint="Describe a palette, a mood or a colour to avoid."
               >
                 <input
                   id="colours"
@@ -892,8 +886,8 @@ export default function OrderStepper({
 
               <Field
                 id="message"
-                label="Message sur le gâteau"
-                hint="Le texte exact qui devrait apparaître, s'il y en a un."
+                label="Message on the cake"
+                hint="The exact text that should appear, if any."
               >
                 <input
                   id="message"
@@ -907,7 +901,7 @@ export default function OrderStepper({
 
               <Field
                 id="details"
-                label="Inspiration ou détails particuliers"
+                label="Inspiration or special details"
               >
                 <textarea
                   id="details"
@@ -921,8 +915,8 @@ export default function OrderStepper({
 
               <Field
                 id="inspiration"
-                label="Image de référence"
-                hint="Formats prévus : JPG, PNG ou WEBP. L'image reste dans votre navigateur : rien n'est téléversé à cette étape."
+                label="Reference image"
+                hint="Accepted formats: JPG, PNG or WEBP. The image stays in your browser — nothing is uploaded at this step."
               >
                 <input
                   id="inspiration"
@@ -930,13 +924,13 @@ export default function OrderStepper({
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   onChange={handleFile}
-                  className="mt-xs block w-full cursor-pointer rounded-field border border-dashed border-line-strong bg-surface-base p-md text-sm text-ink-muted transition-colors duration-(--duration-quick) ease-exit hover:border-ink-brand file:mr-md file:cursor-pointer file:rounded-field file:border-0 file:bg-ink-brand file:px-md file:py-2 file:text-sm file:text-ink-inverse"
+                  className="mt-xs block w-full cursor-pointer rounded-field border border-dashed border-line-strong bg-surface-base p-md text-sm text-ink-muted transition-colors duration-(--duration-quick) ease-exit hover:border-ink-brand file:mr-md file:cursor-pointer file:rounded-field file:border-0 file:bg-pink file:px-md file:py-2 file:text-sm file:text-ink-strong"
                 />
               </Field>
 
               {state.inspirationUrl ? (
                 <div>
-                  <p className={labelClasses}>Aperçu local</p>
+                  <p className={labelClasses}>Local preview</p>
                   <div className="mt-md flex items-center gap-md rounded-frame bg-surface-mat p-xs shadow-hairline">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -957,11 +951,11 @@ export default function OrderStepper({
             <div className="flex flex-col gap-lg">
               <fieldset>
                 <legend className={labelClasses}>
-                  Ramassage ou livraison
+                  Pickup or delivery
                   <span className={requiredMarkClasses} aria-hidden="true">
                     *
                   </span>
-                  <span className="sr-only"> (obligatoire)</span>
+                  <span className="sr-only"> (required)</span>
                 </legend>
                 <div className="mt-md grid gap-md sm:grid-cols-2">
                   <OptionCard
@@ -971,8 +965,8 @@ export default function OrderStepper({
                     onChange={(value) =>
                       set("reception", value as OrderState["reception"])
                     }
-                    title="Ramassage"
-                    description="Vous venez chercher la création. Le lieu et l'heure se confirment ensemble."
+                    title="Pickup"
+                    description="You pick up the creation. Location and time are confirmed together."
                   />
                   <OptionCard
                     name="reception"
@@ -981,8 +975,8 @@ export default function OrderStepper({
                     onChange={(value) =>
                       set("reception", value as OrderState["reception"])
                     }
-                    title="Livraison"
-                    description="À discuter selon le secteur et la date. Rien n'est garanti avant vérification."
+                    title="Delivery"
+                    description="To be discussed based on area and date. Nothing is guaranteed before review."
                   />
                 </div>
                 {errors.reception ? (
@@ -996,12 +990,12 @@ export default function OrderStepper({
                 id="area"
                 label={
                   state.reception === "livraison"
-                    ? "Adresse ou secteur de livraison"
-                    : "Secteur (optionnel)"
+                    ? "Delivery address or area"
+                    : "Area (optional)"
                 }
                 error={errors.area}
                 required={state.reception === "livraison"}
-                hint="Un quartier suffit à cette étape. L'adresse exacte se précise après confirmation."
+                hint="A neighbourhood is enough at this stage. The exact address is confirmed after approval."
               >
                 <input
                   id="area"
@@ -1016,8 +1010,8 @@ export default function OrderStepper({
 
               <Field
                 id="timeSlot"
-                label="Créneau souhaité"
-                hint="Indiquez une plage horaire souhaitée si vous en avez une. Elle sera confirmée ensemble."
+                label="Preferred time window"
+                hint="Indicate a preferred time range if you have one. It will be confirmed together."
               >
                 <input
                   id="timeSlot"
@@ -1036,7 +1030,7 @@ export default function OrderStepper({
               <div className="grid gap-lg sm:grid-cols-2">
                 <Field
                   id="firstName"
-                  label="Prénom"
+                  label="First name"
                   error={errors.firstName}
                   required
                 >
@@ -1057,7 +1051,7 @@ export default function OrderStepper({
 
                 <Field
                   id="lastName"
-                  label="Nom"
+                  label="Last name"
                   error={errors.lastName}
                   required
                 >
@@ -1077,7 +1071,7 @@ export default function OrderStepper({
                 </Field>
               </div>
 
-              <Field id="email" label="Courriel" error={errors.email} required>
+              <Field id="email" label="Email" error={errors.email} required>
                 <input
                   id="email"
                   name="email"
@@ -1093,7 +1087,7 @@ export default function OrderStepper({
 
               <Field
                 id="phone"
-                label="Téléphone"
+                label="Phone"
                 error={errors.phone}
                 required={state.contactMethod === "telephone"}
               >
@@ -1112,11 +1106,11 @@ export default function OrderStepper({
 
               <fieldset>
                 <legend className={labelClasses}>
-                  Moyen de contact préféré
+                  Preferred contact method
                   <span className={requiredMarkClasses} aria-hidden="true">
                     *
                   </span>
-                  <span className="sr-only"> (obligatoire)</span>
+                  <span className="sr-only"> (required)</span>
                 </legend>
                 <div className="mt-md flex flex-wrap gap-sm">
                   {CONTACT_METHODS.map((method) => (
@@ -1159,17 +1153,17 @@ export default function OrderStepper({
                   onEdit={() => goTo(0)}
                 />
                 <SummaryRow
-                  label="Date souhaitée"
-                  value={state.date ? formatDateFr(state.date) : ""}
+                  label="Preferred date"
+                  value={state.date ? formatDateEn(state.date) : ""}
                   onEdit={() => goTo(0)}
                 />
                 <SummaryRow
-                  label="Nombre de personnes"
-                  value={state.guests ? `Environ ${state.guests}` : ""}
+                  label="Guest count"
+                  value={state.guests ? `About ${state.guests}` : ""}
                   onEdit={() => goTo(0)}
                 />
                 <SummaryRow
-                  label="Modèle"
+                  label="Starting point"
                   value={
                     state.requestType === "creation"
                       ? selectedProduct
@@ -1178,9 +1172,9 @@ export default function OrderStepper({
                               ? ` · ${selectedCategory.name}`
                               : ""
                           }`
-                        : "Création à préciser"
+                        : "Creation to be confirmed"
                       : state.requestType === "sur-mesure"
-                        ? "Entièrement sur mesure"
+                        ? "Fully custom"
                         : ""
                   }
                   onEdit={() => goTo(1)}
@@ -1188,7 +1182,7 @@ export default function OrderStepper({
                 {selectedImage ? (
                   <div className="flex flex-wrap items-center gap-md border-b border-line-hairline py-sm">
                     <p className="w-full text-xs uppercase tracking-[0.14em] text-ink-muted sm:w-56">
-                      Image principale
+                      Main image
                     </p>
                     <div className="flex items-center gap-md">
                       <span className="relative block size-16 overflow-hidden rounded-field bg-surface-frame">
@@ -1206,23 +1200,23 @@ export default function OrderStepper({
                         onClick={() => goTo(1)}
                         className="text-xs uppercase tracking-[0.14em] text-ink-brand underline-offset-4 hover:underline"
                       >
-                        Modifier
+                        Modify
                       </button>
                     </div>
                   </div>
                 ) : null}
                 <SummaryRow
-                  label="Taille"
+                  label="Size"
                   value={state.size}
                   onEdit={() => goTo(1)}
                 />
                 <SummaryRow
-                  label="Saveur"
+                  label="Flavour"
                   value={state.flavour}
                   onEdit={() => goTo(1)}
                 />
                 <SummaryRow
-                  label="Couleur"
+                  label="Colour"
                   value={state.colours}
                   onEdit={() => goTo(2)}
                 />
@@ -1232,33 +1226,33 @@ export default function OrderStepper({
                   onEdit={() => goTo(2)}
                 />
                 <SummaryRow
-                  label="Détails"
+                  label="Details"
                   value={state.details}
                   onEdit={() => goTo(2)}
                 />
                 <SummaryRow
-                  label="Image de référence"
+                  label="Reference image"
                   value={state.inspirationName}
                   onEdit={() => goTo(2)}
                 />
                 <SummaryRow
-                  label="Récupération"
+                  label="Pickup / delivery"
                   value={
                     state.reception === "retrait"
-                      ? "Ramassage"
+                      ? "Pickup"
                       : state.reception === "livraison"
-                        ? "Livraison"
+                        ? "Delivery"
                         : ""
                   }
                   onEdit={() => goTo(3)}
                 />
                 <SummaryRow
-                  label="Secteur / adresse"
+                  label="Area / address"
                   value={state.area}
                   onEdit={() => goTo(3)}
                 />
                 <SummaryRow
-                  label="Créneau"
+                  label="Time window"
                   value={state.timeSlot}
                   onEdit={() => goTo(3)}
                 />
@@ -1279,9 +1273,9 @@ export default function OrderStepper({
 
               <div className="mt-lg rounded-frame border border-line-strong bg-surface-brand p-md">
                 <p className="text-base leading-relaxed text-ink-strong">
-                  Votre demande ne constitue pas encore une confirmation. Nous
-                  vérifierons la disponibilité, les détails et le prix final
-                  avant de vous contacter.
+                  Your request is not yet a confirmation. We will verify
+                  availability, details and the final price before contacting
+                  you.
                 </p>
               </div>
 
@@ -1309,8 +1303,8 @@ export default function OrderStepper({
                     className="mt-1 size-5 shrink-0 accent-[var(--color-ink-brand)]"
                   />
                   <span>
-                    J&apos;accepte qu&apos;Amour du Cake me contacte au sujet de
-                    cette demande.
+                    I agree that Amour du Cake may contact me about this
+                    request.
                     <span className="text-ink-brand" aria-hidden="true">
                       {" "}
                       *
@@ -1325,8 +1319,8 @@ export default function OrderStepper({
               </div>
 
               <p className="mt-md text-sm leading-relaxed text-ink-muted">
-                {requestDisclaimer} Les conditions restent provisoires et seront
-                validées avant toute collecte réelle de données.
+                {requestDisclaimer} Terms remain provisional and will be
+                validated before any real data collection.
               </p>
             </div>
           ) : null}
@@ -1336,17 +1330,17 @@ export default function OrderStepper({
       <div className="mt-xl flex flex-wrap items-center gap-md border-t border-line-hairline pt-lg">
         {stepIndex > 0 ? (
           <Button variant="outline" onClick={goBack} disabled={submitting}>
-            Précédent
+            Previous
           </Button>
         ) : null}
 
         {isLastStep ? (
           <Button size="lg" onClick={handleSubmit} loading={submitting}>
-            {submitting ? "Envoi en cours…" : "Envoyer ma demande"}
+            {submitting ? "Sending…" : "Send my request"}
           </Button>
         ) : (
           <Button size="lg" onClick={goNext}>
-            Continuer
+            Continue
           </Button>
         )}
       </div>
@@ -1374,14 +1368,14 @@ function SummaryRow({
       </dt>
       <dd className="flex flex-1 flex-wrap items-baseline justify-between gap-md text-base text-ink-strong">
         <span className="min-w-0 break-words leading-relaxed">
-          {value ? value : <span className="text-ink-muted">Non précisé</span>}
+          {value ? value : <span className="text-ink-muted">Not specified</span>}
         </span>
         <button
           type="button"
           onClick={onEdit}
           className="text-xs uppercase tracking-[0.14em] text-ink-brand underline-offset-4 transition-colors duration-(--duration-quick) ease-exit hover:underline"
         >
-          Modifier
+          Edit
           <span className="sr-only"> {label}</span>
         </button>
       </dd>

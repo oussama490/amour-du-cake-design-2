@@ -5,57 +5,57 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "Sur mesure",
+  title: "Custom",
   description:
-    "Comment se construit un gâteau entièrement personnalisé chez Amour du Cake : vos choix, l'image d'inspiration, l'étude de la demande et la confirmation.",
+    "How a fully custom cake is built at Amour du Cake: your choices, inspiration image, request review and confirmation.",
 };
 
 const chapters = [
   {
     number: "01",
-    title: "Ce que vous choisissez",
+    title: "What you choose",
     body: [
-      "L'occasion donne le ton : un anniversaire d'enfant et un mariage n'appellent pas la même pièce. À partir de là se décident les couleurs, le format, le message à écrire et le style du décor.",
-      "Rien n'est imposé. Si vous n'avez qu'une intuition ou une couleur en tête, cela suffit pour commencer.",
+      "The occasion sets the tone: a child's birthday and a wedding call for very different pieces. From there come the colours, size, message and décor style.",
+      "Nothing is imposed. If you only have a feeling or a colour in mind, that's enough to begin.",
     ],
   },
   {
     number: "02",
-    title: "Le rôle d'une image",
+    title: "The role of an image",
     body: [
-      "Une image d'inspiration vaut souvent mieux qu'un long texte. Elle montre une ambiance, une palette, une texture, une silhouette.",
-      "Elle peut venir d'un réseau social, d'une photographie de famille ou d'une création déjà réalisée par Amour du Cake.",
+      "An inspiration image is often worth more than a long text. It shows a mood, a palette, a texture, a silhouette.",
+      "It may come from social media, a family photo or a creation already made by Amour du Cake.",
     ],
   },
   {
     number: "03",
-    title: "Inspiration n'est pas reproduction",
+    title: "Inspiration is not reproduction",
     body: [
-      "Une image guide le travail, elle ne le décalque pas. Chaque pièce est faite à la main : les proportions, les matières et les finitions sont réinterprétées.",
-      "Le résultat ressemble à votre référence dans l'esprit, pas au pixel près. C'est aussi ce qui le rend unique.",
+      "An image guides the work; it does not copy it. Every piece is made by hand: proportions, materials and finishes are reinterpreted.",
+      "The result echoes your reference in spirit, not pixel for pixel. That's also what makes it unique.",
     ],
   },
   {
     number: "04",
-    title: "L'étude de la demande",
+    title: "Reviewing the request",
     body: [
-      "Une fois la demande envoyée, elle est lue en entier : l'occasion, la date, le nombre approximatif de personnes, le décor souhaité et la faisabilité de l'ensemble.",
-      "Cette étape existe précisément pour éviter les promesses qui ne tiennent pas.",
+      "Once the request is sent, it is read in full: the occasion, date, approximate guest count, desired décor and overall feasibility.",
+      "This step exists precisely to avoid promises that cannot be kept.",
     ],
   },
   {
     number: "05",
-    title: "La confirmation",
+    title: "Confirmation",
     body: [
-      "Le prix et la disponibilité sont communiqués après cette étude, jamais avant. Tant qu'Amour du Cake ne vous a pas répondu, aucune date n'est réservée.",
-      "Vous restez libre à ce moment-là : la demande n'engage à rien.",
+      "Price and availability are shared after this review, never before. Until Amour du Cake replies, no date is reserved.",
+      "You remain free at that point: the request commits you to nothing.",
     ],
   },
   {
     number: "06",
-    title: "Retrait ou livraison",
+    title: "Pickup or delivery",
     body: [
-      "Vous indiquez votre préférence dans le formulaire. Les modalités exactes se règlent ensemble une fois la création confirmée.",
+      "You indicate your preference in the form. Exact arrangements are settled together once the creation is confirmed.",
     ],
   },
 ];
@@ -64,17 +64,17 @@ export default function SurMesurePage() {
   return (
     <>
       <PageHero
-        label="Le sur-mesure"
+        label="Custom cakes"
         title={
           <>
-            Une idée, une date,
-            <br className="hidden sm:block" /> et tout se construit ensuite.
+            An idea, a date,
+            <br className="hidden sm:block" /> and everything builds from there.
           </>
         }
-        lead="Le sur-mesure n'est pas une option compliquée : c'est simplement la façon dont chaque pièce est pensée. Voici comment cela se passe, étape par étape."
+        lead="Custom is not a complicated option: it's simply how every piece is thought through. Here's how it works, step by step."
         aside={
           <Button href="/commander" size="lg">
-            Commencer ma demande
+            Start my request
           </Button>
         }
       />
@@ -130,8 +130,8 @@ export default function SurMesurePage() {
                   <Reveal delay={140} className="mt-lg">
                     <HandmadeVideo />
                     <p className="mt-sm text-sm leading-relaxed text-ink-muted">
-                      Dans l&apos;atelier : le geste guide chaque finition —
-                      votre référence inspire, elle ne se copie pas.
+                      In the studio: the hand guides every finish — your
+                      reference inspires; it is not copied.
                     </p>
                   </Reveal>
                 ) : null}
@@ -146,12 +146,12 @@ export default function SurMesurePage() {
           <div className="grid gap-lg lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
               <p className="font-display text-[clamp(1.8rem,1.2rem+2.8vw,3.2rem)] font-light leading-[1.08] text-balance">
-                Décrivez votre idée. Le reste se discute.
+                Describe your idea. The rest is a conversation.
               </p>
             </Reveal>
             <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
               <Button href="/commander" variant="inverse" size="lg">
-                Commander maintenant
+                Order now
               </Button>
             </Reveal>
           </div>

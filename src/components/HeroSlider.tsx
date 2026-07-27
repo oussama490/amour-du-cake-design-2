@@ -131,26 +131,26 @@ export default function HeroSlider() {
           <div className="relative z-10 order-2 flex flex-col justify-center gap-md px-sm py-lg sm:px-[18px] lg:order-1 lg:gap-lg lg:px-lg lg:py-xl">
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink-brand">
-                Des gâteaux créés pour vous
+                Cakes made for you
               </p>
               <h1
                 id={labelId}
                 className="mt-sm font-display text-[clamp(1.9rem,1.3rem+2.4vw,2.85rem)] font-light leading-[1.08] tracking-[-0.02em] text-ink-strong"
               >
-                Votre idée devient une création unique
+                Your idea becomes a one-of-a-kind creation
               </h1>
               <p className="mt-sm max-w-[42ch] text-base leading-relaxed text-ink-muted">
-                Personnalisez le thème, les couleurs et les détails pour
-                célébrer votre moment à votre façon.
+                Customize the theme, colours and details to celebrate your
+                moment your way.
               </p>
             </div>
 
             <div className="flex flex-col gap-sm sm:flex-row sm:flex-wrap">
               <Button href="/commander" size="lg">
-                Créer mon gâteau
+                Create my cake
               </Button>
               <Button href="/creations" variant="outline" size="lg">
-                Découvrir les créations
+                Browse creations
               </Button>
             </div>
 
@@ -166,7 +166,7 @@ export default function HeroSlider() {
                   <button
                     key={slide.id}
                     type="button"
-                    aria-label={`Aller à la photo ${slideIndex + 1}`}
+                    aria-label={`Go to photo ${slideIndex + 1}`}
                     aria-current={slideIndex === index ? "true" : undefined}
                     onClick={() => setIndex(slideIndex)}
                     className="relative z-10 inline-flex h-11 w-11 items-center justify-center"
@@ -186,7 +186,7 @@ export default function HeroSlider() {
                   type="button"
                   onClick={() => go(index - 1)}
                   className="relative z-10 inline-flex size-11 items-center justify-center rounded-frame border border-line-strong text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-accent-blush"
-                  aria-label="Photo précédente"
+                  aria-label="Previous photo"
                 >
                   <svg
                     width="18"
@@ -208,7 +208,7 @@ export default function HeroSlider() {
                   type="button"
                   onClick={() => go(index + 1)}
                   className="relative z-10 inline-flex size-11 items-center justify-center rounded-frame border border-line-strong text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-accent-blush"
-                  aria-label="Photo suivante"
+                  aria-label="Next photo"
                 >
                   <svg
                     width="18"
@@ -248,7 +248,7 @@ export default function HeroSlider() {
                     }`}
                     style={
                       {
-                        backgroundColor: slide.backgroundColor ?? "#f3ebe3",
+                        backgroundColor: slide.backgroundColor ?? "#FFFBF8",
                         transitionProperty: "opacity",
                         transitionDuration: `${TRANSITION_DURATION}ms`,
                         transitionTimingFunction: "cubic-bezier(0.22,1,0.36,1)",

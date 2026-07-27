@@ -93,16 +93,16 @@ export default function HandmadeVideo({ className = "" }: HandmadeVideoProps) {
   return (
     <figure
       ref={rootRef}
-      className={`mx-auto w-full max-w-[420px] overflow-hidden rounded-frame bg-[#f0ebe4] shadow-hairline ${className}`}
+      className={`mx-auto w-full max-w-[420px] overflow-hidden rounded-frame bg-surface-frame shadow-hairline ${className}`}
     >
       <div className="relative w-full" style={{ aspectRatio: "720 / 1280" }}>
         {failed ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-sm px-md text-center">
             <p className="font-display text-xl font-light text-ink-strong">
-              Vidéo temporairement indisponible
+              Video temporarily unavailable
             </p>
             <p className="max-w-[36ch] text-sm leading-relaxed text-ink-muted">
-              Le travail artisanal se poursuit dans l&apos;atelier.
+              The handmade work continues in the studio.
             </p>
           </div>
         ) : (
@@ -116,14 +116,14 @@ export default function HandmadeVideo({ className = "" }: HandmadeVideoProps) {
               autoPlay={!reducedMotion}
               preload="metadata"
               poster="/images/cakes/cake-02.webp"
-              aria-label="Préparation artisanale d'un gâteau Amour du Cake"
+              aria-label="Handmade preparation of an Amour du Cake creation"
               aria-labelledby={labelId}
               onError={() => setFailed(true)}
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
             >
               <source src="/videos/handmade.mp4" type="video/mp4" />
-              Votre navigateur ne prend pas en charge cette vidéo.
+              Your browser does not support this video.
             </video>
 
             <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-strong/30 to-transparent p-sm pt-xl">
@@ -134,7 +134,7 @@ export default function HandmadeVideo({ className = "" }: HandmadeVideoProps) {
                   aria-pressed={playing}
                   className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-frame bg-ink-inverse/92 px-md text-sm font-medium text-ink-brand"
                 >
-                  {playing ? "Pause" : "Lecture"}
+                  {playing ? "Pause" : "Play"}
                 </button>
               </div>
             </div>
@@ -142,7 +142,7 @@ export default function HandmadeVideo({ className = "" }: HandmadeVideoProps) {
         )}
       </div>
       <figcaption id={labelId} className="sr-only">
-        Vidéo de l&apos;atelier Amour du Cake : préparation artisanale.
+        Amour du Cake studio video: handmade preparation.
       </figcaption>
     </figure>
   );

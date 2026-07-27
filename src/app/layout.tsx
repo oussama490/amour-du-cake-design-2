@@ -22,15 +22,15 @@ const karla = Karla({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} — Gâteaux personnalisés à Montréal`,
+    default: `${siteName} — Custom cakes in Montreal`,
     template: `%s — ${siteName}`,
   },
   description: siteDescription,
   openGraph: {
     type: "website",
-    locale: "fr_CA",
+    locale: "en_CA",
     siteName,
-    title: `${siteName} — Gâteaux personnalisés à Montréal`,
+    title: `${siteName} — Custom cakes in Montreal`,
     description: siteDescription,
   },
 };
@@ -53,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${fraunces.variable} ${karla.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${karla.variable}`}>
       <body>
         <noscript>
           <style>
@@ -67,14 +67,14 @@ export default function RootLayout({
         />
 
         <a
-          href="#contenu"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-sm focus:top-sm focus:z-[60] focus:rounded-frame focus:bg-ink-brand focus:px-md focus:py-xs focus:text-sm focus:text-ink-inverse"
+          href="#content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-sm focus:top-sm focus:z-[60] focus:rounded-frame focus:bg-pink focus:px-md focus:py-xs focus:text-sm focus:text-ink-strong"
         >
-          Aller au contenu
+          Skip to content
         </a>
 
         <SiteHeader />
-        <main id="contenu">{children}</main>
+        <main id="content">{children}</main>
         <SiteFooter />
       </body>
     </html>

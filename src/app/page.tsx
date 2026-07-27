@@ -15,7 +15,7 @@ import {
 } from "@/data/products";
 import Link from "next/link";
 
-/** Ne pas répéter immédiatement les créations du hero (Mom, Baby Boy). */
+/** Do not repeat hero creations immediately (Mom, Baby Boy). */
 const HERO_OVERLAP_SLUGS = new Set([
   "ourson-nuages",
   "rose-sucree-lettres-dorees",
@@ -35,9 +35,9 @@ export default function Home() {
         <div className="mx-auto max-w-[1320px] px-sm py-md lg:px-lg">
           <ul className="grid gap-sm text-center sm:grid-cols-3">
             {[
-              "Fait à la main, une pièce à la fois",
-              "Personnalisation complète",
-              "Prix et disponibilité confirmés avant engagement",
+              "Handmade, one piece at a time",
+              "Fully customizable",
+              "Price and availability confirmed before commitment",
             ].map((item) => (
               <li
                 key={item}
@@ -62,20 +62,20 @@ export default function Home() {
         <div className="mx-auto max-w-[1320px] px-sm py-xl lg:px-lg lg:py-2xl">
           <div className="grid gap-lg lg:grid-cols-12 lg:items-start">
             <SectionHeading
-              label="Comment commander"
+              label="How to order"
               number="01"
-              title="Trois étapes, sans mauvaise surprise."
-              lead="Une demande ouvre l'échange. Rien n'est arrêté avant la confirmation d'Amour du Cake."
+              title="Three steps, no surprises."
+              lead="A request opens the conversation. Nothing is final until Amour du Cake confirms."
               className="lg:col-span-5"
             />
             <div className="lg:col-span-6 lg:col-start-7">
               <ProcessSteps />
               <div className="mt-lg flex flex-wrap gap-sm">
                 <Button href="/commander" size="lg">
-                  Commencer ma demande
+                  Start my request
                 </Button>
                 <Button href="/faq" variant="outline" size="lg">
-                  Lire la FAQ
+                  Read the FAQ
                 </Button>
               </div>
             </div>
@@ -87,17 +87,17 @@ export default function Home() {
         <div className="mx-auto max-w-[1320px] px-sm py-xl lg:px-lg lg:py-2xl">
           <div className="mx-auto mb-lg max-w-[40rem] text-center">
             <EditorialLabel number="02" className="justify-center">
-              Notre atelier
+              Our studio
             </EditorialLabel>
             <Reveal delay={80}>
               <h2 className="mt-md font-display text-[clamp(1.75rem,1.15rem+2vw,2.6rem)] font-light text-ink-strong">
-                Fait à la main, avec attention
+                Handmade, with care
               </h2>
             </Reveal>
             <Reveal delay={120}>
               <p className="mx-auto mt-md max-w-[46ch] text-base leading-relaxed text-ink-muted">
-                Chaque création est préparée avec soin, des premières couches
-                jusqu&apos;aux dernières finitions.
+                Every creation is prepared with care, from the first layers to
+                the final finishes.
               </p>
             </Reveal>
           </div>
@@ -106,7 +106,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={200} className="mt-lg flex justify-center">
             <Button href="/commander" size="lg">
-              Créer mon gâteau
+              Create my cake
             </Button>
           </Reveal>
         </div>
@@ -120,29 +120,29 @@ export default function Home() {
                 Questions
               </p>
               <h2 className="mt-xs font-display text-2xl font-light text-ink-strong">
-                Avant d&apos;envoyer votre demande
+                Before you send your request
               </h2>
             </div>
             <Link
               href="/faq"
               className="text-sm text-ink-brand underline-offset-4 hover:underline"
             >
-              Toutes les questions →
+              All questions →
             </Link>
           </div>
           <ul className="mt-lg grid gap-md md:grid-cols-3">
             {[
               {
-                q: "Ma demande est-elle une commande ?",
-                a: "Non. Elle ouvre l'échange. Prix et disponibilité sont confirmés ensuite.",
+                q: "Is my request an order?",
+                a: "No. It opens the conversation. Price and availability are confirmed afterward.",
               },
               {
-                q: "Puis-je personnaliser une création ?",
-                a: "Oui. Couleurs, format, message et décor se discutent au cas par cas.",
+                q: "Can I customize a creation?",
+                a: "Yes. Colours, size, message and décor are discussed case by case.",
               },
               {
-                q: "Le paiement se fait-il en ligne ?",
-                a: "Pas encore sur ce site. Les modalités se règlent après confirmation.",
+                q: "Is payment online?",
+                a: "Not on this site yet. Arrangements are settled after confirmation.",
               },
             ].map((item) => (
               <li
@@ -165,28 +165,27 @@ export default function Home() {
         <div className="mx-auto max-w-[1320px] px-sm py-xl text-center lg:px-lg lg:py-2xl">
           <Reveal>
             <EditorialLabel tone="inverse" className="justify-center">
-              Prêt à commencer
+              Ready to begin
             </EditorialLabel>
           </Reveal>
           <Reveal delay={80}>
             <p className="mx-auto mt-md max-w-[18ch] font-display text-[clamp(1.9rem,1.2rem+2.8vw,3rem)] font-light leading-[1.05]">
-              Décrivez votre gâteau idéal.
+              Describe your ideal cake.
             </p>
           </Reveal>
           <Reveal delay={140}>
             <p className="mx-auto mt-md max-w-[40ch] text-base text-ink-inverse-muted">
-              Votre demande ne constitue pas encore une confirmation. Nous
-              vérifierons la disponibilité, les détails et le prix final avant
-              de vous contacter.
+              Your request is not yet a confirmation. We will verify
+              availability, details and the final price before contacting you.
             </p>
           </Reveal>
           <Reveal delay={200}>
             <div className="mt-lg flex flex-wrap justify-center gap-sm">
               <Button href="/commander" variant="inverse" size="lg">
-                Commander maintenant
+                Order now
               </Button>
               <Button href="/creations" variant="outline-inverse" size="lg">
-                Voir les créations
+                View creations
               </Button>
             </div>
           </Reveal>

@@ -1,4 +1,4 @@
-const MESSAGE = "Information à confirmer avec la cliente avant publication.";
+const MESSAGE = "Information to confirm with the client before publication.";
 
 type ContentToConfirmProps = {
   /** Précise de quelle information il s'agit, sans jamais en inventer la valeur. */

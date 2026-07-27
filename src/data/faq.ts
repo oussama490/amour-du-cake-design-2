@@ -1,7 +1,7 @@
 export type FaqItem = {
   id: string;
   question: string;
-  /** `null` lorsque la réponse dépend d'une information non confirmée. */
+  /** `null` when the answer depends on information that is not yet confirmed. */
   answer: string | null;
 };
 
@@ -14,155 +14,155 @@ export type FaqTheme = {
 export const faqThemes: FaqTheme[] = [
   {
     id: "demande-et-confirmation",
-    title: "Demande et confirmation",
+    title: "Request and confirmation",
     items: [
       {
         id: "comment-commander",
-        question: "Comment se passe une demande ?",
+        question: "How does a cake request work?",
         answer:
-          "Vous remplissez le formulaire de commande en décrivant l'occasion, le nombre approximatif de personnes, vos préférences et la date souhaitée. Amour du Cake étudie la demande, puis revient vers vous pour confirmer le prix et la disponibilité.",
+          "You fill out the order form with the occasion, an approximate guest count, your preferences and the preferred date. Amour du Cake reviews the request, then replies to confirm the price and availability.",
       },
       {
         id: "demande-vaut-commande",
-        question: "Ma demande vaut-elle une commande confirmée ?",
+        question: "Does my request confirm an order?",
         answer:
-          "Non. L'envoi d'une demande ne garantit ni le prix, ni la disponibilité, ni la date. La commande n'existe qu'une fois qu'Amour du Cake vous a répondu et que vous avez confirmé ensemble.",
+          "No. Sending a request does not guarantee the price, availability or date. An order exists only after Amour du Cake has replied and you have confirmed the details together.",
       },
       {
         id: "paiement-en-ligne",
-        question: "Puis-je payer directement sur le site ?",
+        question: "Can I pay directly on the website?",
         answer:
-          "Non. Le site sert à envoyer une demande détaillée, pas à acheter immédiatement. Les modalités de règlement se discutent après la confirmation.",
+          "No. The website is for sending a detailed cake request, not for buying immediately. Payment arrangements are discussed after confirmation.",
       },
       {
         id: "delai-de-reponse",
-        question: "Sous quel délai vais-je recevoir une réponse ?",
+        question: "How quickly will I receive a reply?",
         answer: null,
       },
     ],
   },
   {
     id: "personnalisation",
-    title: "Personnalisation",
+    title: "Customization",
     items: [
       {
         id: "elements-personnalisables",
-        question: "Qu'est-ce qui peut être personnalisé ?",
+        question: "What can be customized?",
         answer:
-          "L'occasion, les couleurs, les dimensions, la saveur, le message et le décor se discutent au cas par cas. Une création présentée dans la galerie peut servir de point de départ et être adaptée.",
+          "The occasion, colours, size, flavour, message and décor are discussed case by case. A creation shown in the gallery can serve as a starting point and be adapted.",
       },
       {
         id: "image-inspiration",
-        question: "Puis-je envoyer une image d'inspiration ?",
+        question: "Can I send an inspiration image?",
         answer:
-          "Oui. Le formulaire prévoit une zone pour joindre une image. Elle sert à comprendre l'ambiance, les couleurs et le style que vous recherchez.",
+          "Yes. The form includes a place to attach an image. It helps convey the mood, colours and style you are looking for.",
       },
       {
         id: "copie-exacte",
-        question: "Mon gâteau sera-t-il la copie exacte de l'image envoyée ?",
+        question: "Will my cake be an exact copy of the image I send?",
         answer:
-          "Non. Une image guide le travail, mais chaque pièce est faite à la main et réinterprétée. Le résultat s'inspire de votre référence sans la reproduire à l'identique.",
+          "No. An image guides the work, but every piece is handmade and reinterpreted. The result takes inspiration from your reference without reproducing it exactly.",
       },
       {
         id: "saveurs-disponibles",
-        question: "Quelles saveurs et garnitures sont proposées ?",
+        question: "Which flavours and fillings are available?",
         answer: null,
       },
       {
         id: "tailles-et-parts",
-        question: "Quelles tailles et combien de parts sont possibles ?",
+        question: "Which sizes and how many servings are possible?",
         answer: null,
       },
     ],
   },
   {
     id: "prix",
-    title: "Prix",
+    title: "Pricing",
     items: [
       {
         id: "affichage-des-prix",
-        question: "Pourquoi aucun prix n'est affiché ?",
+        question: "Why are no prices listed?",
         answer:
-          "Chaque pièce est différente : la taille, le décor et le temps de travail varient d'une demande à l'autre. Le prix est communiqué après l'étude de votre demande.",
+          "Every piece is different: size, décor and making time vary from one request to another. The price is shared after your request has been reviewed.",
       },
       {
         id: "grille-tarifaire",
-        question: "Existe-t-il une fourchette de prix indicative ?",
+        question: "Is there an indicative price range?",
         answer: null,
       },
       {
         id: "acompte",
-        question: "Un acompte est-il demandé ?",
+        question: "Is a deposit required?",
         answer: null,
       },
     ],
   },
   {
     id: "delais",
-    title: "Délais",
+    title: "Lead times",
     items: [
       {
         id: "delai-minimum",
-        question: "Combien de temps à l'avance faut-il commander ?",
+        question: "How far in advance should I order?",
         answer: null,
       },
       {
         id: "demande-urgente",
-        question: "Les demandes de dernière minute sont-elles acceptées ?",
+        question: "Are last-minute requests accepted?",
         answer: null,
       },
     ],
   },
   {
     id: "retrait-et-livraison",
-    title: "Retrait et livraison",
+    title: "Pickup and delivery",
     items: [
       {
         id: "retrait-ou-livraison",
-        question: "Retrait ou livraison ?",
+        question: "Pickup or delivery?",
         answer:
-          "Les deux se discutent. Vous indiquez votre préférence dans le formulaire, et les modalités sont réglées ensemble une fois la création confirmée.",
+          "Both can be discussed. You note your preference in the form, and the arrangements are settled together once the creation is confirmed.",
       },
       {
         id: "zone-de-livraison",
-        question: "Quelle est la zone de livraison ?",
+        question: "What is the delivery area?",
         answer: null,
       },
       {
         id: "adresse-de-retrait",
-        question: "Où se fait le retrait ?",
+        question: "Where is pickup?",
         answer: null,
       },
     ],
   },
   {
     id: "allergenes",
-    title: "Allergènes",
+    title: "Allergens",
     items: [
       {
         id: "allergenes-presents",
-        question: "Quels allergènes sont présents dans les préparations ?",
+        question: "Which allergens are present in the cakes?",
         answer: null,
       },
       {
         id: "adaptations-alimentaires",
-        question: "Les demandes sans gluten ou sans lactose sont-elles possibles ?",
+        question: "Are gluten-free or lactose-free requests possible?",
         answer: null,
       },
     ],
   },
   {
     id: "modification-et-annulation",
-    title: "Modification et annulation",
+    title: "Changes and cancellation",
     items: [
       {
         id: "modifier-une-demande",
-        question: "Puis-je modifier ma demande après l'avoir envoyée ?",
+        question: "Can I change my request after sending it?",
         answer: null,
       },
       {
         id: "annuler-une-commande",
-        question: "Comment annuler une commande confirmée ?",
+        question: "How do I cancel a confirmed order?",
         answer: null,
       },
     ],

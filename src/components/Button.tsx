@@ -44,14 +44,15 @@ const sizes: Record<ButtonSize, string> = {
 };
 
 const variants: Record<ButtonVariant, string> = {
+  /* Pink fill + dark brown text: white-on-pink fails WCAG AA at #D98FA3. */
   solid:
-    "bg-ink-brand text-ink-inverse hover:bg-ink-strong hover:shadow-hairline-strong",
+    "bg-pink text-ink-strong hover:bg-pink-hover hover:shadow-hairline-strong",
   outline:
-    "border border-ink-brand text-ink-brand hover:bg-accent-blush hover:text-ink-strong",
-  inverse: "bg-ink-inverse text-ink-brand hover:bg-accent-blush",
+    "border border-pink text-ink-brand hover:bg-pink-soft hover:text-ink-strong",
+  inverse: "bg-ink-inverse text-ink-strong hover:bg-pink-soft",
   "outline-inverse":
     "border border-line-inverse text-ink-inverse hover:bg-line-inverse",
-  ghost: "text-ink-brand hover:bg-surface-brand",
+  ghost: "text-ink-brand hover:bg-pink-soft",
 };
 
 export default function Button(props: ButtonProps) {

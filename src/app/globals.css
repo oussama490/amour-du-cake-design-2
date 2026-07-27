@@ -1,33 +1,54 @@
 @import "tailwindcss";
 
+/*
+ * Phase 2 working palette (client-approved direction: white / pink / light warm brown).
+ * Previous burgundy direction is superseded. All component colour must use these
+ * semantic tokens — never raw HEX — so the primary pink can be swapped later.
+ */
 @theme static {
   /* Surfaces */
-  --color-surface-base: #fcf7f0;
-  --color-surface-brand: #fdefdf;
-  --color-surface-mat: #f6ede3;
-  /* Intérieur des cadres : neutre froid accordé au fond des photographies. */
-  --color-surface-frame: #f5f5f3;
-  --color-surface-deep: #45192b;
+  --color-surface-base: #fffbf8; /* page background — dominant warm white */
+  --color-surface-brand: #ffffff; /* elevated / alternate white surface */
+  --color-surface-mat: #f8e8ed; /* soft pink surface — sparse use only */
+  --color-surface-frame: #f5efe9; /* photo frame interior — warm neutral */
+  --color-surface-deep: #49352d; /* dark warm brown for footer / deep CTA bands */
 
-  /* Encres — ink-muted assombri pour WCAG AA sur crème (~5.2:1 à 17 px). */
-  --color-ink-strong: #2a1a20;
-  --color-ink-brand: #7a2f4a;
-  /* Brun chocolat pour le texte secondaire — contraste AA sur crème. */
-  --color-ink-muted: #5c4033;
-  --color-ink-inverse: #fdefdf;
-  --color-ink-inverse-muted: #e3c3ca;
+  /* Ink / text */
+  --color-ink-strong: #49352d; /* primary dark brown text */
+  --color-ink-muted: #78635a; /* secondary brown text */
+  /*
+   * Interactive rose for text links / outlines: derived from primary dusty rose
+   * (#D98FA3) darkened for WCAG AA on warm white (~5.2:1). Do not use #D98FA3
+   * for small body text.
+   */
+  --color-ink-brand: #9b556b;
+  --color-ink-inverse: #fffbf8;
+  --color-ink-inverse-muted: #e8d9d0;
 
-  /* Accents */
-  --color-accent-blush: #fecdc6;
-  /* Dérivé de la cerise confite de la création turquoise. Usage rare. */
-  --color-accent-cherry: #c81e37;
+  /* Pink brand accents (fills / soft surfaces — not every section) */
+  --color-pink: #d98fa3; /* primary dusty rose */
+  --color-pink-hover: #c97890;
+  --color-pink-active: #986472; /* derived darker rose; white text AA on this */
+  --color-pink-soft: #f8e8ed;
 
-  /* Filets */
-  --color-line-hairline: #e9ddd1;
-  --color-line-strong: #d8c6b6;
-  --color-line-inverse: #713d51;
+  /* Supporting brown */
+  --color-brown-support: #c7a68b; /* light warm brown — accents/borders only */
+  --color-brown-border: #e8d9d0;
 
-  /* Espacements */
+  /* Legacy accent aliases mapped onto the new system */
+  --color-accent-blush: #f8e8ed;
+  --color-accent-cherry: #b4233f; /* functional error — not brand pink */
+
+  /* Lines */
+  --color-line-hairline: #e8d9d0;
+  --color-line-strong: #c7a68b;
+  --color-line-inverse: #78635a;
+
+  /* Focus / disabled */
+  --color-focus-ring: #9b556b;
+  --color-disabled: #e8d9d0;
+
+  /* Spacing scale */
   --spacing-2xs: 4px;
   --spacing-xs: 8px;
   --spacing-sm: 16px;
@@ -38,46 +59,46 @@
   --spacing-3xl: 144px;
 
   /*
-   * Échelle typographique.
-   * Courant : 17 px desktop / 16 px mobile (appliqué sur body).
-   * text-xs (13 px) : labels en capitales uniquement — jamais le sens principal.
-   * text-2xs (12 px) : décor pur.
+   * Type scale. Body: 16px mobile / 18px desktop (applied on body).
+   * text-xs: uppercase labels only. text-2xs: decorative only.
+   * WARNING: --spacing-2xl is 96px and silently overrides Tailwind max-w-2xl.
+   * Always use arbitrary max-w-[…] for reading widths.
    */
   --text-2xs: 0.75rem;
   --text-2xs--line-height: 1.5;
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.5;
-  --text-sm: 1rem; /* 16px */
+  --text-sm: 1rem;
   --text-sm--line-height: 1.65;
-  --text-base: 1.125rem; /* 18px — texte courant desktop */
+  --text-base: 1.125rem;
   --text-base--line-height: 1.65;
-  --text-lg: 1.1875rem; /* 19px */
+  --text-lg: 1.1875rem;
   --text-lg--line-height: 1.6;
-  --text-xl: 1.375rem; /* 22px */
+  --text-xl: 1.375rem;
   --text-xl--line-height: 1.4;
-  --text-2xl: 1.625rem; /* 26px */
+  --text-2xl: 1.625rem;
   --text-2xl--line-height: 1.3;
-  --text-3xl: 2rem; /* 32px */
+  --text-3xl: 2rem;
   --text-3xl--line-height: 1.2;
-  --text-4xl: 2.5rem; /* 40px */
+  --text-4xl: 2.5rem;
   --text-4xl--line-height: 1.12;
-  --text-5xl: 3.125rem; /* 50px */
+  --text-5xl: 3.125rem;
   --text-5xl--line-height: 1.06;
 
-  /* Rayons */
+  /* Radii — restrained, artisanal (not pill-heavy) */
   --radius-frame: 4px;
   --radius-field: 2px;
 
-  /* Ombres */
+  /* Shadows — hairline only, no heavy elevation */
   --shadow-hairline: 0 0 0 1px var(--color-line-hairline);
-  --shadow-hairline-strong: 0 0 0 1px #dccdbd;
+  --shadow-hairline-strong: 0 0 0 1px var(--color-brown-border);
 
-  /* Largeurs */
+  /* Containers */
   --container-editorial: 1180px;
   --container-wide: 1360px;
   --container-reading: 65ch;
 
-  /* Mouvement — plafonné à 600 ms */
+  /* Motion — capped at 600ms */
   --duration-quick: 160ms;
   --duration-settled: 280ms;
   --duration-slow: 520ms;
@@ -112,17 +133,23 @@
   }
 
   ::selection {
-    background-color: var(--color-accent-blush);
-    color: var(--color-ink-brand);
+    background-color: var(--color-pink-soft);
+    color: var(--color-ink-strong);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink-brand);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 3px;
   }
 
   [data-surface="deep"] :focus-visible {
-    outline-color: var(--color-accent-blush);
+    outline-color: var(--color-pink-soft);
+  }
+
+  /* Disabled native controls */
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
   }
 }
 
@@ -189,11 +216,9 @@
     background-color: var(--color-line-hairline);
   }
 
-  /* Feedback de sélection dans les formulaires */
   .option-selected-ring {
-    box-shadow: inset 0 0 0 1px var(--color-ink-brand);
+    box-shadow: inset 0 0 0 1px var(--color-pink);
   }
-
 }
 
 @keyframes entry-rise {
@@ -251,5 +276,4 @@
     transform: none !important;
     clip-path: none !important;
   }
-
 }

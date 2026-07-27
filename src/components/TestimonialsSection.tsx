@@ -12,10 +12,10 @@ export default function TestimonialsSection() {
     <section className="border-y border-line-hairline bg-surface-brand">
       <div className="mx-auto max-w-[1320px] px-sm py-xl lg:px-lg lg:py-2xl">
         <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink-brand">
-          Témoignages
+          Testimonials
         </p>
         <h2 className="mt-xs font-display text-[clamp(1.6rem,1.1rem+1.6vw,2.4rem)] font-light text-ink-strong">
-          Vos mots, notre plus belle récompense
+          Your words, our greatest reward
         </h2>
         <ul className="mt-xl grid gap-md md:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (

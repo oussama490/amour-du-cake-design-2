@@ -258,7 +258,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
     if (failed[imageIndex]) {
       return (
         <div className="flex h-full items-center justify-center bg-surface-frame px-md text-center text-sm text-ink-muted">
-          Image temporairement indisponible
+          Image temporarily unavailable
         </div>
       );
     }
@@ -311,13 +311,13 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
           ))}
         </div>
         <span className="sr-only" id={labelId}>
-          Agrandir {current.alt}
+          Enlarge {current.alt}
         </span>
 
         <button
           type="button"
           onClick={(event) => openLightbox(event.currentTarget)}
-          aria-label="Agrandir la photo"
+          aria-label="Enlarge photo"
           className="absolute bottom-sm right-sm z-10 inline-flex size-11 items-center justify-center rounded-full bg-ink-inverse/90 text-ink-brand shadow-hairline transition-colors duration-(--duration-quick) ease-exit hover:bg-ink-inverse"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -333,7 +333,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
               type="button"
               onClick={() => go(index - 1)}
               className="absolute left-sm top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-frame bg-ink-inverse/92 text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-ink-inverse md:inline-flex"
-              aria-label="Image précédente"
+              aria-label="Previous image"
             >
               ←
             </button>
@@ -341,7 +341,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
               type="button"
               onClick={() => go(index + 1)}
               className="absolute right-sm top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-frame bg-ink-inverse/92 text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-ink-inverse md:inline-flex"
-              aria-label="Image suivante"
+              aria-label="Next image"
             >
               →
             </button>
@@ -363,7 +363,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
                   resetZoom();
                 }}
                 aria-pressed={imageIndex === index}
-                aria-label={`Voir la photo ${imageIndex + 1} sur ${count}`}
+                aria-label={`View photo ${imageIndex + 1} of ${count}`}
                 className={`relative block size-14 overflow-hidden rounded-field border transition-colors duration-(--duration-quick) ease-exit sm:size-16 ${
                   imageIndex === index ? "border-ink-brand" : "border-line-strong hover:border-ink-brand/50"
                 }`}
@@ -388,7 +388,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Galerie agrandie du produit"
+          aria-label="Enlarged product gallery"
           className="fixed inset-0 z-[90] flex flex-col bg-ink-strong/95"
           onClick={closeLightbox}
         >
@@ -402,7 +402,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
               className="inline-flex min-h-11 items-center justify-center rounded-frame px-md text-sm transition-colors duration-(--duration-quick) ease-exit hover:bg-ink-inverse/10"
               onClick={closeLightbox}
             >
-              Fermer
+              Close
             </button>
           </div>
           <div
@@ -414,7 +414,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
                 type="button"
                 onClick={() => go(index - 1)}
                 className="absolute left-sm top-1/2 z-10 size-11 -translate-y-1/2 rounded-frame bg-ink-inverse/92 text-ink-brand"
-                aria-label="Image précédente"
+                aria-label="Previous image"
               >
                 ←
               </button>
@@ -444,14 +444,14 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
                 type="button"
                 onClick={() => go(index + 1)}
                 className="absolute right-sm top-1/2 z-10 size-11 -translate-y-1/2 rounded-frame bg-ink-inverse/92 text-ink-brand"
-                aria-label="Image suivante"
+                aria-label="Next image"
               >
                 →
               </button>
             ) : null}
           </div>
           <p className="pb-sm text-center text-xs text-ink-inverse/70">
-            Double-tapez ou cliquez pour zoomer · Échap pour fermer
+            Double-tap or click to zoom · Escape to close
           </p>
         </div>
       ) : null}

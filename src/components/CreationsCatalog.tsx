@@ -54,7 +54,7 @@ export default function CreationsCatalog({
       {activeCategory ? (
         <div className="mt-xl rounded-frame border border-line-hairline bg-surface-brand px-md py-md">
           <p className="text-xs uppercase tracking-[0.14em] text-ink-brand">
-            Catégorie
+            Category
           </p>
           <h2 className="mt-xs font-display text-2xl font-light text-ink-strong">
             {activeCategory.name}
@@ -67,7 +67,7 @@ export default function CreationsCatalog({
 
       <div
         role="group"
-        aria-label="Filtrer par occasion"
+        aria-label="Filter by occasion"
         className="mt-xl flex flex-wrap gap-sm"
       >
         {occasionFilters.map((item) => {
@@ -93,9 +93,9 @@ export default function CreationsCatalog({
       <p className="mt-md text-sm text-ink-muted" aria-live="polite">
         {visible.length === 0
           ? activeCategory
-            ? "Aucune création publiée dans cette catégorie pour le moment. Les photographies seront ajoutées dès qu’elles seront disponibles."
-            : "Aucune création pour ce filtre."
-          : `${visible.length} création${visible.length > 1 ? "s" : ""}`}
+            ? "No creations published in this category yet. Photos will be added as they become available."
+            : "No creations for this filter."
+          : `${visible.length} creation${visible.length > 1 ? "s" : ""}`}
       </p>
 
       <ul className="mt-xl grid gap-xl sm:grid-cols-2 xl:grid-cols-3 xl:gap-lg">

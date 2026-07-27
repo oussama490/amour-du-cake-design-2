@@ -4,27 +4,27 @@ import OrderStepper from "@/components/OrderStepper";
 import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
-  title: "Commander",
+  title: "Order",
   description:
-    "Décrivez votre projet de gâteau personnalisé : occasion, couleurs, message, date et réception. Amour du Cake revient vers vous après vérification.",
+    "Describe your custom cake project: occasion, colours, message, date and pickup or delivery. Amour du Cake will get back to you after review.",
 };
 
 export default function CommanderPage() {
   return (
     <>
       <PageHero
-        label="La demande"
+        label="Your request"
         title={
           <>
-            Votre gâteau commence
-            <br className="hidden sm:block" /> ici — une question à la fois.
+            Your cake starts
+            <br className="hidden sm:block" /> here — one question at a time.
           </>
         }
-        lead="Quelques minutes suffisent. Vos réponses sont sauvegardées dans votre navigateur. Rien n'est envoyé tant que vous n'avez pas confirmé la dernière étape."
+        lead="A few minutes is enough. Your answers are saved in your browser. Nothing is sent until you confirm the final step."
       />
 
       <section className="mx-auto max-w-wide px-sm py-xl lg:px-lg lg:py-2xl">
-        <Suspense fallback={<p className="text-ink-muted">Chargement…</p>}>
+        <Suspense fallback={<p className="text-ink-muted">Loading…</p>}>
           <OrderStepper />
         </Suspense>
       </section>

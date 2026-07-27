@@ -27,9 +27,9 @@ export default function StickyOrderBar() {
     >
       <Link
         href="/commander"
-        className="flex min-h-11 w-full items-center justify-center rounded-frame bg-ink-brand text-sm font-medium tracking-[0.04em] text-ink-inverse transition-colors duration-(--duration-quick) ease-exit hover:bg-ink-strong"
+        className="flex min-h-11 w-full items-center justify-center rounded-frame bg-pink text-sm font-medium tracking-[0.04em] text-ink-strong transition-colors duration-(--duration-quick) ease-exit hover:bg-pink-hover"
       >
-        Commander mon gâteau
+        Order my cake
       </Link>
     </div>
   );

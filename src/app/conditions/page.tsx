@@ -2,84 +2,84 @@ import type { Metadata } from "next";
 import LegalDocument, { type LegalSection } from "@/components/LegalDocument";
 
 export const metadata: Metadata = {
-  title: "Conditions",
+  title: "Terms",
   description:
-    "Structure provisoire des conditions d'Amour du Cake : nature du service, portée d'une demande, prix et disponibilité.",
+    "Draft terms for Amour du Cake: nature of the service, scope of a request, pricing and availability.",
   robots: { index: false, follow: true },
 };
 
 const sections: LegalSection[] = [
   {
     id: "statut",
-    title: "Statut de ce document",
+    title: "Status of this document",
     body: [
-      "Ce texte est une structure de travail destinée à préparer les conditions définitives. Il devra être relu et validé avant toute publication.",
+      "This text is a working structure to prepare the final terms. It must be reviewed and validated before publication.",
     ],
   },
   {
     id: "nature-du-service",
-    title: "Nature du service",
+    title: "Nature of the service",
     body: [
-      "Amour du Cake est une activité artisanale de création de gâteaux personnalisés. Le site permet d'envoyer une demande détaillée : il ne s'agit pas d'une boutique en ligne et aucun paiement n'y est effectué.",
+      "Amour du Cake is a handmade custom cake studio. The site lets you send a detailed request: it is not an online shop and no payment is processed here.",
     ],
   },
   {
     id: "portee-de-la-demande",
-    title: "Ce qu'une demande engage",
+    title: "What a request commits you to",
     body: [
-      "L'envoi d'une demande ne constitue pas une commande. Elle ne garantit ni le prix, ni la disponibilité, ni la date souhaitée.",
-      "La commande n'existe qu'après vérification par Amour du Cake et accord des deux parties.",
+      "Sending a request is not an order. It does not guarantee price, availability or your preferred date.",
+      "An order exists only after review by Amour du Cake and agreement from both parties.",
     ],
   },
   {
     id: "prix-et-disponibilite",
-    title: "Prix et disponibilité",
+    title: "Pricing and availability",
     body: [
-      "Aucun prix n'est affiché sur le site : la taille, le décor et le temps de travail varient d'une demande à l'autre. Le prix est communiqué après l'étude de la demande.",
-      "La disponibilité d'une date est vérifiée au cas par cas.",
+      "No prices are shown on the site: size, décor and labour time vary from one request to another. Price is shared after the request is reviewed.",
+      "Date availability is checked case by case.",
     ],
-    confirm: "Acompte, modalités et moyens de règlement",
+    confirm: "Deposit, terms and payment methods",
   },
   {
     id: "inspiration",
-    title: "Images d'inspiration",
+    title: "Inspiration images",
     body: [
-      "Une image transmise sert de référence visuelle. Chaque pièce étant faite à la main, le résultat s'inspire de cette référence sans en être une reproduction exacte.",
-      "En transmettant une image, vous confirmez pouvoir la partager à cette fin.",
+      "An image you share serves as a visual reference. Because every piece is made by hand, the result is inspired by that reference without being an exact reproduction.",
+      "By sharing an image, you confirm you may share it for this purpose.",
     ],
   },
   {
     id: "modification-annulation",
-    title: "Modification et annulation",
+    title: "Changes and cancellation",
     body: [
-      "Les conditions de modification et d'annulation d'une commande confirmée seront précisées ici.",
+      "Terms for changing or cancelling a confirmed order will be specified here.",
     ],
-    confirm: "Délais et conditions de modification ou d'annulation",
+    confirm: "Timelines and terms for changes or cancellation",
   },
   {
     id: "allergenes",
-    title: "Allergènes",
+    title: "Allergens",
     body: [
-      "Les informations relatives aux ingrédients, aux allergènes et aux éventuelles traces seront précisées ici. Aucune garantie ne peut être avancée avant cette validation.",
+      "Information about ingredients, allergens and possible cross-contamination will be specified here. No guarantee can be offered before that validation.",
     ],
-    confirm: "Allergènes, traces et adaptations alimentaires",
+    confirm: "Allergens, traces and dietary adaptations",
   },
   {
     id: "photographies",
-    title: "Photographies des créations",
+    title: "Photographs of creations",
     body: [
-      "Les photographies présentées sur le site montrent des créations réellement réalisées. Les conditions de leur utilisation, ainsi que celles des pièces comportant des éléments identifiables ou des marques tierces, restent à arrêter.",
+      "Photographs on the site show creations that were actually made. Terms for their use, and for pieces with identifiable elements or third-party brands, remain to be finalized.",
     ],
-    confirm: "Droits d'utilisation des photographies",
+    confirm: "Rights to use photographs",
   },
 ];
 
 export default function ConditionsPage() {
   return (
     <LegalDocument
-      label="Conditions"
-      title="Conditions"
-      lead="Comment fonctionne une demande, ce qu'elle engage et ce qui reste à confirmer."
+      label="Terms"
+      title="Terms"
+      lead="How a request works, what it commits you to and what remains to be confirmed."
       sections={sections}
     />
   );

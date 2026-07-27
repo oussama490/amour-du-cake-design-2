@@ -31,38 +31,38 @@ export type Product = {
   featured?: boolean;
   imageFit: ImageFit;
   imageRatio: string;
-  /** Prix numérique uniquement s’il est confirmé — jamais inventé. */
+  /** Numeric price only when confirmed — never invented. */
   startingPrice?: number;
 };
 
 /**
- * Créations publiées. Photos écartées du site :
- * cake-01 (fédération), cake-04 (personnes), cake-07 (Minecraft),
+ * Published creations. Photos removed from the site:
+ * cake-01 (federation), cake-04 (people), cake-07 (Minecraft),
  * cake-08 (Chanel), cake-09 (Lamborghini).
  */
 export const products: Product[] = [
   {
     id: "prod-lilas-fleurs-fraiches",
     slug: "lilas-fleurs-fraiches",
-    name: "Lilas et fleurs fraîches",
+    name: "Lilac and fresh flowers",
     categoryId: "cakes",
     shortDescription:
-      "Gâteau rectangulaire lilas au pochage sculpté, perles et fleurs fraîches.",
+      "Rectangular lilac cake with sculpted piping, pearls and fresh flowers.",
     description:
-      "Un gâteau rectangulaire glacé dans un lilas très pâle, entièrement travaillé à la douille : rubans ondulés, coquilles, rosaces et petites perles. Des fleurs fraîches roses et vertes prolongent la composition sur le dessus.",
+      "A rectangular cake iced in very pale lilac, fully piped with a pastry bag: wavy ribbons, shells, rosettes and small pearls. Pink and green fresh flowers extend the composition on top.",
     visibleDetails: [
-      "Pochage sculpté à la douille",
-      "Rubans et coquilles en relief",
-      "Fleurs fraîches",
-      "Perles de sucre",
-      "Format rectangulaire",
+      "Sculpted piping",
+      "Raised ribbons and shells",
+      "Fresh flowers",
+      "Sugar pearls",
+      "Rectangular format",
     ],
     occasionTags: ["occasion", "mariage"],
     featured: true,
     images: [
       {
         src: "/images/cakes/cake-02.webp",
-        alt: "Gâteau rectangulaire lilas couvert de pochage sculpté et de perles, orné de fleurs fraîches roses et vertes.",
+        alt: "Rectangular lilac cake covered in sculpted piping and pearls, topped with pink and green fresh flowers.",
         width: 2200,
         height: 2200,
         positionDesktop: "50% 42%",
@@ -75,25 +75,25 @@ export const products: Product[] = [
   {
     id: "prod-coeur-turquoise-cerise",
     slug: "coeur-turquoise-cerise",
-    name: "Cœur turquoise et cerise",
+    name: "Turquoise heart and cherry",
     categoryId: "cakes",
     shortDescription:
-      "Gâteau en cœur turquoise, bordures pochées crème et cerise confite.",
+      "Turquoise heart cake with cream piped borders and candied cherry.",
     description:
-      "Un gâteau en forme de cœur glacé turquoise, bordé sur tout son contour de coquilles pochées ton crème. Une rosace et une cerise confite terminent le dessus. Le style reprend le vocabulaire des gâteaux vintage.",
+      "A heart-shaped cake iced turquoise, bordered all around with cream-toned piped shells. A rosette and candied cherry finish the top. The style draws on vintage cake vocabulary.",
     visibleDetails: [
-      "Forme de cœur",
-      "Bordures de coquilles pochées",
-      "Rosace centrale",
-      "Cerise confite",
-      "Style vintage",
+      "Heart shape",
+      "Piped shell borders",
+      "Central rosette",
+      "Candied cherry",
+      "Vintage style",
     ],
     occasionTags: ["anniversaire", "occasion"],
     featured: true,
     images: [
       {
         src: "/images/cakes/cake-05.webp",
-        alt: "Gâteau en forme de cœur turquoise bordé de coquilles pochées crème, surmonté d'une rosace et d'une cerise confite.",
+        alt: "Turquoise heart-shaped cake bordered with cream piped shells, topped with a rosette and candied cherry.",
         width: 1657,
         height: 2200,
         positionDesktop: "50% 38%",
@@ -106,25 +106,25 @@ export const products: Product[] = [
   {
     id: "prod-ourson-nuages",
     slug: "ourson-nuages",
-    name: "Ourson, nuages et petits cubes",
+    name: "Teddy bear, clouds and cubes",
     categoryId: "cakes",
     shortDescription:
-      "Gâteau haut bleu pâle avec ourson modelé, nuages et plaque personnalisée.",
+      "Tall pale blue cake with modelled teddy bear, clouds and custom plaque.",
     description:
-      "Un gâteau haut au glaçage bleu très pâle, ponctué de nuages appliqués et de perles blanches. Sur le dessus, un ourson modelé tient un ballon en sucre au milieu de cubes décorés. Une plaque ronde porte la mention « baby Boy ».",
+      "A tall cake in very pale blue icing, dotted with applied clouds and white pearls. On top, a modelled teddy bear holds a sugar balloon among decorative cubes. A round plaque reads « baby Boy ».",
     visibleDetails: [
-      "Gâteau haut",
-      "Ourson modelé",
-      "Nuages et cubes appliqués",
-      "Ballon en sucre",
-      "Plaque ronde personnalisée",
+      "Tall cake",
+      "Modelled teddy bear",
+      "Applied clouds and cubes",
+      "Sugar balloon",
+      "Custom round plaque",
     ],
     occasionTags: ["bebe", "anniversaire"],
     featured: true,
     images: [
       {
         src: "/images/cakes/cake-03.webp",
-        alt: "Gâteau haut bleu pâle décoré de nuages et de perles, surmonté d'un ourson modelé tenant un ballon, avec une plaque ronde portant la mention « baby Boy ».",
+        alt: "Tall pale blue cake decorated with clouds and pearls, topped with a modelled teddy bear holding a balloon, with a round plaque reading « baby Boy ».",
         width: 1650,
         height: 2200,
         positionDesktop: "50% 28%",
@@ -137,25 +137,25 @@ export const products: Product[] = [
   {
     id: "prod-rose-sucree-lettres-dorees",
     slug: "rose-sucree-lettres-dorees",
-    name: "Rose sucrée et lettres dorées",
+    name: "Sugar rose and gold lettering",
     categoryId: "cakes",
     shortDescription:
-      "Gâteau jaune pâle, rose en sucre, miettes de chocolat et lettrage doré.",
+      "Pale yellow cake, sugar rose, chocolate crumbs and gold lettering.",
     description:
-      "Un gâteau rond au glaçage jaune pâle, ouvert sur le dessus par un décor de miettes de chocolat d'où s'élève une grande rose en sucre et ses feuilles. Un mot est appliqué en lettres dorées sur le côté.",
+      "A round cake in pale yellow icing, opened on top by a chocolate crumb décor from which a large sugar rose and its leaves rise. A word is applied in gold letters on the side.",
     visibleDetails: [
-      "Rose en sucre montée sur tige",
-      "Feuillage travaillé à la main",
-      "Décor de miettes de chocolat",
-      "Lettrage doré appliqué",
-      "Glaçage lisse",
+      "Sugar rose on stem",
+      "Hand-piped foliage",
+      "Chocolate crumb décor",
+      "Applied gold lettering",
+      "Smooth icing",
     ],
     occasionTags: ["occasion", "anniversaire"],
     featured: true,
     images: [
       {
         src: "/images/cakes/cake-06.webp",
-        alt: "Gâteau rond au glaçage jaune pâle portant le mot « Mom » en lettres dorées, surmonté d'une grande rose en sucre plantée dans des miettes de chocolat.",
+        alt: "Round pale yellow iced cake with the word « Mom » in gold letters, topped with a large sugar rose set in chocolate crumbs.",
         width: 1650,
         height: 2200,
         positionDesktop: "50% 40%",
@@ -168,25 +168,25 @@ export const products: Product[] = [
   {
     id: "prod-gateau-personnalise-xo",
     slug: "gateau-personnalise-xo",
-    name: "Gâteau personnalisé XO",
+    name: "Custom XO cake",
     categoryId: "cakes",
     shortDescription:
-      "Gâteau personnalisé noir et rouge, décoré de rubans, de fleurs en crème et d’images imprimées comestibles.",
+      "Custom black and red cake with ribbons, cream flowers and edible printed images.",
     description:
-      "Une création audacieuse réalisée sur mesure avec une finition noire, des détails rouges, des rubans décoratifs et des images comestibles personnalisées. Les couleurs, le message et les éléments visuels peuvent être adaptés à l’occasion.\n\nChaque création est réalisée à la main. De légères variations peuvent apparaître selon le format, les couleurs et les éléments personnalisés.",
+      "A bold custom creation with a black finish, red details, decorative ribbons and personalized edible images. Colours, message and visual elements can be adapted to the occasion.\n\nEach creation is made by hand. Slight variations may appear depending on size, colours and personalized elements.",
     visibleDetails: [
-      "Finition noire mate",
-      "Détails rouges et rubans",
-      "Images comestibles personnalisées",
-      "Pochage en relief",
-      "Personnalisable sur demande",
+      "Matte black finish",
+      "Red details and ribbons",
+      "Custom edible images",
+      "Raised piping",
+      "Customizable on request",
     ],
     occasionTags: ["anniversaire", "occasion"],
     featured: true,
     images: [
       {
         src: "/images/products/weeknd-xo/weeknd-xo-01.webp",
-        alt: "Gâteau personnalisé noir et rouge XO, vue de face",
+        alt: "Custom black and red XO cake, front view",
         width: 640,
         height: 853,
         positionDesktop: "50% 45%",
@@ -194,7 +194,7 @@ export const products: Product[] = [
       },
       {
         src: "/images/products/weeknd-xo/weeknd-xo-02.webp",
-        alt: "Gâteau personnalisé noir et rouge XO, vue de côté",
+        alt: "Custom black and red XO cake, side view",
         width: 1080,
         height: 1440,
         positionDesktop: "50% 42%",
@@ -202,7 +202,7 @@ export const products: Product[] = [
       },
       {
         src: "/images/products/weeknd-xo/weeknd-xo-03.webp",
-        alt: "Détails supérieurs du gâteau personnalisé XO",
+        alt: "Top details of the custom XO cake",
         width: 640,
         height: 853,
         positionDesktop: "50% 40%",
@@ -216,11 +216,11 @@ export const products: Product[] = [
 
 export const occasionFilters: { id: OccasionTag | "toutes"; label: string }[] =
   [
-    { id: "toutes", label: "Toutes" },
-    { id: "anniversaire", label: "Anniversaire" },
-    { id: "bebe", label: "Bébé" },
-    { id: "mariage", label: "Mariage" },
-    { id: "occasion", label: "Occasion spéciale" },
+    { id: "toutes", label: "All" },
+    { id: "anniversaire", label: "Birthday" },
+    { id: "bebe", label: "Baby" },
+    { id: "mariage", label: "Wedding" },
+    { id: "occasion", label: "Special occasion" },
   ];
 
 export function getPrimaryImage(product: Product): ProductImage {
@@ -254,7 +254,7 @@ export function getProductCategory(product: Product): Category | undefined {
   return getCategoryById(product.categoryId);
 }
 
-/** Enrichit les catégories avec l’image du premier produit si cover absente. */
+/** Enrichit les catégories avec l'image du premier produit si cover absente. */
 export function getCategoriesWithCovers(): Array<
   Category & { image: string; productCount: number }
 > {
@@ -280,16 +280,16 @@ export function getCategoriesWithCovers(): Array<
 }
 
 export function getHeroCarouselProducts(): Product[] {
-  // Jusqu’à 5 créations, priorité si possible (une seule catégorie peuplée pour l’instant).
+  // Up to 5 creations, featured when possible (only one populated category for now).
   return getFeaturedProducts(5);
 }
 
 export const customisableAspects = [
-  "Les couleurs et l'harmonie générale",
-  "Les dimensions et le nombre approximatif de parts",
-  "La saveur et la garniture",
-  "Le message ou le lettrage",
-  "Le décor : fleurs, modelage, finitions",
+  "Colours and overall palette",
+  "Dimensions and approximate serving count",
+  "Flavour and filling",
+  "Message or lettering",
+  "Décor: flowers, modelling, finishes",
 ];
 
 /** Compatibilité : anciens imports `cakes` / `getCakeBySlug`. */

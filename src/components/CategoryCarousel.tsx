@@ -42,14 +42,14 @@ export default function CategoryCarousel({
             id={labelId}
             className="mt-xs font-display text-[clamp(1.6rem,1.1rem+1.8vw,2.4rem)] font-light text-ink-strong"
           >
-            Nos catégories
+            Our categories
           </h2>
         </div>
         <div className="hidden items-center gap-xs md:flex">
           <button
             type="button"
             onClick={() => scrollByCard(-1)}
-            aria-label="Catégories précédentes"
+            aria-label="Previous categories"
             className="inline-flex size-11 items-center justify-center rounded-frame border border-line-strong text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-accent-blush"
           >
             ←
@@ -57,7 +57,7 @@ export default function CategoryCarousel({
           <button
             type="button"
             onClick={() => scrollByCard(1)}
-            aria-label="Catégories suivantes"
+            aria-label="Next categories"
             className="inline-flex size-11 items-center justify-center rounded-frame border border-line-strong text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-accent-blush"
           >
             →
@@ -105,7 +105,7 @@ export default function CategoryCarousel({
                         {category.name.slice(0, 1)}
                       </span>
                       <span className="text-xs leading-snug text-ink-muted">
-                        Photos à venir
+                        Photos coming soon
                       </span>
                     </span>
                   )}
@@ -116,12 +116,12 @@ export default function CategoryCarousel({
                   </span>
                   {category.productCount > 0 ? (
                     <span className="mt-1 block text-center text-xs text-ink-muted">
-                      {category.productCount} création
+                      {category.productCount} creation
                       {category.productCount > 1 ? "s" : ""}
                     </span>
                   ) : (
                     <span className="mt-1 block text-center text-xs text-ink-muted">
-                      Bientôt
+                      Coming soon
                     </span>
                   )}
                 </span>

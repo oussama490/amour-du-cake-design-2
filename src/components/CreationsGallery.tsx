@@ -23,7 +23,7 @@ export default function CreationsGallery({ cakes }: CreationsGalleryProps) {
     <div>
       <div
         role="group"
-        aria-label="Filtrer les créations"
+        aria-label="Filter creations"
         className="flex flex-wrap gap-sm"
       >
         {cakeFilters.map((item) => {

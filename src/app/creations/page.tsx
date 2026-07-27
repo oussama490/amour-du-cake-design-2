@@ -6,26 +6,26 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "Créations",
+  title: "Creations",
   description:
-    "Catalogue des créations Amour du Cake : gâteaux personnalisés et autres catégories. Chaque pièce peut servir de point de départ à une demande.",
+    "Amour du Cake catalogue: custom cakes and other categories. Each piece can serve as a starting point for a request.",
 };
 
 export default function CreationsPage() {
   return (
     <>
       <PageHero
-        label="Le catalogue"
+        label="The catalogue"
         title={
           <>
-            Des pièces uniques,
-            <br className="hidden sm:block" /> jamais deux fois les mêmes.
+            Unique pieces,
+            <br className="hidden sm:block" /> never quite the same twice.
           </>
         }
-        lead="Parcourez les catégories et choisissez une création comme point de départ. Les couleurs, le format et le décor se personnalisent ensuite avec vous."
+        lead="Browse categories and choose a creation as your starting point. Colours, size and décor are customized with you afterward."
         aside={
           <Button href="/commander" size="lg">
-            Commander maintenant
+            Order now
           </Button>
         }
       />
@@ -33,7 +33,7 @@ export default function CreationsPage() {
       <section className="mx-auto max-w-wide px-sm py-2xl lg:px-lg lg:py-3xl">
         <Suspense
           fallback={
-            <p className="text-ink-muted">Chargement du catalogue…</p>
+            <p className="text-ink-muted">Loading catalogue…</p>
           }
         >
           <CreationsCatalog />
@@ -45,23 +45,23 @@ export default function CreationsPage() {
           <div className="grid gap-lg lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
               <p className="font-display text-[clamp(1.6rem,1.1rem+2.2vw,2.8rem)] font-light leading-[1.1] text-balance text-ink-strong">
-                Rien ici ne correspond exactement à votre idée&nbsp;?
-                C&apos;est normal.
+                Nothing here matches your idea exactly?
+                That&apos;s normal.
               </p>
               <p className="mt-md max-w-reading text-base leading-relaxed text-pretty text-ink-muted md:text-lg">
-                Ces photographies montrent des demandes passées, pas un
-                catalogue figé. Une création entièrement nouvelle se construit
-                de la même façon : à partir de ce que vous décrivez.
+                These photos show past requests, not a fixed catalogue. A
+                completely new creation is built the same way: from what you
+                describe.
               </p>
             </Reveal>
 
             <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
               <div className="flex flex-wrap gap-sm">
                 <Button href="/sur-mesure" size="lg">
-                  Le sur-mesure
+                  Custom cakes
                 </Button>
                 <Button href="/commander" variant="outline" size="lg">
-                  Commander
+                  Order
                 </Button>
               </div>
             </Reveal>

@@ -61,7 +61,7 @@ export default function SiteHeader() {
         </Link>
 
         <nav
-          aria-label="Navigation principale"
+          aria-label="Main navigation"
           className="ml-auto hidden h-full lg:block"
         >
           <ul className="flex h-full items-stretch gap-md">
@@ -76,9 +76,9 @@ export default function SiteHeader() {
         <div className="flex shrink-0 items-center gap-xs lg:ml-md lg:border-l lg:border-line-hairline lg:pl-md">
           <Link
             href={orderCta.href}
-            className="inline-flex min-h-10 items-center justify-center rounded-frame bg-ink-brand px-sm text-sm font-medium tracking-[0.04em] text-ink-inverse transition-[background-color,transform] duration-(--duration-settled) ease-exit hover:-translate-y-px hover:bg-ink-strong sm:px-md"
+            className="inline-flex min-h-10 items-center justify-center rounded-frame bg-pink px-sm text-sm font-medium tracking-[0.04em] text-ink-strong transition-[background-color,transform] duration-(--duration-settled) ease-exit hover:-translate-y-px hover:bg-pink-hover sm:px-md"
           >
-            <span className="sm:hidden">Commander</span>
+            <span className="sm:hidden">Order</span>
             <span className="hidden sm:inline">{orderCta.label}</span>
           </Link>
           <MobileMenu />

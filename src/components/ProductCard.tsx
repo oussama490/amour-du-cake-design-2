@@ -25,8 +25,8 @@ export default function ProductCard({
   const category = getProductCategory(product);
   const priceLabel =
     typeof product.startingPrice === "number"
-      ? `À partir de ${product.startingPrice} $`
-      : "Prix sur demande";
+      ? `From ${product.startingPrice} $`
+      : "Price on request";
 
   return (
     <article className="group flex h-full flex-col">
@@ -87,15 +87,15 @@ export default function ProductCard({
           <div className="mt-md flex flex-wrap gap-sm">
             <Link
               href={`/commander?creation=${product.slug}`}
-              className="inline-flex min-h-11 items-center justify-center rounded-frame bg-ink-brand px-md text-sm font-medium tracking-[0.04em] text-ink-inverse transition-[background-color,transform] duration-(--duration-settled) ease-exit hover:-translate-y-px hover:bg-ink-strong"
+              className="inline-flex min-h-11 items-center justify-center rounded-frame bg-pink px-md text-sm font-medium tracking-[0.04em] text-ink-strong transition-[background-color,transform] duration-(--duration-settled) ease-exit hover:-translate-y-px hover:bg-pink-hover"
             >
-              Personnaliser
+              Customize
             </Link>
             <Link
               href={`/creations/${product.slug}`}
               className="inline-flex min-h-11 items-center justify-center rounded-frame border border-line-strong px-md text-sm font-medium tracking-[0.04em] text-ink-strong transition-colors duration-(--duration-quick) ease-exit hover:border-ink-brand hover:text-ink-brand"
             >
-              Voir la fiche
+              View details
             </Link>
           </div>
         ) : null}

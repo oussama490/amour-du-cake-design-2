@@ -31,7 +31,7 @@ export async function generateMetadata({
   const product = getProductBySlug(slug);
 
   if (!product) {
-    return { title: "Création introuvable" };
+    return { title: "Creation not found" };
   }
 
   return {
@@ -52,8 +52,8 @@ export default async function CreationPage({ params }: CreationPageProps) {
   const related = getRelatedProducts(slug, 3);
   const priceLabel =
     typeof product.startingPrice === "number"
-      ? `À partir de ${product.startingPrice} $`
-      : "Prix sur demande";
+      ? `From ${product.startingPrice} $`
+      : "Price on request";
   const hasContact =
     Boolean(confirmedContact.email) || Boolean(confirmedContact.phone);
 
@@ -68,17 +68,17 @@ export default async function CreationPage({ params }: CreationPageProps) {
           </div>
 
           <div className="min-w-0 lg:sticky lg:top-20">
-            <nav aria-label="Fil d'Ariane" className="text-sm text-ink-muted">
+            <nav aria-label="Breadcrumb" className="text-sm text-ink-muted">
               <ol className="flex flex-wrap items-center gap-xs">
                 <li>
                   <Link href="/" className="hover:text-ink-brand">
-                    Accueil
+                    Home
                   </Link>
                 </li>
                 <li aria-hidden="true">/</li>
                 <li>
                   <Link href="/creations" className="hover:text-ink-brand">
-                    Créations
+                    Creations
                   </Link>
                 </li>
                 {category ? (
@@ -103,7 +103,7 @@ export default async function CreationPage({ params }: CreationPageProps) {
               {category ? (
                 <EditorialLabel>{category.name}</EditorialLabel>
               ) : (
-                <EditorialLabel>Création</EditorialLabel>
+                <EditorialLabel>Creation</EditorialLabel>
               )}
             </div>
 
@@ -122,7 +122,7 @@ export default async function CreationPage({ params }: CreationPageProps) {
             </p>
 
             <h2 className="mt-sm text-xs font-medium uppercase tracking-[0.14em] text-ink-strong">
-              Ce que montre la photographie
+              What the photo shows
             </h2>
             <ul className="mt-xs flex flex-wrap gap-xs">
               {product.visibleDetails.map((detail) => (
@@ -136,7 +136,7 @@ export default async function CreationPage({ params }: CreationPageProps) {
             </ul>
 
             <h2 className="mt-sm text-xs font-medium uppercase tracking-[0.14em] text-ink-strong">
-              Ce qui se personnalise
+              What you can customize
             </h2>
             <ul className="mt-xs flex flex-col border-t border-line-hairline">
               {customisableAspects.map((aspect) => (
@@ -150,23 +150,22 @@ export default async function CreationPage({ params }: CreationPageProps) {
             </ul>
 
             <p className="mt-sm rounded-frame border border-line-strong bg-surface-brand px-md py-sm text-sm leading-relaxed text-ink-muted">
-              Chaque création est réalisée à la main. De légères variations
-              peuvent apparaître selon le format, les couleurs et les éléments
-              personnalisés.
+              Every creation is made by hand. Slight variations may appear
+              depending on size, colours and personalized elements.
             </p>
 
             <ContentToConfirm
-              subject="Saveurs, formats et nombre de parts"
+              subject="Flavours, sizes and serving counts"
               className="mt-sm"
             />
 
             <div className="mt-md flex flex-wrap gap-sm">
               <Button href={`/commander?creation=${product.slug}`} size="lg">
-                Personnaliser cette création
+                Customize this creation
               </Button>
               {hasContact ? (
                 <Button href="/contact" variant="outline" size="lg">
-                  Poser une question
+                  Ask a question
                 </Button>
               ) : null}
             </div>
@@ -178,7 +177,7 @@ export default async function CreationPage({ params }: CreationPageProps) {
         <section className="border-t border-line-hairline bg-surface-base">
           <div className="mx-auto max-w-[1280px] px-sm py-xl sm:px-[18px] lg:py-2xl">
             <h2 className="font-display text-[clamp(1.5rem,1.1rem+1.5vw,2.2rem)] font-light text-ink-strong">
-              Vous aimerez peut-être
+              You may also like
             </h2>
             <ul className="mt-lg grid gap-lg sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item, index) => (
@@ -197,7 +196,7 @@ export default async function CreationPage({ params }: CreationPageProps) {
       <section data-surface="deep" className="bg-surface-deep text-ink-inverse">
         <div className="mx-auto max-w-[1280px] px-sm py-xl text-center sm:px-[18px]">
           <p className="font-display text-[clamp(1.6rem,1.15rem+2vw,2.4rem)] font-light">
-            Envie de partir de cette création ?
+            Want to start from this creation?
           </p>
           <div className="mt-md flex flex-wrap justify-center gap-sm">
             <Button
@@ -205,10 +204,10 @@ export default async function CreationPage({ params }: CreationPageProps) {
               variant="inverse"
               size="lg"
             >
-              Personnaliser cette création
+              Customize this creation
             </Button>
             <Button href="/creations" variant="outline-inverse" size="lg">
-              Retour au catalogue
+              Back to catalogue
             </Button>
           </div>
         </div>

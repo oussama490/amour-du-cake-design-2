@@ -8,7 +8,7 @@ import { confirmedContact, siteCity } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Écrire à Amour du Cake, pâtisserie sur mesure à ${siteCity}. Les demandes détaillées passent par le formulaire de commande.`,
+  description: `Contact Amour du Cake, custom bakery in ${siteCity}. Detailed requests go through the order form.`,
 };
 
 export default function ContactPage() {
@@ -16,11 +16,11 @@ export default function ContactPage() {
     <>
       <PageHero
         label="Contact"
-        title="Une question rapide ?"
-        lead="Pour un projet complet — occasion, date, couleurs, image d'inspiration — le formulaire de commande est mieux adapté : il pose les bonnes questions dans le bon ordre."
+        title="A quick question?"
+        lead="For a full project — occasion, date, colours, inspiration image — the order form is better suited: it asks the right questions in the right order."
         aside={
           <Button href="/commander" variant="outline">
-            Aller au formulaire de commande
+            Go to the order form
           </Button>
         }
       />
@@ -30,7 +30,7 @@ export default function ContactPage() {
           <div className="lg:col-span-4">
             <Reveal>
               <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-ink-brand">
-                Coordonnées
+                Contact details
               </h2>
 
               <dl className="mt-md border-t border-line-hairline">
@@ -46,7 +46,7 @@ export default function ContactPage() {
                         rel="noreferrer noopener"
                         className="text-ink-brand underline-offset-4 hover:underline"
                       >
-                        Voir le compte
+                        View account
                       </a>
                     ) : (
                       <ContentToConfirm />
@@ -56,7 +56,7 @@ export default function ContactPage() {
 
                 <div className="border-b border-line-hairline py-md">
                   <dt className="text-xs uppercase tracking-[0.16em] text-ink-muted">
-                    Courriel
+                    Email
                   </dt>
                   <dd className="mt-xs">
                     {confirmedContact.email ? (
@@ -74,7 +74,7 @@ export default function ContactPage() {
 
                 <div className="border-b border-line-hairline py-md">
                   <dt className="text-xs uppercase tracking-[0.16em] text-ink-muted">
-                    Téléphone
+                    Phone
                   </dt>
                   <dd className="mt-xs">
                     {confirmedContact.phone ? (
@@ -92,7 +92,7 @@ export default function ContactPage() {
 
                 <div className="border-b border-line-hairline py-md">
                   <dt className="text-xs uppercase tracking-[0.16em] text-ink-muted">
-                    Ville
+                    City
                   </dt>
                   <dd className="mt-xs text-sm text-ink-strong">{siteCity}</dd>
                 </div>
@@ -103,7 +103,7 @@ export default function ContactPage() {
           <div className="lg:col-span-7 lg:col-start-6">
             <Reveal delay={120}>
               <h2 className="font-display text-[clamp(1.5rem,1.2rem+1.4vw,2.1rem)] font-light leading-tight text-ink-strong">
-                Écrire un message
+                Send a message
               </h2>
               <div className="mt-md h-px w-full bg-line-strong" />
               <div className="mt-lg">

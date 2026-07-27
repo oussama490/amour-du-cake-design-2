@@ -30,7 +30,7 @@ export default function FAQAccordion({ themes }: FAQAccordionProps) {
           className="scroll-mt-24"
         >
           <EditorialLabel number={String(themeIndex + 1).padStart(2, "0")}>
-            Thème
+            Topic
           </EditorialLabel>
 
           <h2

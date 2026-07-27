@@ -12,7 +12,7 @@ type DatePickerProps = {
   "aria-describedby"?: string;
 };
 
-const WEEKDAYS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 function parseISODate(value: string): Date | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
@@ -39,10 +39,10 @@ function startOfDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
-function formatFrench(value: string): string {
+function formatEnglish(value: string): string {
   const date = parseISODate(value);
   if (!date) return "";
-  return new Intl.DateTimeFormat("fr-CA", {
+  return new Intl.DateTimeFormat("en-CA", {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -51,9 +51,8 @@ function formatFrench(value: string): string {
 }
 
 /**
- * Calendrier éditorial crème / bordeaux.
- * Aucune date n'est annoncée comme disponible : seules les dates passées
- * sont désactivées. Accessible clavier.
+ * Editorial calendar on warm cream / rose tones.
+ * No date is shown as available: only past dates are disabled. Keyboard accessible.
  */
 export default function DatePicker({
   id,
@@ -117,7 +116,7 @@ export default function DatePicker({
     cells.push({ date: new Date(year, month, day) });
   }
 
-  const monthLabel = new Intl.DateTimeFormat("fr-CA", {
+  const monthLabel = new Intl.DateTimeFormat("en-CA", {
     month: "long",
     year: "numeric",
   }).format(new Date(year, month, 1));
@@ -142,7 +141,7 @@ export default function DatePicker({
         className="flex min-h-12 w-full items-center justify-between rounded-field border border-line-strong bg-surface-base px-sm py-xs text-left text-base text-ink-strong transition-colors duration-(--duration-quick) ease-exit hover:border-ink-muted focus:border-ink-brand data-[invalid=true]:border-accent-cherry"
       >
         <span className={value ? "capitalize" : "text-ink-muted"}>
-          {value ? formatFrench(value) : "Choisir une date"}
+          {value ? formatEnglish(value) : "Choose a date"}
         </span>
         <span aria-hidden="true" className="text-ink-brand">
           ▾
@@ -154,7 +153,7 @@ export default function DatePicker({
         <div
           id={listboxId}
           role="dialog"
-          aria-label="Choisir une date"
+          aria-label="Choose a date"
           className="absolute z-30 mt-xs w-full min-w-[280px] max-w-[calc(100vw-2rem)] rounded-frame border border-line-strong bg-surface-brand p-sm shadow-hairline-strong"
         >
           <div className="mb-sm flex items-center justify-between gap-sm">
@@ -167,7 +166,7 @@ export default function DatePicker({
                 })
               }
               className="inline-flex size-11 items-center justify-center rounded-field text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-accent-blush"
-              aria-label="Mois précédent"
+              aria-label="Previous month"
             >
               ←
             </button>
@@ -183,7 +182,7 @@ export default function DatePicker({
                 })
               }
               className="inline-flex size-11 items-center justify-center rounded-field text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-accent-blush"
-              aria-label="Mois suivant"
+              aria-label="Next month"
             >
               →
             </button>
@@ -230,7 +229,7 @@ export default function DatePicker({
           </div>
 
           <p className="mt-sm border-t border-line-hairline pt-sm text-sm leading-relaxed text-ink-muted">
-            La disponibilité de cette date sera vérifiée avant confirmation.
+            Availability for this date will be checked before confirmation.
           </p>
         </div>
       ) : null}

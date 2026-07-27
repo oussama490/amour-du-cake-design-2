@@ -39,7 +39,7 @@ export default function SiteFooter() {
             </div>
 
             <p className="mt-md max-w-[36ch] font-display text-xl font-light italic leading-snug text-ink-inverse">
-              Des créations artisanales, faites à la main, pensées avec vous.
+              Handmade creations, made by hand, shaped with you.
             </p>
 
             <p className="mt-md flex items-center gap-xs text-xs uppercase tracking-[0.16em] text-ink-inverse-muted">
@@ -58,7 +58,7 @@ export default function SiteFooter() {
                   </a>
                 </p>
               ) : (
-                <ContentToConfirm subject="Courriel de contact" tone="deep" />
+                <ContentToConfirm subject="Contact email" tone="deep" />
               )}
               {confirmedContact.phone ? (
                 <p>
@@ -74,11 +74,11 @@ export default function SiteFooter() {
           </div>
 
           <nav
-            aria-label="Navigation du pied de page"
+            aria-label="Footer navigation"
             className="grid gap-lg sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3"
           >
             <div>
-              <EditorialLabel tone="inverse">Le site</EditorialLabel>
+              <EditorialLabel tone="inverse">The site</EditorialLabel>
               <ul className="mt-md flex flex-col gap-2xs">
                 {mainNav.map((item) => (
                   <li key={item.href}>
@@ -96,7 +96,7 @@ export default function SiteFooter() {
             </div>
 
             <div>
-              <EditorialLabel tone="inverse">Catégories</EditorialLabel>
+              <EditorialLabel tone="inverse">Categories</EditorialLabel>
               <ul className="mt-md flex flex-col gap-2xs">
                 {categories.map((category) => (
                   <li key={category.id}>
@@ -112,16 +112,16 @@ export default function SiteFooter() {
             </div>
 
             <div>
-              <EditorialLabel tone="inverse">Commander</EditorialLabel>
+              <EditorialLabel tone="inverse">Order</EditorialLabel>
               <ul className="mt-md flex flex-col gap-2xs">
                 <li>
                   <Link href={orderCta.href} className={columnLinkClasses}>
-                    Envoyer une demande
+                    Send a request
                   </Link>
                 </li>
                 <li>
                   <Link href="/contact" className={columnLinkClasses}>
-                    Nous écrire
+                    Write to us
                   </Link>
                 </li>
                 <li>
@@ -141,7 +141,7 @@ export default function SiteFooter() {
               </ul>
               <div className="mt-md max-w-[32ch]">
                 <ContentToConfirm
-                  subject="Zone de ramassage / livraison"
+                  subject="Pickup / delivery area"
                   tone="deep"
                 />
               </div>

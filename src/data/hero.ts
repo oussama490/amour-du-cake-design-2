@@ -1,10 +1,10 @@
 export type HeroSlide = {
   id: string;
   /**
-   * Chemin vers un fichier WebP déjà compressé dans public/images/hero/.
-   * L'optimisation Next/Image est désactivée (images.unoptimized, voir
-   * next.config.ts) : le fichier est servi tel quel, donc chaque source doit
-   * déjà être un WebP léger (pas un JPEG source non compressé).
+   * Path to a compressed WebP file in public/images/hero/.
+   * Next/Image optimization is disabled (images.unoptimized — see
+   * next.config.ts): the file is served as-is, so each source must
+   * already be a lightweight WebP (never a raw uncompressed JPEG).
    */
   image: string;
   alt: string;
@@ -14,45 +14,45 @@ export type HeroSlide = {
 };
 
 /**
- * Photos hero — chacune montre une création entière (object-fit: contain),
- * jamais recadrée. Le texte du hero reste fixe (voir HeroSlider) pendant
- * que les photos défilent, pour un rendu stable et immédiat.
+ * Hero photos — each shows a full creation (object-fit: contain),
+ * never cropped. Hero text stays fixed (see HeroSlider) while photos
+ * rotate, for a stable, immediate layout.
  */
 export const heroSlides: HeroSlide[] = [
   {
     id: "fashion",
     image: "/images/hero/hero-fashion-cake.webp",
-    alt: "Gâteau rose en forme de sac matelassé avec logo doré et rose en sucre, sur présentoir blanc.",
+    alt: "Pink quilted handbag-shaped cake with gold logo and sugar rose on a white stand.",
     objectPosition: "50% 48%",
     mobileObjectPosition: "50% 46%",
-    backgroundColor: "#f3ebe3",
+    backgroundColor: "#FFFBF8",
   },
   {
     id: "mom",
     image: "/images/hero/hero-mom-cake.webp",
-    alt: "Gâteau crème avec inscription Mom en lettres dorées, rose corail et base chocolatée.",
+    alt: "Cream cake with Mom in gold lettering, coral rose and chocolate base.",
     objectPosition: "50% 42%",
     mobileObjectPosition: "50% 40%",
-    backgroundColor: "#f5efe6",
+    backgroundColor: "#F5EFE9",
   },
   {
     id: "lamborghini",
     image: "/images/hero/hero-lamborghini-cake.webp",
-    alt: "Gâteau noir Lamborghini avec logo doré et voiture jaune miniature sur le dessus.",
+    alt: "Black Lamborghini cake with gold logo and yellow miniature car on top.",
     objectPosition: "50% 45%",
     mobileObjectPosition: "50% 44%",
-    backgroundColor: "#ebe4dc",
+    backgroundColor: "#F5EFE9",
   },
   {
     id: "baby-boy",
     image: "/images/hero/hero-baby-boy-cake.webp",
-    alt: "Gâteau bleu pâle Baby Boy avec ourson, ballon chiffre 1, nuages et cubes décoratifs.",
+    alt: "Pale blue Baby Boy cake with teddy bear, number 1 balloon, clouds and decorative cubes.",
     objectPosition: "50% 40%",
     mobileObjectPosition: "50% 38%",
-    backgroundColor: "#edf0ee",
+    backgroundColor: "#FFFBF8",
   },
 ];
 
-/** Changement automatique toutes les 3 s, crossfade 500 ms (450–550 ms visé). */
+/** Automatic change every 3 s, crossfade 500 ms (450–550 ms target). */
 export const AUTOPLAY_DELAY = 3000;
 export const TRANSITION_DURATION = 500;

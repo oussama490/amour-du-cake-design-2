@@ -4,25 +4,25 @@ export type ProcessStep = {
   description: string;
 };
 
-/** Le parcours confirmé : demande, vérification, puis confirmation. */
+/** Confirmed journey: request, review, then confirmation. */
 export const processSteps: ProcessStep[] = [
   {
     number: "01",
-    title: "Envoyer une demande",
+    title: "Send a request",
     description:
-      "Vous décrivez l'occasion, le nombre approximatif de personnes, vos couleurs, votre message et la date souhaitée. Une image d'inspiration peut être jointe.",
+      "Describe the occasion, an approximate guest count, your colours, your message and the preferred date. You may attach an inspiration image.",
   },
   {
     number: "02",
-    title: "Recevoir la confirmation",
+    title: "Receive confirmation",
     description:
-      "Amour du Cake étudie la demande, puis revient vers vous avec le prix et la disponibilité. Rien n'est arrêté avant cet échange.",
+      "Amour du Cake reviews the request, then replies with the price and availability. Nothing is finalized before that exchange.",
   },
   {
     number: "03",
-    title: "Organiser la réception",
+    title: "Arrange pickup or delivery",
     description:
-      "Retrait ou livraison : les modalités se règlent ensemble une fois la création confirmée.",
+      "Pickup or delivery: arrangements are settled together once the creation is confirmed.",
   },
 ];
 
@@ -33,20 +33,20 @@ export type OrderPath = {
   cta: string;
 };
 
-/** Les deux points d'entrée du parcours commercial. */
+/** The two commercial entry points. */
 export const orderPaths: OrderPath[] = [
   {
-    title: "Partir d'une création",
+    title: "Start from a creation",
     description:
-      "Vous avez repéré une pièce qui vous parle. Elle devient le point de départ, puis se transforme selon votre occasion, vos couleurs et votre message.",
+      "You found a piece that speaks to you. It becomes the starting point, then adapts to your occasion, colours and message.",
     href: "/creations",
-    cta: "Voir les créations",
+    cta: "Browse creations",
   },
   {
-    title: "Créer entièrement sur mesure",
+    title: "Create fully custom",
     description:
-      "Vous avez une idée, une ambiance ou une image en tête. Vous la décrivez, et la création se construit à partir de votre demande.",
+      "You have an idea, a mood or an image in mind. You describe it, and the creation is built from your request.",
     href: "/sur-mesure",
-    cta: "Découvrir le sur-mesure",
+    cta: "Explore custom cakes",
   },
 ];

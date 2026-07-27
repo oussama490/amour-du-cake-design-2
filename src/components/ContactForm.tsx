@@ -12,9 +12,9 @@ import {
 type Field = "nom" | "courriel" | "sujet" | "message";
 
 const fields: { id: Field; label: string; type: "text" | "email" }[] = [
-  { id: "nom", label: "Nom", type: "text" },
-  { id: "courriel", label: "Courriel", type: "email" },
-  { id: "sujet", label: "Sujet", type: "text" },
+  { id: "nom", label: "Name", type: "text" },
+  { id: "courriel", label: "Email", type: "email" },
+  { id: "sujet", label: "Subject", type: "text" },
 ];
 
 export default function ContactForm() {
@@ -36,13 +36,13 @@ export default function ContactForm() {
     event.preventDefault();
 
     const nextErrors: Partial<Record<Field, string>> = {};
-    if (!values.nom.trim()) nextErrors.nom = "Indiquez votre nom.";
+    if (!values.nom.trim()) nextErrors.nom = "Please enter your name.";
     if (!values.courriel.trim()) {
-      nextErrors.courriel = "Indiquez votre courriel.";
+      nextErrors.courriel = "Please enter your email.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.courriel.trim())) {
-      nextErrors.courriel = "Ce courriel semble incomplet.";
+      nextErrors.courriel = "This email address looks incomplete.";
     }
-    if (!values.message.trim()) nextErrors.message = "Écrivez votre message.";
+    if (!values.message.trim()) nextErrors.message = "Please write your message.";
 
     setErrors(nextErrors);
     setAttempted(true);
@@ -105,7 +105,7 @@ export default function ContactForm() {
 
       <div className="mt-lg flex flex-wrap items-center gap-md">
         <Button type="submit" size="lg">
-          Envoyer le message
+          Send message
         </Button>
       </div>
 
@@ -114,8 +114,8 @@ export default function ContactForm() {
         className="mt-md rounded-field border border-dashed border-line-strong px-sm py-xs text-sm leading-relaxed text-ink-muted"
       >
         {attempted && !hasErrors
-          ? "Rien n'a été envoyé : ce formulaire n'est pas encore relié à une boîte de réception. L'interface est prête, sa connexion sécurisée viendra lors de la phase suivante."
-          : "Ce formulaire est une interface de présentation. Aucun message n'est transmis ni conservé pour le moment."}
+          ? "Nothing was sent: this form is not yet connected to an inbox. The interface is ready; secure delivery will come in a later phase."
+          : "This form is a presentation interface. No message is transmitted or stored for now."}
       </p>
     </form>
   );

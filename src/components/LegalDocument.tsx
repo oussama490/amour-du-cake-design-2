@@ -31,8 +31,8 @@ export default function LegalDocument({
         lead={lead}
         aside={
           <p className="rounded-field border border-dashed border-line-strong px-sm py-xs text-sm leading-relaxed text-ink-muted">
-            Document provisoire. Il doit être relu et validé avant toute
-            publication ou collecte réelle de données.
+            Document provisional. It must be reviewed and validated before any
+            publication or real data collection.
           </p>
         }
       />
@@ -40,11 +40,11 @@ export default function LegalDocument({
       <div className="mx-auto max-w-wide px-sm py-2xl lg:px-lg lg:py-3xl">
         <div className="grid gap-xl lg:grid-cols-12 lg:gap-lg">
           <nav
-            aria-label="Sommaire"
+            aria-label="Table of contents"
             className="lg:col-span-3 lg:sticky lg:top-28 lg:self-start"
           >
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-ink-brand">
-              Sommaire
+              Table of contents
             </p>
             <ol className="mt-md border-t border-line-hairline">
               {sections.map((section, index) => (

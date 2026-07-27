@@ -1,7 +1,7 @@
 /**
- * Statuts futurs du parcours commande → devis → paiement.
- * Aucun n'est encore connecté : ils documentent l'architecture d'interface
- * pour la phase backend, sans prétendre qu'un paiement fonctionne.
+ * Future order → quote → payment lifecycle statuses.
+ * None are connected yet: they document the interface architecture for a
+ * later backend phase, without claiming that payment works today.
  */
 export type OrderLifecycleStatus =
   | "Draft"
@@ -20,29 +20,29 @@ export type FuturePaymentMode =
   | "full-after-confirm";
 
 /**
- * Modèle hybride prévu — affiché uniquement comme explication rassurante.
- * Aucun prix, acompte ni moyen de paiement n'est annoncé.
+ * Planned hybrid model — shown only as a reassuring explanation.
+ * No price, deposit or payment method is announced.
  */
 export const hybridPaymentOutline = {
-  title: "Comment le paiement fonctionnera",
-  lead: "Aujourd'hui, vous envoyez une demande. Aucun paiement n'est pris sur le site.",
+  title: "How payment will work",
+  lead: "Today, you send a request. No payment is taken on the website.",
   points: [
     {
-      title: "Création à partir d'une pièce présentée",
-      body: "Une fois le projet confirmé ensemble, un lien de paiement sécurisé pourra être envoyé pour un règlement complet ou un acompte — selon ce qui aura été convenu.",
+      title: "Starting from a presented creation",
+      body: "Once the project is confirmed together, a secure payment link may be sent for full payment or a deposit — depending on what was agreed.",
     },
     {
-      title: "Création entièrement sur mesure",
-      body: "La demande est d'abord étudiée. Le prix et la disponibilité sont confirmés par Amour du Cake, puis un lien de paiement pourra suivre.",
+      title: "Fully custom creation",
+      body: "The request is reviewed first. Price and availability are confirmed by Amour du Cake, then a payment link may follow.",
     },
     {
-      title: "Vérification manuelle",
-      body: "Chaque demande est lue avant toute confirmation. Rien n'est réservé ni facturé automatiquement.",
+      title: "Manual review",
+      body: "Every request is read before any confirmation. Nothing is reserved or charged automatically.",
     },
   ],
   disclaimer:
-    "Les modalités exactes (acompte, paiement complet, délais) seront précisées au moment de la confirmation. Elles ne sont pas encore affichées ici.",
+    "Exact arrangements (deposit, full payment, timelines) will be clarified at confirmation. They are not listed here yet.",
 } as const;
 
-/** Clé localStorage du brouillon de demande — côté navigateur uniquement. */
+/** localStorage key for the request draft — browser-side only. */
 export const ORDER_DRAFT_KEY = "amour-du-cake:order-draft:v3";

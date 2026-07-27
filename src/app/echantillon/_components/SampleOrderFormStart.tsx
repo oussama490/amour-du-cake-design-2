@@ -6,16 +6,16 @@ export default function SampleOrderFormStart() {
     <section className="bg-surface-base">
       <div className="mx-auto max-w-editorial px-sm py-lg md:px-lg md:py-xl">
         <p className="mb-sm inline-block rounded-field border border-dashed border-ink-brand px-xs py-1 text-[11px] uppercase tracking-[0.14em] text-ink-brand">
-          Contenu provisoire à remplacer
+          Placeholder content to replace
         </p>
 
         <h2 className="font-display text-[clamp(1.7rem,3.4vw,2.4rem)] font-light leading-[1.1] text-ink-strong">
-          Décrivez votre idée.
+          Describe your idea.
         </h2>
 
         <p className="mt-sm max-w-[52ch] text-base leading-relaxed text-ink-muted">
-          Début du formulaire de commande. Aperçu visuel uniquement : aucune
-          donnée n&apos;est envoyée, collectée ni enregistrée à cette étape.
+          Start of the order form. Visual preview only: no data is sent,
+          collected or stored at this stage.
         </p>
 
         <div className="mt-md flex max-w-[440px] flex-col gap-md">
@@ -34,7 +34,7 @@ export default function SampleOrderFormStart() {
 
           <div>
             <label htmlFor="sample-date" className={labelClasses}>
-              Date souhaitée
+              Preferred date
             </label>
             <input
               id="sample-date"
@@ -46,7 +46,7 @@ export default function SampleOrderFormStart() {
 
           <div>
             <label htmlFor="sample-idee" className={labelClasses}>
-              Votre idée
+              Your idea
             </label>
             <textarea
               id="sample-idee"
@@ -57,7 +57,7 @@ export default function SampleOrderFormStart() {
           </div>
 
           <div>
-            <Button href="/commander">Aller au vrai formulaire</Button>
+            <Button href="/commander">Go to the real form</Button>
           </div>
         </div>
       </div>

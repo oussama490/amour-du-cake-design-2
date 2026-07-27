@@ -90,13 +90,13 @@ export default function RecentCreationsCarousel({
         <div className="mb-md flex flex-wrap items-end justify-between gap-md">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink-brand">
-              En vitrine
+              On display
             </p>
             <h2
               id={labelId}
               className="mt-xs font-display text-[clamp(1.5rem,1.05rem+1.5vw,2.2rem)] font-light text-ink-strong"
             >
-              Créations récentes
+              Recent creations
             </h2>
           </div>
           <div className="hidden items-center gap-xs md:flex">
@@ -108,7 +108,7 @@ export default function RecentCreationsCarousel({
                 scrollByCard(-1);
               }}
               className="inline-flex size-11 items-center justify-center rounded-frame border border-line-strong text-ink-brand"
-              aria-label="Créations précédentes"
+              aria-label="Previous creations"
             >
               ←
             </button>
@@ -120,7 +120,7 @@ export default function RecentCreationsCarousel({
                 scrollByCard(1);
               }}
               className="inline-flex size-11 items-center justify-center rounded-frame border border-line-strong text-ink-brand"
-              aria-label="Créations suivantes"
+              aria-label="Next creations"
             >
               →
             </button>
@@ -136,8 +136,8 @@ export default function RecentCreationsCarousel({
             const category = getProductCategory(product);
             const price =
               typeof product.startingPrice === "number"
-                ? `À partir de ${product.startingPrice} $`
-                : "Prix sur demande";
+                ? `From ${product.startingPrice} $`
+                : "Price on request";
 
             return (
               <li
@@ -187,13 +187,13 @@ export default function RecentCreationsCarousel({
                         href={`/creations/${product.slug}`}
                         className="inline-flex min-h-11 items-center rounded-frame border border-line-strong px-md text-sm font-medium text-ink-strong transition-colors hover:border-ink-brand hover:text-ink-brand"
                       >
-                        Voir les détails
+                        View details
                       </Link>
                       <Link
                         href={`/commander?creation=${product.slug}`}
-                        className="inline-flex min-h-11 items-center rounded-frame bg-ink-brand px-md text-sm font-medium text-ink-inverse transition-colors hover:bg-ink-strong"
+                        className="inline-flex min-h-11 items-center rounded-frame bg-pink px-md text-sm font-medium text-ink-strong transition-colors hover:bg-pink-hover"
                       >
-                        Personnaliser
+                        Customize
                       </Link>
                     </div>
                   </div>
@@ -208,7 +208,7 @@ export default function RecentCreationsCarousel({
             href="/creations"
             className="text-sm text-ink-brand underline-offset-4 hover:underline"
           >
-            Voir tout le catalogue →
+            View full catalogue →
           </Link>
         </p>
       </div>
