@@ -1,19 +1,18 @@
 # Premium redesign plan — Amour du Cake
 
 **Created:** Phase 2 (July 2026)  
-**Production baseline:** commit `e60e351` (Phase 1 stability)
-
-This plan sequences the premium redesign without destabilizing routes, media or order logic.
+**Production baseline:** commit `e60e351` (Phase 1 stability)  
+**Phase 2 commit:** `34a26a8`  
+**Design-2 mirror:** https://github.com/oussama490/amour-du-cake-design-2
 
 ---
 
 ## 1. Goals
 
-- Entire customer-facing site in English (Canadian).
-- Visual identity: warm white + dusty rose + light warm brown (see `docs/DESIGN-SYSTEM.md`).
-- Remove burgundy direction.
-- Preserve stability: static routes, `images.unoptimized: true`, no `/_next/image` reintroduction.
-- Feel refined, warm, feminine, artisanal, contemporary — Montreal custom-cake atelier.
+- Customer-facing English (Canadian).
+- Warm white + dusty rose + light warm brown (`docs/DESIGN-SYSTEM.md`).
+- Preserve static routes, `images.unoptimized: true`, no `/_next/image`.
+- Refined, warm, feminine, artisanal Montreal cake atelier.
 
 ---
 
@@ -21,47 +20,54 @@ This plan sequences the premium redesign without destabilizing routes, media or 
 
 | Phase | Scope | Status |
 |---|---|---|
-| **1** | Cloudflare stability, static media, no 1102 | **Done** (`e60e351`) |
-| **2** | English localization + global design foundation (tokens, type, forms, docs) | **Done** (branch `phase-2-english-design-foundation`, uncommitted until requested) |
-| **3** | Header + footer redesign | Not started |
-| **4** | Homepage composition redesign | Not started |
-| **5** | Catalogue / product cards / gallery redesign | Not started |
-| **6** | Order journey / form UX redesign | Not started |
-| Later | Real request backend, remaining category photos, real reviews | Blocked on client |
-
-Phase 2 explicitly does **not** redesign homepage layout, product cards, product gallery, order journey structure, header or footer chrome beyond token/colour/copy application.
+| **1** | Cloudflare stability | **Done** (`e60e351`) |
+| **2** | English + design tokens | **Done** (`34a26a8`) |
+| **3** | Header + footer | **In progress** (branch `phase-3-premium-header-footer`) |
+| **4** | Homepage composition + atelier video section | Not started |
+| **5** | Catalogue / cards / gallery | Not started |
+| **6** | Order journey UX | Not started |
 
 ---
 
-## 3. Phase 2 deliverables
+## 3. Known issues to fix in later phases (do not fix in Phase 3)
 
-1. Full customer-facing English copy (brand name unchanged).
-2. Semantic colour tokens implementing the approved working palette.
-3. Typography retained as Fraunces + Karla with documented scales.
-4. Global foundation: spacing, containers, focus, buttons, forms, motion, reduced-motion.
-5. `docs/DESIGN-SYSTEM.md` and this plan file.
-6. Accessibility contrast verification for the new palette.
-7. Lint / type-check / production build / route verification.
+1. **Mobile sticky “Order my cake” bar** — covers content and duplicates the header Order CTA. Reconsider in homepage / global CTA work.
+2. **“Photos coming soon” cards** — must not remain in the final customer-facing catalogue.
+3. **Order-form / page `ContentToConfirm` placeholders** — replace before launch; never ship customer-facing “Information to confirm with the client…”.
+4. **Atelier video presentation** — source is vertical Shorts/Reels (`720×1280`, `9:16`); current cropped horizontal/square treatment is incorrect.
 
 ---
 
-## 4. Non-negotiable preservation
+## 4. Phase 4 — binding atelier video requirements (document only)
 
-- All 18 routes and French path segments.
-- Product data, slugs, business rules.
-- Form draft key `amour-du-cake:order-draft:v3` and validation behaviour.
-- Media paths; WebP static strategy; `images.unoptimized: true`.
-- Vertical atelier video 720×1280.
-- No payments, no invented claims, no fake testimonials.
+Do not implement until Phase 4 is explicitly approved.
 
----
-
-## 5. Colour note
-
-The working palette in `DESIGN-SYSTEM.md` is a **professional proposal pending final client approval**. Primary pink is isolated in `--color-pink*` tokens so it can be swapped without editing components.
+- Preserve natural **9:16** portrait ratio; never crop to landscape or square; never stretch.
+- Place in a dedicated homepage section titled **“Inside the Atelier”** (not inside the Hero).
+- **Desktop:** restrained portrait video beside editorial content — not a giant full-width video.
+- **Mobile:** viewport-safe portrait presentation.
+- Use `playsInline`.
+- Muted autoplay only if performance and accessibility checks justify it; always provide **visible playback control**.
+- Respect `prefers-reduced-motion`.
+- Verify separately on real desktop and mobile viewports.
 
 ---
 
-## 6. Next recommended step after Phase 2
+## 5. Non-negotiable preservation
 
-**Phase 3 — Header and footer:** apply the foundation intentionally to navigation hierarchy, mobile menu, footer columns and deep-surface treatment — still without rewriting homepage sections.
+- All routes and French path segments; product data; order draft key `amour-du-cake:order-draft:v3`.
+- Media paths; WebP; `images.unoptimized: true`.
+- No payments, invented claims, or fake testimonials.
+
+---
+
+## 6. Verified contact (Phase 3 footer)
+
+- Instagram: `https://www.instagram.com/amour.du.cake/`
+- Email / phone / address / hours / delivery zone: still unconfirmed — omit from UI until provided.
+
+---
+
+## 7. Next step after Phase 3 approval
+
+**Phase 4 — Homepage composition** including the dedicated atelier video section per §4.

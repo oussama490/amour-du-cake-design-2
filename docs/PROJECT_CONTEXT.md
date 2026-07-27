@@ -2,31 +2,22 @@
 
 > Fichier de mémoire du projet. À lire au début de chaque nouvelle tâche.
 
-**Dernière mise à jour :** 27 juillet 2026 — Phase 3 header/footer sur `phase-3-premium-header-footer` (non commitée). Diagnostic 404 : cache Turbopack corrompu + plusieurs `next dev` concurrents (pas un bug de routes). Correctif : tuer les process, supprimer `.next`, un seul serveur sur `:3000`. Phase 2 : `34a26a8`.
+**Dernière mise à jour :** 27 juillet 2026 — Phase 3 visual repair (footer sans placeholders, Instagram vérifié, menu mobile CTA sticky). Branche `phase-3-premium-header-footer`, non commitée. Design-2 : https://github.com/oussama490/amour-du-cake-design-2. Pas de Phase 4.
 
 ---
 
-## 1. Informations confirmées
+## 1. Confirmé
 
-- **Marque :** Amour du Cake, Montréal. Langue UI : anglais canadien.
-- **Palette Phase 2 :** tokens sémantiques dans `globals.css` (rose `#D98FA3`, fond `#FFFBF8`, etc.).
-- **Nav mapping (inchangé) :** Home `/`, Creations `/creations`, Custom `/sur-mesure`, About `/a-propos`, FAQ `/faq`, Contact `/contact`, Order `/commander`.
-- **Header/footer Phase 3 :** sticky opaque, menu mobile accessible, footer Explore/Categories/Request.
-- **Piège local :** ne jamais laisser plusieurs `next dev` ; si routes 404 alors que `page.tsx` existe → supprimer `.next` et relancer un seul serveur.
-
-## 1bis. Fiabilité
-
+- UI anglais canadien. Palette Phase 2 (tokens sémantiques).
+- Instagram vérifié : `https://www.instagram.com/amour.du.cake/`
+- Footer client : marque, tagline, Montreal, nav essentielle, Instagram, un CTA Order, © année. **Aucun** `ContentToConfirm` dans le chrome.
+- Nav : Home `/`, Creations `/creations`, Custom `/sur-mesure`, About `/a-propos`, FAQ `/faq`, Contact `/contact`, Order `/commander`.
 - `images.unoptimized: true` — ne pas réintroduire `/_next/image`.
-- Phase 1 : `e60e351`.
 
-## 2. Routes
+## 2. Plus tard (voir PREMIUM-REDESIGN-PLAN)
 
-`/`, `/creations`, `/creations/[slug]`, `/sur-mesure`, `/commander`, `/a-propos`, `/faq`, `/contact`, `/confidentialite`, `/conditions`, `/echantillon`.
+Sticky « Order my cake », cartes « Photos coming soon », placeholders formulaire, vidéo atelier 9:16 en section dédiée.
 
-## 3. Fichiers clés Phase 3
+## 3. Prochaine
 
-`SiteHeader.tsx`, `MobileMenu.tsx`, `NavLink.tsx`, `SiteFooter.tsx`
-
-## 4. Prochaine tâche
-
-Commit Phase 3 si demandé, puis Phase 4 homepage (vidéo atelier portrait dédiée, hors hero).
+Commit Phase 3 si approuvé, puis Phase 4 homepage.

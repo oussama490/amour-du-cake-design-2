@@ -36,8 +36,8 @@ export const legalNav: NavItem[] = [
 ];
 
 /**
- * No contact details are confirmed in the project files yet.
- * While a value remains `null`, the UI shows `ContentToConfirm`.
+ * Contact details. Only confirmed values may appear in customer-facing UI.
+ * Unconfirmed fields stay null — never show ContentToConfirm in chrome.
  */
 export const confirmedContact: {
   instagram: string | null;
@@ -45,7 +45,7 @@ export const confirmedContact: {
   phone: string | null;
   address: string | null;
 } = {
-  instagram: null,
+  instagram: "https://www.instagram.com/amour.du.cake/",
   email: null,
   phone: null,
   address: null,

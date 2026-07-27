@@ -28,13 +28,13 @@ export default function SiteHeader() {
         scrolled ? "border-brown-border" : "border-line-hairline"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-wide items-center gap-sm px-sm lg:gap-md lg:px-lg">
+      <div className="mx-auto flex h-14 max-w-wide items-center gap-2xs px-sm sm:h-16 sm:gap-sm lg:gap-md lg:px-lg">
         <Link
           href="/"
-          className="flex min-w-0 flex-1 items-center gap-xs rounded-field sm:flex-initial sm:gap-sm"
+          className="flex min-w-0 flex-1 items-center gap-2xs rounded-field sm:flex-initial sm:gap-sm"
           aria-label={`${siteName} — Home`}
         >
-          <span className="block size-10 shrink-0 overflow-hidden rounded-full shadow-hairline-strong">
+          <span className="block size-9 shrink-0 overflow-hidden rounded-full shadow-hairline-strong sm:size-10">
             <Image
               src="/images/logo/amour-du-cake-logo.webp"
               alt=""
@@ -46,7 +46,7 @@ export default function SiteHeader() {
             />
           </span>
           <span className="flex min-w-0 flex-col leading-none">
-            <span className="truncate font-display text-base font-light tracking-[0.01em] text-ink-strong sm:text-lg">
+            <span className="truncate font-display text-[0.95rem] font-light tracking-[0.01em] text-ink-strong sm:text-base lg:text-lg">
               {siteName}
             </span>
             <span className="mt-0.5 hidden text-[0.6875rem] uppercase tracking-[0.18em] text-ink-muted sm:block">
@@ -68,10 +68,10 @@ export default function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-xs lg:ml-md lg:border-l lg:border-line-hairline lg:pl-md">
+        <div className="flex shrink-0 items-center gap-2xs sm:gap-xs lg:ml-md lg:border-l lg:border-line-hairline lg:pl-md">
           <Link
             href={orderCta.href}
-            className="inline-flex min-h-11 items-center justify-center rounded-frame bg-pink px-sm text-sm font-medium tracking-[0.04em] text-ink-strong transition-[background-color,transform] duration-(--duration-settled) ease-exit hover:-translate-y-px hover:bg-pink-hover focus-visible:outline-offset-4 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-md"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-frame bg-pink px-sm text-sm font-medium tracking-[0.04em] text-ink-strong transition-[background-color,transform] duration-(--duration-settled) ease-exit hover:-translate-y-px hover:bg-pink-hover focus-visible:outline-offset-4 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-md"
           >
             {orderCta.label}
           </Link>

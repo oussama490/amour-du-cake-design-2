@@ -1,175 +1,114 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { categories } from "@/data/categories";
+import { usePathname } from "next/navigation";
 import {
   confirmedContact,
-  legalNav,
   mainNav,
   orderCta,
   siteCity,
   siteName,
 } from "@/data/site";
 import Button from "./Button";
-import ContentToConfirm from "./ContentToConfirm";
-import EditorialLabel from "./EditorialLabel";
 
-const columnLinkClasses =
-  "inline-flex min-h-11 items-center py-1 text-sm text-ink-inverse-muted transition-colors duration-(--duration-quick) ease-exit hover:text-ink-inverse focus-visible:outline-offset-4";
+/** Compact footer nav — primary destinations only (no Home duplicate). */
+const footerNav = mainNav.filter((item) => item.href !== "/");
 
+const linkClasses =
+  "inline-flex min-h-11 items-center text-sm text-ink-inverse-muted transition-colors duration-(--duration-quick) ease-exit hover:text-ink-inverse focus-visible:outline-offset-4";
+
+/**
+ * Phase 3 — compact customer-facing footer.
+ * Only verified information: no placeholders, no invented contact details.
+ */
 export default function SiteFooter() {
   const year = new Date().getFullYear();
+  const instagram = confirmedContact.instagram;
+  const pathname = usePathname();
+  /* Homepage sticky order bar overlaps the footer on small screens. */
+  const clearStickyBar = pathname === "/";
 
   return (
-    <footer data-surface="deep" className="bg-surface-deep text-ink-inverse">
-      <div className="mx-auto max-w-wide px-sm py-xl lg:px-lg lg:py-2xl">
-        <div className="grid gap-xl lg:grid-cols-12 lg:gap-lg lg:items-start">
-          <div className="lg:col-span-4">
+    <footer
+      data-surface="deep"
+      className={`bg-surface-deep text-ink-inverse ${
+        clearStickyBar
+          ? "pb-[max(5.5rem,calc(4.25rem+env(safe-area-inset-bottom)))] lg:pb-0"
+          : "pb-[env(safe-area-inset-bottom)]"
+      }`}
+    >
+      <div className="mx-auto max-w-wide px-sm py-lg lg:px-lg lg:py-xl">
+        <div className="flex flex-col gap-lg lg:flex-row lg:items-start lg:justify-between lg:gap-xl">
+          <div className="max-w-[36ch]">
             <Link
               href="/"
-              className="inline-flex items-center gap-sm rounded-field focus-visible:outline-offset-4"
+              className="inline-flex items-center gap-xs rounded-field focus-visible:outline-offset-4 sm:gap-sm"
               aria-label={`${siteName} — Home`}
             >
-              <span className="block size-12 overflow-hidden rounded-full shadow-hairline">
+              <span className="block size-10 overflow-hidden rounded-full shadow-hairline sm:size-11">
                 <Image
                   src="/images/logo/amour-du-cake-logo.webp"
                   alt=""
                   width={256}
                   height={256}
                   loading="lazy"
-                  sizes="48px"
+                  sizes="44px"
                   className="h-full w-full object-cover"
                 />
               </span>
-              <span className="font-display text-2xl font-light leading-none">
+              <span className="font-display text-xl font-light leading-none sm:text-2xl">
                 {siteName}
               </span>
             </Link>
 
-            <p className="mt-md max-w-[34ch] font-display text-xl font-light italic leading-snug text-ink-inverse">
+            <p className="mt-sm font-display text-lg font-light italic leading-snug text-ink-inverse">
               Handmade creations, shaped with you.
             </p>
 
-            <p className="mt-md flex items-center gap-xs text-xs uppercase tracking-[0.16em] text-ink-inverse-muted">
-              <span aria-hidden="true" className="h-px w-lg bg-line-inverse" />
+            <p className="mt-sm text-xs uppercase tracking-[0.16em] text-ink-inverse-muted">
               {siteCity}
             </p>
-
-            <div className="mt-md max-w-[36ch] space-y-sm text-sm text-ink-inverse-muted">
-              {confirmedContact.email ? (
-                <p>
-                  <a
-                    href={`mailto:${confirmedContact.email}`}
-                    className="hover:text-ink-inverse focus-visible:outline-offset-4"
-                  >
-                    {confirmedContact.email}
-                  </a>
-                </p>
-              ) : (
-                <ContentToConfirm subject="Contact email" tone="deep" />
-              )}
-              {confirmedContact.phone ? (
-                <p>
-                  <a
-                    href={`tel:${confirmedContact.phone}`}
-                    className="hover:text-ink-inverse focus-visible:outline-offset-4"
-                  >
-                    {confirmedContact.phone}
-                  </a>
-                </p>
-              ) : null}
-            </div>
           </div>
 
           <nav
             aria-label="Footer navigation"
-            className="grid gap-lg sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3"
+            className="flex flex-col gap-md lg:flex-row lg:gap-2xl"
           >
-            <div>
-              <EditorialLabel tone="inverse">Explore</EditorialLabel>
-              <ul className="mt-sm flex flex-col">
-                {mainNav.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className={columnLinkClasses}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <EditorialLabel tone="inverse">Categories</EditorialLabel>
-              <ul className="mt-sm flex flex-col">
-                {categories.map((category) => (
-                  <li key={category.id}>
-                    <Link
-                      href={`/creations?category=${category.slug}`}
-                      className={columnLinkClasses}
-                    >
-                      {category.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <EditorialLabel tone="inverse">Request</EditorialLabel>
-              <ul className="mt-sm flex flex-col">
-                <li>
-                  <Link href={orderCta.href} className={columnLinkClasses}>
-                    Send a cake request
+            <ul className="flex flex-wrap gap-x-md gap-y-2xs lg:min-w-[10rem] lg:flex-col lg:flex-nowrap">
+              {footerNav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClasses}>
+                    {item.label}
                   </Link>
                 </li>
+              ))}
+              {instagram ? (
                 <li>
-                  <Link href="/contact" className={columnLinkClasses}>
-                    Write to us
-                  </Link>
+                  <a
+                    href={instagram}
+                    className={linkClasses}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    Instagram
+                  </a>
                 </li>
-                <li>
-                  {confirmedContact.instagram ? (
-                    <a
-                      href={confirmedContact.instagram}
-                      className={columnLinkClasses}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      Instagram
-                    </a>
-                  ) : (
-                    <div className="py-1">
-                      <ContentToConfirm subject="Instagram" tone="deep" />
-                    </div>
-                  )}
-                </li>
-              </ul>
-              <div className="mt-md">
-                <Button href={orderCta.href} size="sm">
-                  {orderCta.label}
-                </Button>
-              </div>
+              ) : null}
+            </ul>
+
+            <div>
+              <Button href={orderCta.href} size="sm" className="w-fit">
+                {orderCta.label}
+              </Button>
             </div>
           </nav>
         </div>
 
-        <div className="mt-xl h-px bg-line-inverse lg:mt-2xl" />
-
-        <div className="flex flex-col gap-sm pt-md sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-lg border-t border-line-inverse pt-md">
           <p className="text-xs text-ink-inverse-muted">
             © {year} {siteName}
           </p>
-          <ul className="flex flex-wrap gap-md">
-            {legalNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="inline-flex min-h-11 items-center text-xs text-ink-inverse-muted underline-offset-4 transition-colors duration-(--duration-quick) ease-exit hover:text-ink-inverse hover:underline focus-visible:outline-offset-4"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </footer>
