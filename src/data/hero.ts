@@ -24,7 +24,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: "mom",
-    image: "/images/hero/hero-mom-cake.jpg",
+    image: "/images/hero/hero-mom-cake.webp",
     alt: "Gâteau crème avec inscription Mom en lettres dorées, rose corail et base chocolatée.",
     objectPosition: "50% 42%",
     mobileObjectPosition: "50% 40%",
@@ -40,7 +40,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: "baby-boy",
-    image: "/images/hero/hero-baby-boy-cake.jpg",
+    image: "/images/hero/hero-baby-boy-cake.webp",
     alt: "Gâteau bleu pâle Baby Boy avec ourson, ballon chiffre 1, nuages et cubes décoratifs.",
     objectPosition: "50% 40%",
     mobileObjectPosition: "50% 38%",

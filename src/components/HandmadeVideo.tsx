@@ -115,7 +115,7 @@ export default function HandmadeVideo({ className = "" }: HandmadeVideoProps) {
               loop
               autoPlay={!reducedMotion}
               preload="metadata"
-              poster="/images/cakes/cake-02.jpg"
+              poster="/images/cakes/cake-02.webp"
               aria-label="Préparation artisanale d'un gâteau Amour du Cake"
               aria-labelledby={labelId}
               onError={() => setFailed(true)}

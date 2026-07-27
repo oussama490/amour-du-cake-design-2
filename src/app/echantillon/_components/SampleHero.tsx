@@ -9,7 +9,7 @@ export default function SampleHero() {
           <figure className="rounded-frame bg-surface-mat p-xs shadow-hairline md:p-sm">
             <div className="relative h-[30svh] w-full bg-surface-frame md:aspect-square md:h-auto">
               <Image
-                src="/images/cakes/cake-02.jpg"
+                src="/images/cakes/cake-02.webp"
                 alt="Gâteau rectangulaire lilas orné de pochage sculpté et de fleurs fraîches."
                 fill
                 sizes="(min-width: 768px) 45vw, 100vw"

@@ -44,7 +44,7 @@ export const categories: Category[] = [
     slug: "cakes",
     name: "Cakes",
     description: "Gâteaux personnalisés pour anniversaires, célébrations et occasions spéciales.",
-    image: "/images/cakes/cake-02.jpg",
+    image: "/images/cakes/cake-02.webp",
     alt: "Gâteau personnalisé lilas et fleurs fraîches",
   },
   {
