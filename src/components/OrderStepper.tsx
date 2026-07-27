@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import {
   useEffect,
   useRef,
@@ -361,8 +362,11 @@ function formatDateFr(value: string): string {
 }
 
 export default function OrderStepper({
-  initialCreationSlug,
+  initialCreationSlug: initialCreationSlugProp,
 }: OrderStepperProps) {
+  const searchParams = useSearchParams();
+  const initialCreationSlug =
+    initialCreationSlugProp ?? searchParams.get("creation") ?? undefined;
   const storedDraft = useSyncExternalStore(
     subscribeDraft,
     getDraftSnapshot,

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import OrderStepper from "@/components/OrderStepper";
 import PageHero from "@/components/PageHero";
 
@@ -8,17 +9,7 @@ export const metadata: Metadata = {
     "Décrivez votre projet de gâteau personnalisé : occasion, couleurs, message, date et réception. Amour du Cake revient vers vous après vérification.",
 };
 
-type CommanderPageProps = {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
-
-export default async function CommanderPage({
-  searchParams,
-}: CommanderPageProps) {
-  const params = await searchParams;
-  const creation = params.creation;
-  const initialCreationSlug = Array.isArray(creation) ? creation[0] : creation;
-
+export default function CommanderPage() {
   return (
     <>
       <PageHero
@@ -33,7 +24,9 @@ export default async function CommanderPage({
       />
 
       <section className="mx-auto max-w-wide px-sm py-xl lg:px-lg lg:py-2xl">
-        <OrderStepper initialCreationSlug={initialCreationSlug} />
+        <Suspense fallback={<p className="text-ink-muted">Chargement…</p>}>
+          <OrderStepper />
+        </Suspense>
       </section>
     </>
   );

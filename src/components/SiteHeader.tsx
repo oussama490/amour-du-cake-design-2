@@ -41,10 +41,10 @@ export default function SiteHeader() {
             }`}
           >
             <Image
-              src="/images/logo/amour-du-cake-logo.png"
+              src="/images/logo/amour-du-cake-logo.webp"
               alt=""
-              width={1254}
-              height={1254}
+              width={256}
+              height={256}
               priority
               sizes="40px"
               className="h-full w-full object-cover"

@@ -11,17 +11,7 @@ export const metadata: Metadata = {
     "Catalogue des créations Amour du Cake : gâteaux personnalisés et autres catégories. Chaque pièce peut servir de point de départ à une demande.",
 };
 
-type CreationsPageProps = {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
-
-export default async function CreationsPage({
-  searchParams,
-}: CreationsPageProps) {
-  const params = await searchParams;
-  const raw = params.category;
-  const initialCategory = Array.isArray(raw) ? raw[0] : raw;
-
+export default function CreationsPage() {
   return (
     <>
       <PageHero
@@ -46,7 +36,7 @@ export default async function CreationsPage({
             <p className="text-ink-muted">Chargement du catalogue…</p>
           }
         >
-          <CreationsCatalog initialCategory={initialCategory} />
+          <CreationsCatalog />
         </Suspense>
       </section>
 

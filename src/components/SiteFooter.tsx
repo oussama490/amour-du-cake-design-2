@@ -24,10 +24,11 @@ export default function SiteFooter() {
             <div className="flex items-center gap-sm">
               <span className="block size-12 overflow-hidden rounded-full">
                 <Image
-                  src="/images/logo/amour-du-cake-logo.png"
+                  src="/images/logo/amour-du-cake-logo.webp"
                   alt=""
-                  width={1254}
-                  height={1254}
+                  width={256}
+                  height={256}
+                  loading="lazy"
                   sizes="48px"
                   className="h-full w-full object-cover"
                 />

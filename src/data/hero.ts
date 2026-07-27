@@ -1,6 +1,11 @@
 export type HeroSlide = {
   id: string;
-  /** Chemin JPEG (Next/Image sert automatiquement WebP/AVIF selon le navigateur). */
+  /**
+   * Chemin vers un fichier WebP déjà compressé dans public/images/hero/.
+   * L'optimisation Next/Image est désactivée (images.unoptimized, voir
+   * next.config.ts) : le fichier est servi tel quel, donc chaque source doit
+   * déjà être un WebP léger (pas un JPEG source non compressé).
+   */
   image: string;
   alt: string;
   objectPosition: string;
@@ -16,7 +21,7 @@ export type HeroSlide = {
 export const heroSlides: HeroSlide[] = [
   {
     id: "fashion",
-    image: "/images/hero/hero-fashion-cake.jpg",
+    image: "/images/hero/hero-fashion-cake.webp",
     alt: "Gâteau rose en forme de sac matelassé avec logo doré et rose en sucre, sur présentoir blanc.",
     objectPosition: "50% 48%",
     mobileObjectPosition: "50% 46%",
@@ -32,7 +37,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: "lamborghini",
-    image: "/images/hero/hero-lamborghini-cake.jpg",
+    image: "/images/hero/hero-lamborghini-cake.webp",
     alt: "Gâteau noir Lamborghini avec logo doré et voiture jaune miniature sur le dessus.",
     objectPosition: "50% 45%",
     mobileObjectPosition: "50% 44%",
