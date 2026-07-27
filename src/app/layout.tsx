@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Karla } from "next/font/google";
 import "./globals.css";
-import RevealController from "@/components/RevealController";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { siteCity, siteDescription, siteName, siteUrl } from "@/data/site";
@@ -77,7 +76,6 @@ export default function RootLayout({
         <SiteHeader />
         <main id="contenu">{children}</main>
         <SiteFooter />
-        <RevealController />
       </body>
     </html>
   );

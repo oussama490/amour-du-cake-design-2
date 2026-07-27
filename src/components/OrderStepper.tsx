@@ -169,7 +169,7 @@ function validate(stepIndex: number, state: OrderState): Errors {
   }
 
   if (stepIndex === 5 && !state.consent) {
-    errors.consent = "Votre accord est nécessaire pour être recontactée.";
+    errors.consent = "Vous devez accepter cette autorisation avant de continuer.";
   }
 
   return errors;
@@ -484,11 +484,15 @@ export default function OrderStepper({
   };
 
   const handleSubmit = () => {
-    const nextErrors = validate(4, state);
+    if (submitting) return;
+
+    const nextErrors = validate(5, state);
     setErrors(nextErrors);
 
-    if (Object.keys(nextErrors).length > 0) {
-      document.getElementById("consent")?.focus();
+    if (nextErrors.consent) {
+      const consentInput = document.getElementById("consent");
+      consentInput?.scrollIntoView({ behavior: "smooth", block: "center" });
+      consentInput?.focus();
       return;
     }
 
@@ -1277,7 +1281,13 @@ export default function OrderStepper({
                 </p>
               </div>
 
-              <div className="mt-lg rounded-frame bg-surface-brand p-md">
+              <div
+                className={`mt-lg rounded-frame bg-surface-brand p-md transition-colors duration-(--duration-quick) ease-exit ${
+                  errors.consent
+                    ? "outline outline-2 outline-offset-2 outline-accent-cherry"
+                    : ""
+                }`}
+              >
                 <label
                   htmlFor="consent"
                   className="flex cursor-pointer items-start gap-sm text-base leading-relaxed text-ink-strong"

@@ -61,7 +61,7 @@ export default async function CreationPage({ params }: CreationPageProps) {
     <>
       <article className="bg-surface-base px-sm py-md sm:px-[18px] lg:py-lg">
         <div
-          className="mx-auto grid w-full max-w-[1280px] items-start gap-[clamp(32px,4vw,64px)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]"
+          className="mx-auto grid w-full max-w-[1240px] items-start gap-[clamp(24px,3vw,44px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
         >
           <div className="min-w-0">
             <ProductGallery product={product} />
@@ -107,7 +107,7 @@ export default async function CreationPage({ params }: CreationPageProps) {
               )}
             </div>
 
-            <h1 className="mt-sm font-display text-[clamp(1.85rem,1.25rem+2.2vw,2.75rem)] font-light leading-[1.08] tracking-[-0.01em] text-balance text-ink-strong">
+            <h1 className="mt-sm max-w-[22ch] font-display text-[clamp(1.85rem,1.25rem+2.2vw,2.6rem)] font-light leading-[1.08] tracking-[-0.01em] text-balance text-ink-strong">
               {product.name}
             </h1>
 
@@ -115,13 +115,13 @@ export default async function CreationPage({ params }: CreationPageProps) {
               {priceLabel}
             </p>
 
-            <div className="mt-md h-px bg-line-strong" />
+            <div className="mt-sm h-px bg-line-strong" />
 
-            <p className="mt-md text-base leading-relaxed text-pretty text-ink-muted whitespace-pre-line">
+            <p className="mt-sm text-base leading-relaxed text-pretty text-ink-muted whitespace-pre-line">
               {product.description}
             </p>
 
-            <h2 className="mt-md text-xs font-medium uppercase tracking-[0.14em] text-ink-strong">
+            <h2 className="mt-sm text-xs font-medium uppercase tracking-[0.14em] text-ink-strong">
               Ce que montre la photographie
             </h2>
             <ul className="mt-xs flex flex-wrap gap-xs">
@@ -135,7 +135,7 @@ export default async function CreationPage({ params }: CreationPageProps) {
               ))}
             </ul>
 
-            <h2 className="mt-md text-xs font-medium uppercase tracking-[0.14em] text-ink-strong">
+            <h2 className="mt-sm text-xs font-medium uppercase tracking-[0.14em] text-ink-strong">
               Ce qui se personnalise
             </h2>
             <ul className="mt-xs flex flex-col border-t border-line-hairline">
@@ -149,7 +149,7 @@ export default async function CreationPage({ params }: CreationPageProps) {
               ))}
             </ul>
 
-            <p className="mt-md rounded-frame border border-line-strong bg-surface-brand px-md py-sm text-sm leading-relaxed text-ink-muted">
+            <p className="mt-sm rounded-frame border border-line-strong bg-surface-brand px-md py-sm text-sm leading-relaxed text-ink-muted">
               Chaque création est réalisée à la main. De légères variations
               peuvent apparaître selon le format, les couleurs et les éléments
               personnalisés.
@@ -157,7 +157,7 @@ export default async function CreationPage({ params }: CreationPageProps) {
 
             <ContentToConfirm
               subject="Saveurs, formats et nombre de parts"
-              className="mt-md"
+              className="mt-sm"
             />
 
             <div className="mt-md flex flex-wrap gap-sm">

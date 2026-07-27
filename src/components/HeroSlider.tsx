@@ -8,8 +8,15 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type CSSProperties,
+  type KeyboardEvent,
+  type TouchEvent,
 } from "react";
-import { AUTOPLAY_DELAY, heroSlides } from "@/data/hero";
+import {
+  AUTOPLAY_DELAY,
+  TRANSITION_DURATION,
+  heroSlides,
+} from "@/data/hero";
 import Button from "./Button";
 
 function subscribeReducedMotion(onChange: () => void) {
@@ -27,15 +34,19 @@ function getServerReducedMotion() {
 }
 
 /**
- * Hero éditorial split : texte séparé de la photo, object-fit contain,
- * autoplay 4000 ms, aucune bande bordeaux latérale.
+ * Hero éditorial : texte fixe (explique le service immédiatement) + photo qui
+ * défile toutes les 3 s en fondu de 500 ms. object-fit: contain partout, donc
+ * chaque gâteau reste entier — jamais recadré. Un seul timer actif : il est
+ * recréé à chaque changement d'index (auto ou manuel), ce qui le "réinitialise"
+ * proprement après un clic, sans jamais empiler deux minuteurs.
  */
 export default function HeroSlider() {
   const slides = heroSlides;
+  const count = slides.length;
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const interactedUntil = useRef(0);
-  const pauseTimer = useRef<number | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const rootRef = useRef<HTMLElement>(null);
   const labelId = useId();
@@ -47,98 +58,90 @@ export default function HeroSlider() {
 
   const go = useCallback(
     (next: number) => {
-      setIndex(((next % slides.length) + slides.length) % slides.length);
+      if (count === 0) return;
+      setIndex(((next % count) + count) % count);
     },
-    [slides.length],
+    [count],
   );
 
-  const markInteracted = useCallback(() => {
-    interactedUntil.current = Date.now() + 8000;
-    setPaused(true);
-    if (pauseTimer.current) window.clearTimeout(pauseTimer.current);
-    pauseTimer.current = window.setTimeout(() => {
-      interactedUntil.current = 0;
-      setPaused(false);
-    }, 8000);
+  useEffect(() => {
+    const onVisibility = () => setTabHidden(document.hidden);
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
-  useEffect(() => {
-    return () => {
-      if (pauseTimer.current) window.clearTimeout(pauseTimer.current);
-    };
-  }, []);
+  const suspended = reducedMotion || hovered || focused || tabHidden || count < 2;
 
   useEffect(() => {
-    if (reducedMotion || paused || slides.length < 2) return;
-
+    if (suspended) return;
     const id = window.setInterval(() => {
-      if (document.visibilityState !== "visible") return;
-      if (Date.now() < interactedUntil.current) return;
-      setIndex((current) => (current + 1) % slides.length);
+      setIndex((current) => (current + 1) % count);
     }, AUTOPLAY_DELAY);
-
     return () => window.clearInterval(id);
-  }, [reducedMotion, paused, slides.length]);
+    // `index` est inclus volontairement : tout changement (auto ou manuel)
+    // recrée un minuteur unique, ce qui redémarre proprement le compte à 3 s.
+  }, [index, suspended, count]);
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (!rootRef.current?.contains(document.activeElement)) return;
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        markInteracted();
-        go(index + 1);
-      }
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        markInteracted();
-        go(index - 1);
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [go, index, markInteracted]);
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      go(index + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      go(index - 1);
+    }
+  };
+
+  const onTouchStart = (event: TouchEvent) => {
+    touchStartX.current = event.changedTouches[0]?.clientX ?? null;
+  };
+
+  const onTouchEnd = (event: TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const delta = (event.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 40) return;
+    go(delta < 0 ? index + 1 : index - 1);
+  };
+
+  const current = slides[index] ?? slides[0];
+  if (!current) return null;
 
   return (
     <section
       ref={rootRef}
       data-hero-slider
-      tabIndex={0}
       aria-roledescription="carousel"
       aria-labelledby={labelId}
       className="w-full outline-none"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => {
-        if (Date.now() >= interactedUntil.current) setPaused(false);
-      }}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={(event) => {
-        if (
-          Date.now() >= interactedUntil.current &&
-          !event.currentTarget.contains(event.relatedTarget as Node)
-        ) {
-          setPaused(false);
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+          setFocused(false);
         }
       }}
+      onKeyDown={onKeyDown}
     >
       <div className="w-full bg-surface-brand">
-        <div className="mx-auto grid w-full max-w-[1360px] lg:min-h-[600px] lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)] lg:items-stretch">
-          {/* Texte — jamais superposé à la photo */}
-          <div className="order-2 flex flex-col justify-center gap-md px-sm py-md sm:px-[18px] lg:order-1 lg:gap-lg lg:px-lg lg:py-xl">
-            <div
-              key={slides[index].id}
-              className="motion-safe:animate-[entry-rise_700ms_var(--ease-exit)]"
-            >
+        <div className="mx-auto grid w-full max-w-[1360px] lg:min-h-[560px] lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)] lg:items-stretch">
+          {/* Texte fixe — explique le service dès le premier écran, jamais superposé à la photo */}
+          <div className="relative z-10 order-2 flex flex-col justify-center gap-md px-sm py-lg sm:px-[18px] lg:order-1 lg:gap-lg lg:px-lg lg:py-xl">
+            <div>
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink-brand">
-                {slides[index].eyebrow}
+                Des gâteaux créés pour vous
               </p>
               <h1
                 id={labelId}
-                className="mt-sm font-display text-[clamp(1.7rem,1.15rem+2vw,2.65rem)] font-light leading-[1.08] tracking-[-0.02em] text-ink-strong"
+                className="mt-sm font-display text-[clamp(1.9rem,1.3rem+2.4vw,2.85rem)] font-light leading-[1.08] tracking-[-0.02em] text-ink-strong"
               >
-                {slides[index].title}
+                Votre idée devient une création unique
               </h1>
-              <p className="mt-sm max-w-[38ch] text-base leading-relaxed text-ink-muted">
-                {slides[index].description}
+              <p className="mt-sm max-w-[42ch] text-base leading-relaxed text-ink-muted">
+                Personnalisez le thème, les couleurs et les détails pour
+                célébrer votre moment à votre façon.
               </p>
             </div>
 
@@ -147,7 +150,7 @@ export default function HeroSlider() {
                 Créer mon gâteau
               </Button>
               <Button href="/creations" variant="outline" size="lg">
-                Voir les créations
+                Découvrir les créations
               </Button>
             </div>
 
@@ -156,20 +159,17 @@ export default function HeroSlider() {
                 className="text-sm tabular-nums text-ink-muted"
                 aria-live="polite"
               >
-                {index + 1} / {slides.length}
+                {index + 1} / {count}
               </p>
               <div className="flex items-center gap-1">
                 {slides.map((slide, slideIndex) => (
                   <button
                     key={slide.id}
                     type="button"
-                    aria-label={`Aller au slide ${slideIndex + 1}`}
+                    aria-label={`Aller à la photo ${slideIndex + 1}`}
                     aria-current={slideIndex === index ? "true" : undefined}
-                    onClick={() => {
-                      markInteracted();
-                      setIndex(slideIndex);
-                    }}
-                    className="inline-flex h-11 w-11 items-center justify-center"
+                    onClick={() => setIndex(slideIndex)}
+                    className="relative z-10 inline-flex h-11 w-11 items-center justify-center"
                   >
                     <span
                       className={`block h-1.5 rounded-full transition-all duration-(--duration-settled) ${
@@ -181,83 +181,90 @@ export default function HeroSlider() {
                   </button>
                 ))}
               </div>
-              <div className="ml-auto hidden gap-xs lg:flex">
+              <div className="ml-auto flex gap-xs">
                 <button
                   type="button"
-                  onClick={() => {
-                    markInteracted();
-                    go(index - 1);
-                  }}
-                  className="inline-flex size-11 items-center justify-center rounded-frame border border-line-strong text-ink-brand"
-                  aria-label="Slide précédent"
+                  onClick={() => go(index - 1)}
+                  className="relative z-10 inline-flex size-11 items-center justify-center rounded-frame border border-line-strong text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-accent-blush"
+                  aria-label="Photo précédente"
                 >
-                  ←
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M11 4L6 9l5 5"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    markInteracted();
-                    go(index + 1);
-                  }}
-                  className="inline-flex size-11 items-center justify-center rounded-frame border border-line-strong text-ink-brand"
-                  aria-label="Slide suivant"
+                  onClick={() => go(index + 1)}
+                  className="relative z-10 inline-flex size-11 items-center justify-center rounded-frame border border-line-strong text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-accent-blush"
+                  aria-label="Photo suivante"
                 >
-                  →
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M7 4l5 5-5 5"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Photo — contain, fond crème / flou de la même image */}
+          {/* Photo — object-fit: contain, aucune bande décorative, aucun recadrage */}
           <div
-            className="order-1 lg:order-2"
-            onTouchStart={(event) => {
-              touchStartX.current = event.changedTouches[0]?.clientX ?? null;
-            }}
-            onTouchEnd={(event) => {
-              if (touchStartX.current === null) return;
-              const delta =
-                (event.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
-              touchStartX.current = null;
-              if (Math.abs(delta) < 40) return;
-              markInteracted();
-              go(delta < 0 ? index + 1 : index - 1);
-            }}
+            className="relative order-1 lg:order-2"
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
           >
-            <div className="relative h-[360px] w-full sm:h-[380px] lg:h-full lg:min-h-[600px] lg:max-h-[650px]">
+            <div className="relative h-[320px] w-full sm:h-[380px] lg:h-full lg:min-h-[560px] lg:max-h-[640px]">
               {slides.map((slide, slideIndex) => {
                 const active = slideIndex === index;
                 return (
                   <div
                     key={slide.id}
                     aria-hidden={!active}
-                    className={`absolute inset-0 transition-opacity duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                      active ? "opacity-100" : "opacity-0"
+                    className={`absolute inset-0 ${active ? "opacity-100" : "opacity-0"} ${
+                      active ? "pointer-events-auto" : "pointer-events-none"
                     }`}
-                    style={{
-                      backgroundColor: slide.backgroundColor ?? "#f3ebe3",
-                      ["--photo-pos-mobile" as string]:
-                        slide.mobileObjectPosition,
-                      ["--photo-pos-desktop" as string]: slide.objectPosition,
-                    }}
+                    style={
+                      {
+                        backgroundColor: slide.backgroundColor ?? "#f3ebe3",
+                        transitionProperty: "opacity",
+                        transitionDuration: `${TRANSITION_DURATION}ms`,
+                        transitionTimingFunction: "cubic-bezier(0.22,1,0.36,1)",
+                        "--photo-pos-mobile": slide.mobileObjectPosition,
+                        "--photo-pos-desktop": slide.objectPosition,
+                      } as CSSProperties
+                    }
                   >
-                    <Image
-                      src={slide.image}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 56vw, 100vw"
-                      aria-hidden="true"
-                      priority={slideIndex === 0}
-                      className="scale-125 object-cover opacity-35 blur-2xl"
-                      style={{ objectPosition: "50% 50%" }}
-                    />
                     <Image
                       src={slide.image}
                       alt={slide.alt}
                       fill
                       sizes="(min-width: 1024px) 56vw, 100vw"
                       priority={slideIndex === 0}
-                      className="photo-framed object-contain p-sm lg:p-md"
+                      loading={slideIndex === 0 ? undefined : "eager"}
+                      className="photo-framed object-contain p-md lg:p-lg motion-reduce:transition-none"
                     />
                   </div>
                 );

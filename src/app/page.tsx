@@ -193,7 +193,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="h-20 lg:hidden" aria-hidden="true" />
+      <div className="h-16 lg:hidden" aria-hidden="true" />
       <StickyOrderBar />
     </>
   );

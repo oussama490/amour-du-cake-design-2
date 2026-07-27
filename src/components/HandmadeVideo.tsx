@@ -21,8 +21,9 @@ function getReducedMotionServerSnapshot() {
 }
 
 /**
- * Vidéo atelier horizontale — object-contain, ratio 1910/938 (source ~1902×946).
- * Sources : handmade.webm puis handmade.mp4.
+ * Vidéo atelier — fichier réel /public/videos/handmade.mp4 (H.264 High/AAC,
+ * faststart, 720×1280, ~1min42). Ratio réel respecté (portrait) : object-fit
+ * contain, aucun recadrage. Autoplay muet dès que la section devient visible.
  */
 export default function HandmadeVideo({ className = "" }: HandmadeVideoProps) {
   const rootRef = useRef<HTMLElement>(null);
@@ -92,9 +93,9 @@ export default function HandmadeVideo({ className = "" }: HandmadeVideoProps) {
   return (
     <figure
       ref={rootRef}
-      className={`mx-auto w-full max-w-[1050px] overflow-hidden rounded-frame bg-[#f0ebe4] shadow-hairline ${className}`}
+      className={`mx-auto w-full max-w-[420px] overflow-hidden rounded-frame bg-[#f0ebe4] shadow-hairline ${className}`}
     >
-      <div className="relative w-full" style={{ aspectRatio: "1910 / 938" }}>
+      <div className="relative w-full" style={{ aspectRatio: "720 / 1280" }}>
         {failed ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-sm px-md text-center">
             <p className="font-display text-xl font-light text-ink-strong">
@@ -109,7 +110,6 @@ export default function HandmadeVideo({ className = "" }: HandmadeVideoProps) {
             <video
               ref={videoRef}
               className="absolute inset-0 block h-full w-full object-contain"
-              style={{ aspectRatio: "1910 / 938" }}
               muted
               playsInline
               loop
@@ -122,17 +122,17 @@ export default function HandmadeVideo({ className = "" }: HandmadeVideoProps) {
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
             >
-              <source src="/videos/handmade.webm" type="video/webm" />
               <source src="/videos/handmade.mp4" type="video/mp4" />
               Votre navigateur ne prend pas en charge cette vidéo.
             </video>
 
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-strong/30 to-transparent p-sm pt-xl sm:p-md">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-strong/30 to-transparent p-sm pt-xl">
               <div className="pointer-events-auto">
                 <button
                   type="button"
                   onClick={togglePlay}
-                  className="inline-flex min-h-11 items-center justify-center rounded-frame bg-ink-inverse px-md text-sm font-medium text-ink-brand"
+                  aria-pressed={playing}
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-frame bg-ink-inverse/92 px-md text-sm font-medium text-ink-brand"
                 >
                   {playing ? "Pause" : "Lecture"}
                 </button>
