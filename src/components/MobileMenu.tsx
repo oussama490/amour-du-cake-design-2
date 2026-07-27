@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -11,7 +12,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { createPortal } from "react-dom";
-import { mainNav, orderCta, siteCity } from "@/data/site";
+import { mainNav, orderCta, siteCity, siteName } from "@/data/site";
 
 const FOCUSABLE = "a[href], button:not([disabled])";
 
@@ -28,8 +29,9 @@ function getServerSnapshot() {
 }
 
 /**
- * Menu mobile rendu en portail sur `document.body` pour éviter d'être
- * clipé par le header sticky (backdrop-filter / stacking context).
+ * Phase 3 — full-screen mobile navigation panel (portal).
+ * Improves the existing accessible implementation: Escape, focus trap,
+ * scroll lock, focus restore, route close, safe-area padding.
  */
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -108,23 +110,36 @@ export default function MobileMenu() {
           role="dialog"
           aria-modal="true"
           aria-label="Navigation menu"
-          className={`fixed inset-0 z-[80] flex flex-col bg-surface-brand lg:hidden ${
+          hidden={!open}
+          className={`fixed inset-0 z-[80] flex flex-col bg-surface-base lg:hidden ${
             open
               ? "visible opacity-100"
               : "invisible pointer-events-none opacity-0"
-          }`}
+          } transition-opacity duration-(--duration-settled) ease-exit motion-reduce:transition-none`}
         >
-          <div className="flex h-16 shrink-0 items-center justify-between border-b border-line-hairline px-sm">
-            <p className="font-display text-lg font-light text-ink-strong">
-              Menu
-            </p>
+          <div className="flex h-16 shrink-0 items-center justify-between border-b border-line-hairline px-sm pt-[env(safe-area-inset-top)]">
+            <div className="flex min-w-0 items-center gap-xs">
+              <span className="block size-9 shrink-0 overflow-hidden rounded-full shadow-hairline">
+                <Image
+                  src="/images/logo/amour-du-cake-logo.webp"
+                  alt=""
+                  width={256}
+                  height={256}
+                  sizes="36px"
+                  className="h-full w-full object-cover"
+                />
+              </span>
+              <p className="truncate font-display text-lg font-light text-ink-strong">
+                {siteName}
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => {
                 setOpen(false);
                 buttonRef.current?.focus();
               }}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-field text-ink-strong"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-field text-ink-strong focus-visible:outline-offset-2"
               aria-label="Close menu"
             >
               <span aria-hidden="true" className="relative block h-3 w-6">
@@ -136,7 +151,7 @@ export default function MobileMenu() {
 
           <nav
             aria-label="Main navigation"
-            className="flex-1 overflow-y-auto overscroll-contain px-sm pt-md pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+            className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-sm pt-md pb-[max(1.5rem,env(safe-area-inset-bottom))]"
           >
             <ul className="flex flex-col">
               {mainNav.map((item, index) => {
@@ -151,7 +166,7 @@ export default function MobileMenu() {
                       href={item.href}
                       onClick={close}
                       aria-current={isActive ? "page" : undefined}
-                      className={`flex min-h-14 items-center gap-sm py-sm font-display text-[1.65rem] font-light leading-none ${
+                      className={`flex min-h-14 items-center gap-sm py-sm font-display text-[1.5rem] font-light leading-none focus-visible:outline-offset-4 sm:text-[1.65rem] ${
                         isActive ? "text-ink-brand" : "text-ink-strong"
                       }`}
                     >
@@ -165,16 +180,16 @@ export default function MobileMenu() {
               })}
             </ul>
 
-            <div className="mt-lg pb-lg">
+            <div className="mt-auto pt-lg">
               <Link
                 href={orderCta.href}
                 onClick={close}
-                className="flex min-h-14 items-center justify-center rounded-frame bg-pink px-lg text-base font-medium tracking-[0.06em] text-ink-strong"
+                className="flex min-h-14 items-center justify-center rounded-frame bg-pink px-lg text-base font-medium tracking-[0.06em] text-ink-strong focus-visible:outline-offset-4"
               >
                 {orderCta.label}
               </Link>
               <p className="mt-md text-center text-xs uppercase tracking-[0.16em] text-ink-muted">
-                {siteCity}
+                Custom cakes · {siteCity}
               </p>
             </div>
           </nav>
@@ -192,24 +207,24 @@ export default function MobileMenu() {
         aria-expanded={open}
         aria-controls={panelId}
         aria-haspopup="dialog"
-        className="relative z-[90] inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-field text-ink-strong lg:hidden"
+        className="relative z-[90] inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-field text-ink-strong focus-visible:outline-offset-2 lg:hidden"
       >
         <span className="sr-only">
           {open ? "Close menu" : "Open menu"}
         </span>
         <span aria-hidden="true" className="relative block h-[14px] w-6">
           <span
-            className={`absolute left-0 block h-0.5 w-full bg-current transition-transform duration-(--duration-settled) ease-exit ${
+            className={`absolute left-0 block h-0.5 w-full bg-current transition-transform duration-(--duration-settled) ease-exit motion-reduce:transition-none ${
               open ? "top-[6px] rotate-45" : "top-0"
             }`}
           />
           <span
-            className={`absolute left-0 top-[6px] block h-0.5 w-full bg-current transition-opacity duration-(--duration-quick) ease-exit ${
+            className={`absolute left-0 top-[6px] block h-0.5 w-full bg-current transition-opacity duration-(--duration-quick) ease-exit motion-reduce:transition-none ${
               open ? "opacity-0" : "opacity-100"
             }`}
           />
           <span
-            className={`absolute left-0 block h-0.5 w-full bg-current transition-transform duration-(--duration-settled) ease-exit ${
+            className={`absolute left-0 block h-0.5 w-full bg-current transition-transform duration-(--duration-settled) ease-exit motion-reduce:transition-none ${
               open ? "top-[6px] -rotate-45" : "top-[12px]"
             }`}
           />

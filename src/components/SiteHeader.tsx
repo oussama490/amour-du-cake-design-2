@@ -8,13 +8,15 @@ import MobileMenu from "./MobileMenu";
 import NavLink from "./NavLink";
 
 /**
- * Header compact sticky. Navigation complète dès `lg` ; hamburger en dessous.
+ * Phase 3 — global sticky header.
+ * Opaque warm-white surface, fixed height (no scroll resize jump),
+ * desktop nav from lg, mobile menu below.
  */
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -22,24 +24,17 @@ export default function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-line-hairline bg-surface-brand transition-[box-shadow] duration-(--duration-settled) ease-exit ${
-        scrolled ? "shadow-[0_1px_0_var(--color-line-hairline)]" : ""
+      className={`sticky top-0 z-50 border-b bg-surface-base transition-[border-color] duration-(--duration-settled) ease-exit motion-reduce:transition-none ${
+        scrolled ? "border-brown-border" : "border-line-hairline"
       }`}
     >
-      <div
-        className={`mx-auto flex max-w-wide items-center gap-xs px-sm sm:gap-sm lg:gap-md lg:px-lg ${
-          scrolled ? "h-14" : "h-16"
-        }`}
-      >
+      <div className="mx-auto flex h-16 max-w-wide items-center gap-sm px-sm lg:gap-md lg:px-lg">
         <Link
           href="/"
-          className="flex min-w-0 flex-1 items-center gap-xs rounded-field sm:flex-initial lg:gap-sm"
+          className="flex min-w-0 flex-1 items-center gap-xs rounded-field sm:flex-initial sm:gap-sm"
+          aria-label={`${siteName} — Home`}
         >
-          <span
-            className={`block shrink-0 overflow-hidden rounded-full shadow-hairline-strong ${
-              scrolled ? "size-9" : "size-10"
-            }`}
-          >
+          <span className="block size-10 shrink-0 overflow-hidden rounded-full shadow-hairline-strong">
             <Image
               src="/images/logo/amour-du-cake-logo.webp"
               alt=""
@@ -51,10 +46,10 @@ export default function SiteHeader() {
             />
           </span>
           <span className="flex min-w-0 flex-col leading-none">
-            <span className="truncate font-display text-[0.95rem] font-light tracking-[0.01em] text-ink-strong sm:text-base lg:text-lg">
+            <span className="truncate font-display text-base font-light tracking-[0.01em] text-ink-strong sm:text-lg">
               {siteName}
             </span>
-            <span className="mt-0.5 hidden text-[11px] uppercase tracking-[0.18em] text-ink-muted sm:block">
+            <span className="mt-0.5 hidden text-[0.6875rem] uppercase tracking-[0.18em] text-ink-muted sm:block">
               {siteCity}
             </span>
           </span>
@@ -64,7 +59,7 @@ export default function SiteHeader() {
           aria-label="Main navigation"
           className="ml-auto hidden h-full lg:block"
         >
-          <ul className="flex h-full items-stretch gap-md">
+          <ul className="flex h-full items-stretch gap-xs xl:gap-sm">
             {mainNav.map((item) => (
               <li key={item.href} className="flex">
                 <NavLink href={item.href} label={item.label} />
@@ -76,10 +71,9 @@ export default function SiteHeader() {
         <div className="flex shrink-0 items-center gap-xs lg:ml-md lg:border-l lg:border-line-hairline lg:pl-md">
           <Link
             href={orderCta.href}
-            className="inline-flex min-h-10 items-center justify-center rounded-frame bg-pink px-sm text-sm font-medium tracking-[0.04em] text-ink-strong transition-[background-color,transform] duration-(--duration-settled) ease-exit hover:-translate-y-px hover:bg-pink-hover sm:px-md"
+            className="inline-flex min-h-11 items-center justify-center rounded-frame bg-pink px-sm text-sm font-medium tracking-[0.04em] text-ink-strong transition-[background-color,transform] duration-(--duration-settled) ease-exit hover:-translate-y-px hover:bg-pink-hover focus-visible:outline-offset-4 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-md"
           >
-            <span className="sm:hidden">Order</span>
-            <span className="hidden sm:inline">{orderCta.label}</span>
+            {orderCta.label}
           </Link>
           <MobileMenu />
         </div>

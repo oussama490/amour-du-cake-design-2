@@ -9,20 +9,27 @@ import {
   siteCity,
   siteName,
 } from "@/data/site";
+import Button from "./Button";
 import ContentToConfirm from "./ContentToConfirm";
 import EditorialLabel from "./EditorialLabel";
 
 const columnLinkClasses =
-  "inline-block py-1 text-sm text-ink-inverse-muted transition-colors duration-(--duration-quick) ease-exit hover:text-ink-inverse";
+  "inline-flex min-h-11 items-center py-1 text-sm text-ink-inverse-muted transition-colors duration-(--duration-quick) ease-exit hover:text-ink-inverse focus-visible:outline-offset-4";
 
 export default function SiteFooter() {
+  const year = new Date().getFullYear();
+
   return (
     <footer data-surface="deep" className="bg-surface-deep text-ink-inverse">
-      <div className="mx-auto max-w-[1320px] px-sm py-xl lg:px-lg lg:py-2xl">
-        <div className="grid gap-xl lg:grid-cols-12 lg:gap-lg">
+      <div className="mx-auto max-w-wide px-sm py-xl lg:px-lg lg:py-2xl">
+        <div className="grid gap-xl lg:grid-cols-12 lg:gap-lg lg:items-start">
           <div className="lg:col-span-4">
-            <div className="flex items-center gap-sm">
-              <span className="block size-12 overflow-hidden rounded-full">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-sm rounded-field focus-visible:outline-offset-4"
+              aria-label={`${siteName} — Home`}
+            >
+              <span className="block size-12 overflow-hidden rounded-full shadow-hairline">
                 <Image
                   src="/images/logo/amour-du-cake-logo.webp"
                   alt=""
@@ -33,13 +40,13 @@ export default function SiteFooter() {
                   className="h-full w-full object-cover"
                 />
               </span>
-              <span className="font-display text-2xl font-light">
+              <span className="font-display text-2xl font-light leading-none">
                 {siteName}
               </span>
-            </div>
+            </Link>
 
-            <p className="mt-md max-w-[36ch] font-display text-xl font-light italic leading-snug text-ink-inverse">
-              Handmade creations, made by hand, shaped with you.
+            <p className="mt-md max-w-[34ch] font-display text-xl font-light italic leading-snug text-ink-inverse">
+              Handmade creations, shaped with you.
             </p>
 
             <p className="mt-md flex items-center gap-xs text-xs uppercase tracking-[0.16em] text-ink-inverse-muted">
@@ -47,12 +54,12 @@ export default function SiteFooter() {
               {siteCity}
             </p>
 
-            <div className="mt-md space-y-2 text-sm text-ink-inverse-muted">
+            <div className="mt-md max-w-[36ch] space-y-sm text-sm text-ink-inverse-muted">
               {confirmedContact.email ? (
                 <p>
                   <a
                     href={`mailto:${confirmedContact.email}`}
-                    className="hover:text-ink-inverse"
+                    className="hover:text-ink-inverse focus-visible:outline-offset-4"
                   >
                     {confirmedContact.email}
                   </a>
@@ -64,7 +71,7 @@ export default function SiteFooter() {
                 <p>
                   <a
                     href={`tel:${confirmedContact.phone}`}
-                    className="hover:text-ink-inverse"
+                    className="hover:text-ink-inverse focus-visible:outline-offset-4"
                   >
                     {confirmedContact.phone}
                   </a>
@@ -78,8 +85,8 @@ export default function SiteFooter() {
             className="grid gap-lg sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3"
           >
             <div>
-              <EditorialLabel tone="inverse">The site</EditorialLabel>
-              <ul className="mt-md flex flex-col gap-2xs">
+              <EditorialLabel tone="inverse">Explore</EditorialLabel>
+              <ul className="mt-sm flex flex-col">
                 {mainNav.map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className={columnLinkClasses}>
@@ -87,17 +94,12 @@ export default function SiteFooter() {
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <Link href="/faq" className={columnLinkClasses}>
-                    FAQ
-                  </Link>
-                </li>
               </ul>
             </div>
 
             <div>
               <EditorialLabel tone="inverse">Categories</EditorialLabel>
-              <ul className="mt-md flex flex-col gap-2xs">
+              <ul className="mt-sm flex flex-col">
                 {categories.map((category) => (
                   <li key={category.id}>
                     <Link
@@ -112,11 +114,11 @@ export default function SiteFooter() {
             </div>
 
             <div>
-              <EditorialLabel tone="inverse">Order</EditorialLabel>
-              <ul className="mt-md flex flex-col gap-2xs">
+              <EditorialLabel tone="inverse">Request</EditorialLabel>
+              <ul className="mt-sm flex flex-col">
                 <li>
                   <Link href={orderCta.href} className={columnLinkClasses}>
-                    Send a request
+                    Send a cake request
                   </Link>
                 </li>
                 <li>
@@ -135,15 +137,16 @@ export default function SiteFooter() {
                       Instagram
                     </a>
                   ) : (
-                    <ContentToConfirm subject="Instagram" tone="deep" />
+                    <div className="py-1">
+                      <ContentToConfirm subject="Instagram" tone="deep" />
+                    </div>
                   )}
                 </li>
               </ul>
-              <div className="mt-md max-w-[32ch]">
-                <ContentToConfirm
-                  subject="Pickup / delivery area"
-                  tone="deep"
-                />
+              <div className="mt-md">
+                <Button href={orderCta.href} size="sm">
+                  {orderCta.label}
+                </Button>
               </div>
             </div>
           </nav>
@@ -153,14 +156,14 @@ export default function SiteFooter() {
 
         <div className="flex flex-col gap-sm pt-md sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-ink-inverse-muted">
-            © {new Date().getFullYear()} {siteName}
+            © {year} {siteName}
           </p>
           <ul className="flex flex-wrap gap-md">
             {legalNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-xs text-ink-inverse-muted underline-offset-4 transition-colors duration-(--duration-quick) ease-exit hover:text-ink-inverse hover:underline"
+                  className="inline-flex min-h-11 items-center text-xs text-ink-inverse-muted underline-offset-4 transition-colors duration-(--duration-quick) ease-exit hover:text-ink-inverse hover:underline focus-visible:outline-offset-4"
                 >
                   {item.label}
                 </Link>

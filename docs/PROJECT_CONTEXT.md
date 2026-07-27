@@ -2,46 +2,31 @@
 
 > Fichier de mémoire du projet. À lire au début de chaque nouvelle tâche.
 
-**Dernière mise à jour :** 27 juillet 2026 — Phase 2 terminée sur branche `phase-2-english-design-foundation` : anglais canadien + palette sémantique blanc / rose poussiéreux / brun chaud (bordeaux retiré). Docs : `DESIGN-SYSTEM.md`, `PREMIUM-REDESIGN-PLAN.md`. Pas de commit/push Phase 2 tant que non demandé. Prochaine : Phase 3 header/footer.
+**Dernière mise à jour :** 27 juillet 2026 — Phase 3 header/footer sur `phase-3-premium-header-footer` (non commitée). Diagnostic 404 : cache Turbopack corrompu + plusieurs `next dev` concurrents (pas un bug de routes). Correctif : tuer les process, supprimer `.next`, un seul serveur sur `:3000`. Phase 2 : `34a26a8`.
 
 ---
 
 ## 1. Informations confirmées
 
-- **Marque :** Amour du Cake, Montréal. Langue UI : anglais canadien (`lang="en"`, `en_CA`).
-- **Palette de travail (Phase 2) :** fond `#FFFBF8`, surface `#FFFFFF`, rose `#D98FA3` (+ hover `#C97890`, soft `#F8E8ED`), brun support `#C7A68B`, texte `#49352D` / `#78635A`. Bordeaux `#45192B` / `#7A2F4A` **supersédé**. Tokens dans `globals.css` — jamais de HEX brut dans les composants. CTAs solides : `bg-pink` + `text-ink-strong` (blanc sur `#D98FA3` échoue AA).
-- **Hero :** 4 photos WebP, autoplay 3000 ms, crossfade 500 ms, `object-fit: contain`.
-- **Vidéo :** portrait 720×1280, `public/videos/handmade.mp4`, inchangée structurellement en Phase 2.
-- **Catalogue / prix :** « Price on request » si non confirmé.
-- **Tunnel commande :** brouillon `amour-du-cake:order-draft:v3`. Consentement : « You must accept this authorisation before continuing. ». Écran final : « Your request has been sent. Amour du Cake will review the availability, details and price before confirming your order. » (pas de backend réel).
-- **Avis :** section masquée tant qu'aucun avis réel.
+- **Marque :** Amour du Cake, Montréal. Langue UI : anglais canadien.
+- **Palette Phase 2 :** tokens sémantiques dans `globals.css` (rose `#D98FA3`, fond `#FFFBF8`, etc.).
+- **Nav mapping (inchangé) :** Home `/`, Creations `/creations`, Custom `/sur-mesure`, About `/a-propos`, FAQ `/faq`, Contact `/contact`, Order `/commander`.
+- **Header/footer Phase 3 :** sticky opaque, menu mobile accessible, footer Explore/Categories/Request.
+- **Piège local :** ne jamais laisser plusieurs `next dev` ; si routes 404 alors que `page.tsx` existe → supprimer `.next` et relancer un seul serveur.
 
-## 1bis. Fiabilité (Phase 1 — `e60e351`, déployé)
+## 1bis. Fiabilité
 
-- `images.unoptimized: true` — ne pas réintroduire `/_next/image` / sharp sur Workers.
-- Routes toutes statiques ou SSG. Détails : `docs/CLIENT-DEMO-STABILITY.md`.
-- Production vérifiée sans Error 1102.
+- `images.unoptimized: true` — ne pas réintroduire `/_next/image`.
+- Phase 1 : `e60e351`.
 
-## 2. Décisions / pièges techniques
+## 2. Routes
 
-- **Tailwind v4 :** `--spacing-2xl: 96px` écrase `max-w-2xl` → toujours `max-w-[…]` arbitraire.
-- Chemins FR conservés (`/commander`, `/creations`, slugs) pour ne pas casser les liens.
-- Rose `#D98FA3` interdit en petit texte ; liens interactifs = `--color-ink-brand` `#9B556B` (dérivé AA).
+`/`, `/creations`, `/creations/[slug]`, `/sur-mesure`, `/commander`, `/a-propos`, `/faq`, `/contact`, `/confidentialite`, `/conditions`, `/echantillon`.
 
-## 3. Routes
+## 3. Fichiers clés Phase 3
 
-`/`, `/creations?category=`, `/creations/[slug]`, `/sur-mesure`, `/commander`, `/a-propos`, `/faq`, `/contact`, `/confidentialite`, `/conditions`, `/echantillon`.
+`SiteHeader.tsx`, `MobileMenu.tsx`, `NavLink.tsx`, `SiteFooter.tsx`
 
-## 4. Fichiers clés
+## 4. Prochaine tâche
 
-- `src/app/globals.css`, `docs/DESIGN-SYSTEM.md`, `docs/PREMIUM-REDESIGN-PLAN.md`
-- `src/data/*`, `OrderStepper.tsx`, `Button.tsx`, `layout.tsx`
-- `next.config.ts` (`images.unoptimized`)
-
-## 5. À fournir (cliente)
-
-Coordonnées, Instagram, zone, saveurs/formats, délais, allergènes, photos catégories vides, avis réels, domaine, backend demandes. Validation finale de la palette rose (proposition pro en attendant).
-
-## 6. Prochaine tâche
-
-**Phase 3 :** redesign header + footer sur la fondation Phase 2 — sans refaire homepage / catalogue / tunnel.
+Commit Phase 3 si demandé, puis Phase 4 homepage (vidéo atelier portrait dédiée, hors hero).

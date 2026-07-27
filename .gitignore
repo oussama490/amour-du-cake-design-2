@@ -50,3 +50,5 @@ next-env.d.ts
 
 # tooling local
 /.cursor/
+
+/.tmp-phase3-qa/
