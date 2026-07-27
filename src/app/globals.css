@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@theme static {
+  /* Surfaces */
+  --color-surface-base: #fcf7f0;
+  --color-surface-brand: #fdefdf;
+  --color-surface-mat: #f6ede3;
+  /* Intérieur des cadres : neutre froid accordé au fond des photographies. */
+  --color-surface-frame: #f5f5f3;
+  --color-surface-deep: #45192b;
+
+  /* Encres — ink-muted assombri pour WCAG AA sur crème (~5.2:1 à 17 px). */
+  --color-ink-strong: #2a1a20;
+  --color-ink-brand: #7a2f4a;
+  /* Brun chocolat pour le texte secondaire — contraste AA sur crème. */
+  --color-ink-muted: #5c4033;
+  --color-ink-inverse: #fdefdf;
+  --color-ink-inverse-muted: #e3c3ca;
+
+  /* Accents */
+  --color-accent-blush: #fecdc6;
+  /* Dérivé de la cerise confite de la création turquoise. Usage rare. */
+  --color-accent-cherry: #c81e37;
+
+  /* Filets */
+  --color-line-hairline: #e9ddd1;
+  --color-line-strong: #d8c6b6;
+  --color-line-inverse: #713d51;
+
+  /* Espacements */
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 40px;
+  --spacing-xl: 64px;
+  --spacing-2xl: 96px;
+  --spacing-3xl: 144px;
+
+  /*
+   * Échelle typographique.
+   * Courant : 17 px desktop / 16 px mobile (appliqué sur body).
+   * text-xs (13 px) : labels en capitales uniquement — jamais le sens principal.
+   * text-2xs (12 px) : décor pur.
+   */
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.5;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 1rem; /* 16px */
+  --text-sm--line-height: 1.65;
+  --text-base: 1.125rem; /* 18px — texte courant desktop */
+  --text-base--line-height: 1.65;
+  --text-lg: 1.1875rem; /* 19px */
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.375rem; /* 22px */
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.625rem; /* 26px */
+  --text-2xl--line-height: 1.3;
+  --text-3xl: 2rem; /* 32px */
+  --text-3xl--line-height: 1.2;
+  --text-4xl: 2.5rem; /* 40px */
+  --text-4xl--line-height: 1.12;
+  --text-5xl: 3.125rem; /* 50px */
+  --text-5xl--line-height: 1.06;
+
+  /* Rayons */
+  --radius-frame: 4px;
+  --radius-field: 2px;
+
+  /* Ombres */
+  --shadow-hairline: 0 0 0 1px var(--color-line-hairline);
+  --shadow-hairline-strong: 0 0 0 1px #dccdbd;
+
+  /* Largeurs */
+  --container-editorial: 1180px;
+  --container-wide: 1360px;
+  --container-reading: 65ch;
+
+  /* Mouvement — plafonné à 600 ms */
+  --duration-quick: 160ms;
+  --duration-settled: 280ms;
+  --duration-slow: 520ms;
+  --duration-draw: 560ms;
+  --ease-exit: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-text: var(--font-karla), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-surface-base);
+    color: var(--color-ink-strong);
+    font-family: var(--font-text);
+    font-size: 1rem; /* 16px mobile */
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.125rem; /* 18px desktop */
+    }
+  }
+
+  ::selection {
+    background-color: var(--color-accent-blush);
+    color: var(--color-ink-brand);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink-brand);
+    outline-offset: 3px;
+  }
+
+  [data-surface="deep"] :focus-visible {
+    outline-color: var(--color-accent-blush);
+  }
+}
+
+@layer components {
+  .photo-framed {
+    object-position: var(--photo-pos-mobile, 50% 50%);
+  }
+
+  @media (min-width: 768px) {
+    .photo-framed {
+      object-position: var(--photo-pos-desktop, 50% 50%);
+    }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity var(--duration-slow) var(--ease-exit) var(--reveal-delay, 0ms),
+      transform var(--duration-slow) var(--ease-exit) var(--reveal-delay, 0ms);
+  }
+
+  .reveal[data-revealed="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-line {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--duration-draw) var(--ease-exit)
+      var(--reveal-delay, 0ms);
+  }
+
+  .reveal-line[data-revealed="true"] {
+    transform: scaleX(1);
+  }
+
+  .reveal-frame {
+    clip-path: inset(0 0 12% 0);
+    opacity: 0.55;
+    transition:
+      clip-path var(--duration-draw) var(--ease-exit) var(--reveal-delay, 0ms),
+      opacity var(--duration-slow) var(--ease-exit) var(--reveal-delay, 0ms);
+  }
+
+  .reveal-frame[data-revealed="true"] {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+
+  .entry {
+    animation: entry-rise 520ms var(--ease-exit) both;
+    animation-delay: var(--entry-delay, 0ms);
+  }
+
+  .entry-frame {
+    animation: entry-frame 560ms var(--ease-exit) both;
+    animation-delay: var(--entry-delay, 0ms);
+  }
+
+  .hairline {
+    height: 1px;
+    background-color: var(--color-line-hairline);
+  }
+
+  /* Feedback de sélection dans les formulaires */
+  .option-selected-ring {
+    box-shadow: inset 0 0 0 1px var(--color-ink-brand);
+  }
+
+}
+
+@keyframes entry-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes entry-frame {
+  from {
+    clip-path: inset(0 0 14% 0);
+    opacity: 0.5;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .reveal {
+    transform: translate3d(0, 8px, 0);
+  }
+
+  .entry {
+    animation-duration: 400ms;
+  }
+
+  .entry-frame {
+    animation-duration: 440ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal-line,
+  .reveal-frame {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+}
