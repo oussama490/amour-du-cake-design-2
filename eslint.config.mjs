@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     // Outillage de QA exécuté par Node, hors périmètre de l'application.
     "scripts/**",
     ".qa/**",
+    ".tmp-phase3-qa/**",
+    ".tmp-phase4-qa/**",
   ]),
 ]);
 

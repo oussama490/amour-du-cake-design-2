@@ -24,7 +24,7 @@ export const heroSlides: HeroSlide[] = [
     image: "/images/hero/hero-fashion-cake.webp",
     alt: "Pink quilted handbag-shaped cake with gold logo and sugar rose on a white stand.",
     objectPosition: "50% 48%",
-    mobileObjectPosition: "50% 46%",
+    mobileObjectPosition: "50% 52%",
     backgroundColor: "#FFFBF8",
   },
   {
@@ -32,7 +32,7 @@ export const heroSlides: HeroSlide[] = [
     image: "/images/hero/hero-mom-cake.webp",
     alt: "Cream cake with Mom in gold lettering, coral rose and chocolate base.",
     objectPosition: "50% 42%",
-    mobileObjectPosition: "50% 40%",
+    mobileObjectPosition: "50% 46%",
     backgroundColor: "#F5EFE9",
   },
   {
@@ -40,7 +40,7 @@ export const heroSlides: HeroSlide[] = [
     image: "/images/hero/hero-lamborghini-cake.webp",
     alt: "Black Lamborghini cake with gold logo and yellow miniature car on top.",
     objectPosition: "50% 45%",
-    mobileObjectPosition: "50% 44%",
+    mobileObjectPosition: "50% 48%",
     backgroundColor: "#F5EFE9",
   },
   {
@@ -48,11 +48,11 @@ export const heroSlides: HeroSlide[] = [
     image: "/images/hero/hero-baby-boy-cake.webp",
     alt: "Pale blue Baby Boy cake with teddy bear, number 1 balloon, clouds and decorative cubes.",
     objectPosition: "50% 40%",
-    mobileObjectPosition: "50% 38%",
+    mobileObjectPosition: "50% 44%",
     backgroundColor: "#FFFBF8",
   },
 ];
 
-/** Automatic change every 3 s, crossfade 500 ms (450–550 ms target). */
-export const AUTOPLAY_DELAY = 3000;
+/** Automatic change every 4.5 s, crossfade 500 ms — calmer premium pace. */
+export const AUTOPLAY_DELAY = 4500;
 export const TRANSITION_DURATION = 500;

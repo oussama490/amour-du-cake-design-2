@@ -22,8 +22,8 @@
 |---|---|---|
 | **1** | Cloudflare stability | **Done** (`e60e351`) |
 | **2** | English + design tokens | **Done** (`34a26a8`) |
-| **3** | Header + footer | **In progress** (branch `phase-3-premium-header-footer`) |
-| **4** | Homepage composition + atelier video section | Not started |
+| **3** | Header + footer | **Done** (`7f4b884`) |
+| **4** | Homepage composition + atelier video section | **Implemented, awaiting review** (`phase-4-premium-homepage`, uncommitted) |
 | **5** | Catalogue / cards / gallery | Not started |
 | **6** | Order journey UX | Not started |
 
@@ -31,21 +31,21 @@
 
 ## 3. Known issues to fix in later phases (do not fix in Phase 3)
 
-1. **Mobile sticky “Order my cake” bar** — covers content and duplicates the header Order CTA. Reconsider in homepage / global CTA work.
-2. **“Photos coming soon” cards** — must not remain in the final customer-facing catalogue.
-3. **Order-form / page `ContentToConfirm` placeholders** — replace before launch; never ship customer-facing “Information to confirm with the client…”.
-4. **Atelier video presentation** — source is vertical Shorts/Reels (`720×1280`, `9:16`); current cropped horizontal/square treatment is incorrect.
+1. **Mobile sticky “Order my cake” bar** — removed from homepage in Phase 4 (duplicated header Order CTA). Component file retained unused; do not reintroduce without a demonstrated need.
+2. **“Photos coming soon” cards** — must not remain in the final customer-facing catalogue (Phase 5).
+3. **Order-form / page `ContentToConfirm` placeholders** — replace before launch; never ship customer-facing “Information to confirm with the client…” (Phase 6).
+4. **Native file-upload control appearing in French** — browser locale UI on the inspiration-image input; customize in order-flow phase if needed.
+5. **Atelier video** — Phase 4 delivers portrait 9:16 via `handmade-web.mp4`; original `handmade.mp4` kept.
 
 ---
 
-## 4. Phase 4 — binding atelier video requirements (document only)
-
-Do not implement until Phase 4 is explicitly approved.
+## 4. Phase 4 — atelier video (implemented)
 
 - Preserve natural **9:16** portrait ratio; never crop to landscape or square; never stretch.
-- Place in a dedicated homepage section titled **“Inside the Atelier”** (not inside the Hero).
-- **Desktop:** restrained portrait video beside editorial content — not a giant full-width video.
-- **Mobile:** viewport-safe portrait presentation.
+- Dedicated homepage section **“Inside the Atelier”** (not in the Hero).
+- **Desktop:** restrained portrait beside editorial copy.
+- **Mobile:** viewport-safe portrait; click-to-load until near view.
+- Web copy: `public/videos/handmade-web.mp4` (H.264 Main 540×960, muted, ~7.4 MB) from original `handmade.mp4` (~15.6 MB High + HE-AAC). Poster: `public/images/atelier/atelier-poster.webp`.
 - Use `playsInline`.
 - Muted autoplay only if performance and accessibility checks justify it; always provide **visible playback control**.
 - Respect `prefers-reduced-motion`.
@@ -68,6 +68,6 @@ Do not implement until Phase 4 is explicitly approved.
 
 ---
 
-## 7. Next step after Phase 3 approval
+## 7. Next step
 
-**Phase 4 — Homepage composition** including the dedicated atelier video section per §4.
+**Visual review of Phase 4 homepage**, then commit if approved. Do not start Phase 5 (catalogue) until then.

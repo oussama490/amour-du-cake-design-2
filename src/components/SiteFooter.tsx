@@ -26,7 +26,7 @@ export default function SiteFooter() {
   const year = new Date().getFullYear();
   const instagram = confirmedContact.instagram;
   const pathname = usePathname();
-  /* Homepage sticky order bar overlaps the footer on small screens. */
+  /* Compact floating CTA hides near the footer — only light safe-area clear. */
   const clearStickyBar = pathname === "/";
 
   return (
@@ -34,7 +34,7 @@ export default function SiteFooter() {
       data-surface="deep"
       className={`bg-surface-deep text-ink-inverse ${
         clearStickyBar
-          ? "pb-[max(5.5rem,calc(4.25rem+env(safe-area-inset-bottom)))] lg:pb-0"
+          ? "pb-[max(1rem,env(safe-area-inset-bottom))] lg:pb-0"
           : "pb-[env(safe-area-inset-bottom)]"
       }`}
     >

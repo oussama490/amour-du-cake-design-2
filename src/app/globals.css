@@ -158,7 +158,7 @@
     object-position: var(--photo-pos-mobile, 50% 50%);
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .photo-framed {
       object-position: var(--photo-pos-desktop, 50% 50%);
     }

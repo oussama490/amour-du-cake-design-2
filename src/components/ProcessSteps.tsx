@@ -9,7 +9,7 @@ export default function ProcessSteps({ tone = "light" }: ProcessStepsProps) {
   const isDeep = tone === "deep";
 
   return (
-    <ol className="grid gap-lg lg:grid-cols-3 lg:gap-md">
+    <ol className="grid gap-md lg:grid-cols-3 lg:gap-lg">
       {processSteps.map((step, index) => (
         <Reveal as="li" key={step.number} delay={index * 110}>
           <div
@@ -30,7 +30,7 @@ export default function ProcessSteps({ tone = "light" }: ProcessStepsProps) {
             {step.title}
           </h3>
           <p
-            className={`mt-sm max-w-[42ch] text-sm leading-relaxed text-pretty ${
+            className={`mt-sm max-w-[42ch] text-base leading-relaxed text-pretty ${
               isDeep ? "text-ink-inverse-muted" : "text-ink-muted"
             }`}
           >

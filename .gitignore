@@ -52,3 +52,4 @@ next-env.d.ts
 /.cursor/
 
 /.tmp-phase3-qa/
+/.tmp-phase4-qa/

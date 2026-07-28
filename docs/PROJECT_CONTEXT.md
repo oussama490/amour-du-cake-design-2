@@ -2,22 +2,20 @@
 
 > Fichier de mémoire du projet. À lire au début de chaque nouvelle tâche.
 
-**Dernière mise à jour :** 27 juillet 2026 — Phase 3 visual repair (footer sans placeholders, Instagram vérifié, menu mobile CTA sticky). Branche `phase-3-premium-header-footer`, non commitée. Design-2 : https://github.com/oussama490/amour-du-cake-design-2. Pas de Phase 4.
+**Dernière mise à jour :** 27 juillet 2026 — Phase 4.1 CTA compact (80vw / max 320px) sur `phase-4-premium-homepage` (**non commitée**).
 
 ---
 
 ## 1. Confirmé
 
-- UI anglais canadien. Palette Phase 2 (tokens sémantiques).
-- Instagram vérifié : `https://www.instagram.com/amour.du.cake/`
-- Footer client : marque, tagline, Montreal, nav essentielle, Instagram, un CTA Order, © année. **Aucun** `ContentToConfirm` dans le chrome.
-- Nav : Home `/`, Creations `/creations`, Custom `/sur-mesure`, About `/a-propos`, FAQ `/faq`, Contact `/contact`, Order `/commander`.
-- `images.unoptimized: true` — ne pas réintroduire `/_next/image`.
+- Mobile Hero : copy-first + images ~90vw approuvées ; flèches sur bords.
+- CTA flottant : compact centré (`80vw`, `max-width: 320px`, ~50px), pas une barre pleine largeur ; masqué près actions Featured / Custom / vidéo / CTA final / footer.
+- Desktop inchangé. Vidéo atelier 9:16. `images.unoptimized: true`.
 
-## 2. Plus tard (voir PREMIUM-REDESIGN-PLAN)
+## 2. Plus tard
 
-Sticky « Order my cake », cartes « Photos coming soon », placeholders formulaire, vidéo atelier 9:16 en section dédiée.
+Catalogue « Photos coming soon » ; placeholders formulaire ; file-upload FR ; Phase 5–6.
 
 ## 3. Prochaine
 
-Commit Phase 3 si approuvé, puis Phase 4 homepage.
+Revue CTA Phase 4.1 → commit Phase 4 si approuvé.

@@ -33,12 +33,29 @@ function getServerReducedMotion() {
   return false;
 }
 
+function Chevron({ dir }: { dir: "prev" | "next" }) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d={dir === "prev" ? "M11 4L6 9l5 5" : "M7 4l5 5-5 5"}
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /**
- * Hero éditorial : texte fixe (explique le service immédiatement) + photo qui
- * défile toutes les 3 s en fondu de 500 ms. object-fit: contain partout, donc
- * chaque gâteau reste entier — jamais recadré. Un seul timer actif : il est
- * recréé à chaque changement d'index (auto ou manuel), ce qui le "réinitialise"
- * proprement après un clic, sans jamais empiler deux minuteurs.
+ * Hero: mobile copy-first + larger premium cake imagery;
+ * desktop text-left / photo-right composition preserved.
  */
 export default function HeroSlider() {
   const slides = heroSlides;
@@ -79,8 +96,6 @@ export default function HeroSlider() {
       setIndex((current) => (current + 1) % count);
     }, AUTOPLAY_DELAY);
     return () => window.clearInterval(id);
-    // `index` est inclus volontairement : tout changement (auto ou manuel)
-    // recrée un minuteur unique, ce qui redémarre proprement le compte à 3 s.
   }, [index, suspended, count]);
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -108,6 +123,32 @@ export default function HeroSlider() {
   const current = slides[index] ?? slides[0];
   if (!current) return null;
 
+  const dots = (
+    <div className="flex items-center gap-1">
+      {slides.map((slide, slideIndex) => (
+        <button
+          key={slide.id}
+          type="button"
+          aria-label={`Go to photo ${slideIndex + 1}`}
+          aria-current={slideIndex === index ? "true" : undefined}
+          onClick={() => setIndex(slideIndex)}
+          className="relative z-10 inline-flex h-11 w-11 items-center justify-center"
+        >
+          <span
+            className={`block h-1.5 rounded-full transition-all duration-(--duration-settled) ${
+              slideIndex === index
+                ? "w-7 bg-ink-brand"
+                : "w-1.5 bg-line-strong"
+            }`}
+          />
+        </button>
+      ))}
+    </div>
+  );
+
+  const edgeBtn =
+    "pointer-events-auto inline-flex size-11 items-center justify-center rounded-frame border border-line-hairline bg-surface-brand/92 text-ink-brand shadow-hairline backdrop-blur-[2px] transition-colors duration-(--duration-quick) ease-exit hover:bg-accent-blush";
+
   return (
     <section
       ref={rootRef}
@@ -126,61 +167,44 @@ export default function HeroSlider() {
       onKeyDown={onKeyDown}
     >
       <div className="w-full bg-surface-brand">
-        <div className="mx-auto grid w-full max-w-[1360px] lg:min-h-[560px] lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)] lg:items-stretch">
-          {/* Texte fixe — explique le service dès le premier écran, jamais superposé à la photo */}
-          <div className="relative z-10 order-2 flex flex-col justify-center gap-md px-sm py-lg sm:px-[18px] lg:order-1 lg:gap-lg lg:px-lg lg:py-xl">
+        <div className="mx-auto grid w-full max-w-[1360px] lg:min-h-[520px] lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)] lg:items-stretch">
+          <div className="relative z-10 order-1 flex flex-col justify-center gap-sm px-sm pb-sm pt-md sm:px-[18px] sm:gap-md lg:gap-lg lg:px-lg lg:py-xl">
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink-brand">
                 Cakes made for you
               </p>
               <h1
                 id={labelId}
-                className="mt-sm font-display text-[clamp(1.9rem,1.3rem+2.4vw,2.85rem)] font-light leading-[1.08] tracking-[-0.02em] text-ink-strong"
+                className="mt-sm font-display text-[clamp(1.75rem,1.25rem+2vw,2.85rem)] font-light leading-[1.08] tracking-[-0.02em] text-ink-strong"
               >
                 Your idea becomes a one-of-a-kind creation
               </h1>
               <p className="mt-sm max-w-[42ch] text-base leading-relaxed text-ink-muted">
-                Customize the theme, colours and details to celebrate your
-                moment your way.
+                A personalized cake atelier in Montreal. Customize the theme,
+                colours and details to celebrate your moment your way.
               </p>
             </div>
 
             <div className="flex flex-col gap-sm sm:flex-row sm:flex-wrap">
-              <Button href="/commander" size="lg">
-                Create my cake
-              </Button>
+              <div data-hero-primary-cta>
+                <Button href="/commander" size="lg">
+                  Create my cake
+                </Button>
+              </div>
               <Button href="/creations" variant="outline" size="lg">
                 Browse creations
               </Button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-sm">
+            {/* Desktop slider chrome — kept in the copy column */}
+            <div className="hidden flex-wrap items-center gap-sm lg:flex">
               <p
                 className="text-sm tabular-nums text-ink-muted"
                 aria-live="polite"
               >
                 {index + 1} / {count}
               </p>
-              <div className="flex items-center gap-1">
-                {slides.map((slide, slideIndex) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    aria-label={`Go to photo ${slideIndex + 1}`}
-                    aria-current={slideIndex === index ? "true" : undefined}
-                    onClick={() => setIndex(slideIndex)}
-                    className="relative z-10 inline-flex h-11 w-11 items-center justify-center"
-                  >
-                    <span
-                      className={`block h-1.5 rounded-full transition-all duration-(--duration-settled) ${
-                        slideIndex === index
-                          ? "w-7 bg-ink-brand"
-                          : "w-1.5 bg-line-strong"
-                      }`}
-                    />
-                  </button>
-                ))}
-              </div>
+              {dots}
               <div className="ml-auto flex gap-xs">
                 <button
                   type="button"
@@ -188,21 +212,7 @@ export default function HeroSlider() {
                   className="relative z-10 inline-flex size-11 items-center justify-center rounded-frame border border-line-strong text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-accent-blush"
                   aria-label="Previous photo"
                 >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 18 18"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M11 4L6 9l5 5"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <Chevron dir="prev" />
                 </button>
                 <button
                   type="button"
@@ -210,40 +220,31 @@ export default function HeroSlider() {
                   className="relative z-10 inline-flex size-11 items-center justify-center rounded-frame border border-line-strong text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-accent-blush"
                   aria-label="Next photo"
                 >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 18 18"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M7 4l5 5-5 5"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <Chevron dir="next" />
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Photo — object-fit: contain, aucune bande décorative, aucun recadrage */}
+          {/*
+            Mobile: ~88vw premium image plane + edge controls.
+            Desktop: full grid cell, unchanged.
+          */}
           <div
-            className="relative order-1 lg:order-2"
+            className="relative order-2 px-0 pb-md lg:pb-0"
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
           >
-            <div className="relative h-[320px] w-full sm:h-[380px] lg:h-full lg:min-h-[560px] lg:max-h-[640px]">
+            <div
+              className="relative mx-auto w-[90vw] max-w-[440px] aspect-[4/5] sm:w-[88vw] lg:mx-0 lg:aspect-auto lg:h-full lg:w-full lg:max-w-none lg:min-h-[520px] lg:max-h-[600px]"
+            >
               {slides.map((slide, slideIndex) => {
                 const active = slideIndex === index;
                 return (
                   <div
                     key={slide.id}
                     aria-hidden={!active}
-                    className={`absolute inset-0 ${active ? "opacity-100" : "opacity-0"} ${
+                    className={`absolute inset-0 overflow-hidden ${active ? "opacity-100" : "opacity-0"} ${
                       active ? "pointer-events-auto" : "pointer-events-none"
                     }`}
                     style={
@@ -261,14 +262,45 @@ export default function HeroSlider() {
                       src={slide.image}
                       alt={slide.alt}
                       fill
-                      sizes="(min-width: 1024px) 56vw, 100vw"
+                      sizes="(min-width: 1024px) 56vw, 90vw"
                       priority={slideIndex === 0}
                       loading={slideIndex === 0 ? undefined : "eager"}
-                      className="photo-framed object-contain p-md lg:p-lg motion-reduce:transition-none"
+                      className="photo-framed object-contain p-0 scale-[1.06] lg:scale-100 lg:p-lg motion-reduce:transition-none"
                     />
                   </div>
                 );
               })}
+
+              {/* Mobile: prev/next on image edges */}
+              <div className="pointer-events-none absolute inset-y-0 left-0 right-0 z-10 flex items-center justify-between px-1 lg:hidden">
+                <button
+                  type="button"
+                  onClick={() => go(index - 1)}
+                  className={edgeBtn}
+                  aria-label="Previous photo"
+                >
+                  <Chevron dir="prev" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go(index + 1)}
+                  className={edgeBtn}
+                  aria-label="Next photo"
+                >
+                  <Chevron dir="next" />
+                </button>
+              </div>
+            </div>
+
+            {/* Mobile: compact counter + dots under the image */}
+            <div className="mt-sm flex items-center justify-center gap-sm lg:hidden">
+              <p
+                className="text-sm tabular-nums text-ink-muted"
+                aria-live="polite"
+              >
+                {index + 1} / {count}
+              </p>
+              {dots}
             </div>
           </div>
         </div>
