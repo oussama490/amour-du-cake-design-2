@@ -68,7 +68,7 @@ export default function PhotoFrame({
       className={`rounded-frame bg-surface-mat shadow-hairline ${matPadding[mat]} ${className}`.trim()}
     >
       <div
-        className={`overflow-hidden bg-surface-frame ${framed ? "relative w-full max-h-[min(52vh,420px)]" : ""}`}
+        className={`overflow-hidden bg-surface-frame ${framed ? "relative w-full max-h-[min(58vh,520px)]" : ""}`}
         style={frameStyle}
       >
         <Image

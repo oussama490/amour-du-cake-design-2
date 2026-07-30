@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Button from "@/components/Button";
-import ContentToConfirm from "@/components/ContentToConfirm";
 import EditorialLabel from "@/components/EditorialLabel";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
-import Reveal from "@/components/Reveal";
 import { confirmedContact } from "@/data/site";
 import {
   customisableAspects,
@@ -49,35 +47,42 @@ export default async function CreationPage({ params }: CreationPageProps) {
   }
 
   const category = getProductCategory(product);
-  const related = getRelatedProducts(slug, 3);
+  const related = getRelatedProducts(slug, 3).filter(
+    (item) => item.images.length > 0,
+  );
   const priceLabel =
     typeof product.startingPrice === "number"
       ? `From ${product.startingPrice} $`
-      : "Price on request";
+      : null;
   const hasContact =
     Boolean(confirmedContact.email) || Boolean(confirmedContact.phone);
+  const hasGallery = product.images.length > 0;
+  const requestHref = `/commander?creation=${product.slug}`;
 
   return (
     <>
       <article className="bg-surface-base px-sm py-md sm:px-[18px] lg:py-lg">
         <div
-          className="mx-auto grid w-full max-w-[1240px] items-start gap-[clamp(24px,3vw,44px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+          className={`mx-auto grid w-full max-w-[1240px] items-start gap-[clamp(24px,3vw,44px)] ${
+            hasGallery
+              ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+              : "lg:grid-cols-1 lg:max-w-editorial"
+          }`}
         >
-          <div className="min-w-0">
-            <ProductGallery product={product} />
-          </div>
+          {hasGallery ? (
+            <div className="min-w-0 lg:sticky lg:top-20 lg:self-start">
+              <ProductGallery product={product} />
+            </div>
+          ) : null}
 
-          <div className="min-w-0 lg:sticky lg:top-20">
+          <div className="min-w-0">
             <nav aria-label="Breadcrumb" className="text-sm text-ink-muted">
               <ol className="flex flex-wrap items-center gap-xs">
                 <li>
-                  <Link href="/" className="hover:text-ink-brand">
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li>
-                  <Link href="/creations" className="hover:text-ink-brand">
+                  <Link
+                    href="/creations"
+                    className="hover:text-ink-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-brand"
+                  >
                     Creations
                   </Link>
                 </li>
@@ -87,7 +92,7 @@ export default async function CreationPage({ params }: CreationPageProps) {
                     <li>
                       <Link
                         href={`/creations?category=${category.slug}`}
-                        className="hover:text-ink-brand"
+                        className="hover:text-ink-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-brand"
                       >
                         {category.name}
                       </Link>
@@ -111,9 +116,11 @@ export default async function CreationPage({ params }: CreationPageProps) {
               {product.name}
             </h1>
 
-            <p className="mt-xs text-sm font-medium tracking-[0.04em] text-ink-brand">
-              {priceLabel}
-            </p>
+            {priceLabel ? (
+              <p className="mt-xs text-sm font-medium tracking-[0.04em] text-ink-brand">
+                {priceLabel}
+              </p>
+            ) : null}
 
             <div className="mt-sm h-px bg-line-strong" />
 
@@ -121,21 +128,46 @@ export default async function CreationPage({ params }: CreationPageProps) {
               {product.description}
             </p>
 
-            <h2 className="mt-sm text-xs font-medium uppercase tracking-[0.14em] text-ink-strong">
-              What the photo shows
-            </h2>
-            <ul className="mt-xs flex flex-wrap gap-xs">
-              {product.visibleDetails.map((detail) => (
-                <li
-                  key={detail}
-                  className="rounded-field border border-line-strong px-xs py-1 text-sm text-ink-muted"
-                >
-                  {detail}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-sm text-sm leading-relaxed text-ink-muted">
+              Every creation is made by hand. Slight variations may appear
+              depending on size, colours and personalized elements. Sending a
+              request starts a conversation — nothing is confirmed until we
+              agree together.
+            </p>
 
-            <h2 className="mt-sm text-xs font-medium uppercase tracking-[0.14em] text-ink-strong">
+            <div className="mt-md flex flex-wrap gap-sm" data-float-cta-hide>
+              <Button href={requestHref} size="lg">
+                Request this cake
+              </Button>
+              <Button href="/creations" variant="outline" size="lg">
+                Back to catalogue
+              </Button>
+              {hasContact ? (
+                <Button href="/contact" variant="ghost" size="lg">
+                  Ask a question
+                </Button>
+              ) : null}
+            </div>
+
+            {product.visibleDetails.length > 0 ? (
+              <>
+                <h2 className="mt-lg text-xs font-medium uppercase tracking-[0.14em] text-ink-strong">
+                  What the photo shows
+                </h2>
+                <ul className="mt-xs flex flex-wrap gap-xs">
+                  {product.visibleDetails.map((detail) => (
+                    <li
+                      key={detail}
+                      className="rounded-field border border-line-strong px-xs py-1 text-sm text-ink-muted"
+                    >
+                      {detail}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+
+            <h2 className="mt-md text-xs font-medium uppercase tracking-[0.14em] text-ink-strong">
               What you can customize
             </h2>
             <ul className="mt-xs flex flex-col border-t border-line-hairline">
@@ -148,27 +180,6 @@ export default async function CreationPage({ params }: CreationPageProps) {
                 </li>
               ))}
             </ul>
-
-            <p className="mt-sm rounded-frame border border-line-strong bg-surface-brand px-md py-sm text-sm leading-relaxed text-ink-muted">
-              Every creation is made by hand. Slight variations may appear
-              depending on size, colours and personalized elements.
-            </p>
-
-            <ContentToConfirm
-              subject="Flavours, sizes and serving counts"
-              className="mt-sm"
-            />
-
-            <div className="mt-md flex flex-wrap gap-sm">
-              <Button href={`/commander?creation=${product.slug}`} size="lg">
-                Customize this creation
-              </Button>
-              {hasContact ? (
-                <Button href="/contact" variant="outline" size="lg">
-                  Ask a question
-                </Button>
-              ) : null}
-            </div>
           </div>
         </div>
       </article>
@@ -177,16 +188,16 @@ export default async function CreationPage({ params }: CreationPageProps) {
         <section className="border-t border-line-hairline bg-surface-base">
           <div className="mx-auto max-w-[1280px] px-sm py-xl sm:px-[18px] lg:py-2xl">
             <h2 className="font-display text-[clamp(1.5rem,1.1rem+1.5vw,2.2rem)] font-light text-ink-strong">
-              You may also like
+              More from the atelier
             </h2>
             <ul className="mt-lg grid gap-lg sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((item, index) => (
-                <Reveal as="li" key={item.id} delay={index * 80}>
+              {related.map((item) => (
+                <li key={item.id}>
                   <ProductCard
                     product={item}
                     sizes="(min-width: 1024px) 30vw, 46vw"
                   />
-                </Reveal>
+                </li>
               ))}
             </ul>
           </div>
@@ -196,16 +207,9 @@ export default async function CreationPage({ params }: CreationPageProps) {
       <section data-surface="deep" className="bg-surface-deep text-ink-inverse">
         <div className="mx-auto max-w-[1280px] px-sm py-xl text-center sm:px-[18px]">
           <p className="font-display text-[clamp(1.6rem,1.15rem+2vw,2.4rem)] font-light">
-            Want to start from this creation?
+            Looking for something else?
           </p>
           <div className="mt-md flex flex-wrap justify-center gap-sm">
-            <Button
-              href={`/commander?creation=${product.slug}`}
-              variant="inverse"
-              size="lg"
-            >
-              Customize this creation
-            </Button>
             <Button href="/creations" variant="outline-inverse" size="lg">
               Back to catalogue
             </Button>

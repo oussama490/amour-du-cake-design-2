@@ -17,6 +17,7 @@ const eslintConfig = defineConfig([
     ".qa/**",
     ".tmp-phase3-qa/**",
     ".tmp-phase4-qa/**",
+    ".tmp-phase5-qa/**",
   ]),
 ]);
 

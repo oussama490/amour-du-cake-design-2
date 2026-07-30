@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { createPortal } from "react-dom";
 import {
   useCallback,
   useEffect,
@@ -49,6 +50,7 @@ function distanceBetween(a: { x: number; y: number }, b: { x: number; y: number 
 export default function ProductGallery({ product }: ProductGalleryProps) {
   const images = product.images;
   const count = images.length;
+  const [mounted, setMounted] = useState(false);
   const [index, setIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [lightbox, setLightbox] = useState(false);
@@ -68,6 +70,10 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
   const dragMoved = useRef(false);
   const lastTapAt = useRef(0);
   const lastPointerType = useRef<string>("mouse");
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -257,9 +263,10 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
     const imageIndex = images.findIndex((item) => item.src === image.src);
     if (failed[imageIndex]) {
       return (
-        <div className="flex h-full items-center justify-center bg-surface-frame px-md text-center text-sm text-ink-muted">
-          Image temporarily unavailable
-        </div>
+        <div
+          className="h-full w-full bg-surface-frame"
+          aria-hidden="true"
+        />
       );
     }
     return (
@@ -306,7 +313,11 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
               style={{ transitionDuration: `${TRANSITION_DURATION}ms` }}
               aria-labelledby={labelId}
             >
-              {renderImage(image, imageIndex === 0, "(min-width: 1024px) 560px, 92vw")}
+              {renderImage(
+                image,
+                imageIndex < 3,
+                "(min-width: 1024px) 560px, 92vw",
+              )}
             </button>
           ))}
         </div>
@@ -332,7 +343,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
             <button
               type="button"
               onClick={() => go(index - 1)}
-              className="absolute left-sm top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-frame bg-ink-inverse/92 text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-ink-inverse md:inline-flex"
+              className="absolute left-sm top-1/2 z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-frame bg-ink-inverse/92 text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-ink-inverse"
               aria-label="Previous image"
             >
               ←
@@ -340,7 +351,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
             <button
               type="button"
               onClick={() => go(index + 1)}
-              className="absolute right-sm top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-frame bg-ink-inverse/92 text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-ink-inverse md:inline-flex"
+              className="absolute right-sm top-1/2 z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-frame bg-ink-inverse/92 text-ink-brand transition-colors duration-(--duration-quick) ease-exit hover:bg-ink-inverse"
               aria-label="Next image"
             >
               →
@@ -354,7 +365,8 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
 
       {count > 1 ? (
         <ul className="mx-auto mt-sm flex max-w-[560px] gap-xs overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {images.map((image, imageIndex) => (
+          {images.map((image, imageIndex) =>
+            failed[imageIndex] ? null : (
             <li key={image.src} className="shrink-0">
               <button
                 type="button"
@@ -364,7 +376,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
                 }}
                 aria-pressed={imageIndex === index}
                 aria-label={`View photo ${imageIndex + 1} of ${count}`}
-                className={`relative block size-14 overflow-hidden rounded-field border transition-colors duration-(--duration-quick) ease-exit sm:size-16 ${
+                className={`relative block size-11 overflow-hidden rounded-field border transition-colors duration-(--duration-quick) ease-exit sm:size-14 ${
                   imageIndex === index ? "border-ink-brand" : "border-line-strong hover:border-ink-brand/50"
                 }`}
               >
@@ -373,88 +385,92 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
                   alt=""
                   width={image.width}
                   height={image.height}
-                  sizes="64px"
+                  sizes="56px"
                   className="h-full w-full object-cover"
-                  loading="lazy"
+                  priority
                 />
               </button>
             </li>
-          ))}
+            ),
+          )}
         </ul>
       ) : null}
 
-      {lightbox ? (
-        <div
-          ref={dialogRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Enlarged product gallery"
-          className="fixed inset-0 z-[90] flex flex-col bg-ink-strong/95"
-          onClick={closeLightbox}
-        >
-          <div className="flex items-center justify-between px-sm py-sm text-ink-inverse">
-            <p className="text-sm tabular-nums" aria-live="polite">
-              {index + 1} / {count}
-            </p>
-            <button
-              ref={closeButtonRef}
-              type="button"
-              className="inline-flex min-h-11 items-center justify-center rounded-frame px-md text-sm transition-colors duration-(--duration-quick) ease-exit hover:bg-ink-inverse/10"
+      {lightbox && mounted
+        ? createPortal(
+            <div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Enlarged product gallery"
+              className="fixed inset-0 z-[90] flex flex-col bg-ink-strong/95"
               onClick={closeLightbox}
             >
-              Close
-            </button>
-          </div>
-          <div
-            className="relative flex flex-1 items-center justify-center overflow-hidden px-sm pb-lg"
-            onClick={(event) => event.stopPropagation()}
-          >
-            {count > 1 && zoom.scale === 1 ? (
-              <button
-                type="button"
-                onClick={() => go(index - 1)}
-                className="absolute left-sm top-1/2 z-10 size-11 -translate-y-1/2 rounded-frame bg-ink-inverse/92 text-ink-brand"
-                aria-label="Previous image"
-              >
-                ←
-              </button>
-            ) : null}
-            <div
-              ref={stageRef}
-              className="relative max-h-[80vh] w-full max-w-[640px] overflow-hidden rounded-frame bg-surface-frame"
-              style={{ aspectRatio: "4 / 5", touchAction: "none" }}
-              onPointerDown={onStagePointerDown}
-              onPointerMove={onStagePointerMove}
-              onPointerUp={endPointer}
-              onPointerCancel={endPointer}
-              onClick={onStageClick}
-            >
-              <div
-                className="h-full w-full transition-transform duration-(--duration-quick) ease-exit"
-                style={{
-                  transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})`,
-                  cursor: zoom.scale > 1 ? "grab" : "zoom-in",
-                }}
-              >
-                {renderImage(current, false, "80vw")}
+              <div className="flex items-center justify-between px-sm py-sm text-ink-inverse">
+                <p className="text-sm tabular-nums" aria-live="polite">
+                  {index + 1} / {count}
+                </p>
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  className="inline-flex min-h-11 items-center justify-center rounded-frame px-md text-sm transition-colors duration-(--duration-quick) ease-exit hover:bg-ink-inverse/10"
+                  onClick={closeLightbox}
+                >
+                  Close
+                </button>
               </div>
-            </div>
-            {count > 1 && zoom.scale === 1 ? (
-              <button
-                type="button"
-                onClick={() => go(index + 1)}
-                className="absolute right-sm top-1/2 z-10 size-11 -translate-y-1/2 rounded-frame bg-ink-inverse/92 text-ink-brand"
-                aria-label="Next image"
+              <div
+                className="relative flex flex-1 items-center justify-center overflow-hidden px-sm pb-lg"
+                onClick={(event) => event.stopPropagation()}
               >
-                →
-              </button>
-            ) : null}
-          </div>
-          <p className="pb-sm text-center text-xs text-ink-inverse/70">
-            Double-tap or click to zoom · Escape to close
-          </p>
-        </div>
-      ) : null}
+                {count > 1 && zoom.scale === 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => go(index - 1)}
+                    className="absolute left-sm top-1/2 z-10 size-11 -translate-y-1/2 rounded-frame bg-ink-inverse/92 text-ink-brand"
+                    aria-label="Previous image"
+                  >
+                    ←
+                  </button>
+                ) : null}
+                <div
+                  ref={stageRef}
+                  className="relative max-h-[80vh] w-full max-w-[640px] overflow-hidden rounded-frame bg-surface-frame"
+                  style={{ aspectRatio: "4 / 5", touchAction: "none" }}
+                  onPointerDown={onStagePointerDown}
+                  onPointerMove={onStagePointerMove}
+                  onPointerUp={endPointer}
+                  onPointerCancel={endPointer}
+                  onClick={onStageClick}
+                >
+                  <div
+                    className="h-full w-full transition-transform duration-(--duration-quick) ease-exit"
+                    style={{
+                      transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})`,
+                      cursor: zoom.scale > 1 ? "grab" : "zoom-in",
+                    }}
+                  >
+                    {renderImage(current, false, "80vw")}
+                  </div>
+                </div>
+                {count > 1 && zoom.scale === 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => go(index + 1)}
+                    className="absolute right-sm top-1/2 z-10 size-11 -translate-y-1/2 rounded-frame bg-ink-inverse/92 text-ink-brand"
+                    aria-label="Next image"
+                  >
+                    →
+                  </button>
+                ) : null}
+              </div>
+              <p className="pb-sm text-center text-xs text-ink-inverse/70">
+                Double-tap or click to zoom · Escape to close
+              </p>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

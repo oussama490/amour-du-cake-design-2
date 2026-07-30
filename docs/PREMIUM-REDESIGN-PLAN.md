@@ -23,8 +23,8 @@
 | **1** | Cloudflare stability | **Done** (`e60e351`) |
 | **2** | English + design tokens | **Done** (`34a26a8`) |
 | **3** | Header + footer | **Done** (`7f4b884`) |
-| **4** | Homepage composition + atelier video section | **Implemented, awaiting review** (`phase-4-premium-homepage`, uncommitted) |
-| **5** | Catalogue / cards / gallery | Not started |
+| **4** | Homepage composition + atelier video section | **Done** (`6504eb6`) |
+| **5** | Catalogue / cards / gallery | **Implemented, awaiting review** (`phase-5-premium-catalogue`, uncommitted) |
 | **6** | Order journey UX | Not started |
 
 ---
@@ -70,4 +70,4 @@
 
 ## 7. Next step
 
-**Visual review of Phase 4 homepage**, then commit if approved. Do not start Phase 5 (catalogue) until then.
+**Visual review of Phase 5 catalogue / product pages**, then commit if approved. Do not start Phase 6 (order form) until then.
